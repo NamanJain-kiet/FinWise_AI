@@ -1,0 +1,34 @@
+{# Site-wide navbar links — Feedback, Support, About, Download #}
+<ul
+  class="navbar-nav spft-navbar-site mb-2 mb-md-0 align-items-md-center flex-wrap justify-content-md-start"
+  id="spft-navbar-site-links"
+>
+  <li class="nav-item">
+    <a
+      class="nav-link spft-nav-site-link{% if request.endpoint == 'feedback' %} active{% endif %}"
+      href="{{ url_for('feedback') }}"
+      >Feedback</a
+    >
+  </li>
+  <li class="nav-item">
+    <a
+      class="nav-link spft-nav-site-link{% if request.endpoint == 'support' %} active{% endif %}"
+      href="{{ url_for('support') }}"
+      >Support</a
+    >
+  </li>
+  <li class="nav-item">
+    <a
+      class="nav-link spft-nav-site-link{% if request.endpoint == 'about' %} active{% endif %}"
+      href="{{ url_for('about') }}"
+      >About</a
+    >
+  </li>
+  <li class="nav-item">
+    <a
+      class="nav-link spft-nav-site-link{% if request.endpoint == 'download' %} active{% endif %}"
+      href="{{ url_for('download') }}"
+      >Download App</a
+    >
+  </li>
+</ul>

@@ -1,0 +1,36 @@
+{# Reusable page title block for public / marketing pages. Use {% with %} when
+including. #}
+<header
+  class="mb-4 pb-3 spft-page-intro border-bottom"
+  style="border-color: var(--border-strong) !important"
+  data-rise
+>
+  {% if intro_eyebrow %}
+  <p class="badge-soft d-inline-block mb-2">{{ intro_eyebrow }}</p>
+  {% endif %}
+  <h1
+    class="h2 fw-bold mb-2"
+    style="color: var(--text-heading); letter-spacing: -0.02em"
+    {% if intro_title_id is defined and intro_title_id %}id="{{ intro_title_id }}"{% endif %}
+  >
+    {{ intro_title }}
+  </h1>
+  {% if intro_lead %}
+  <p class="mb-0 text-muted spft-page-intro-lead" style="max-width: 40rem">
+    {{ intro_lead }}
+  </p>
+  {% endif %} {% if intro_lead_extra is defined and intro_lead_extra %}
+  <p class="mb-0 text-muted mt-2" style="max-width: 40rem">
+    {{ intro_lead_extra }}
+  </p>
+  {% endif %} {% if intro_bullets is defined and intro_bullets %}
+  {% if intro_bullets_heading is defined and intro_bullets_heading %}
+  <p class="spft-page-intro-bullets-heading">{{ intro_bullets_heading }}</p>
+  {% endif %}
+  <ul class="spft-page-intro-bullets mb-0 text-muted" style="max-width: 42rem">
+    {% for item in intro_bullets %}
+    <li class="spft-page-intro-bullets__item">{{ item }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</header>

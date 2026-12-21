@@ -1,0 +1,834 @@
+{% extends 'base.html' %} {% block title %}Pay via UPI - FinWise_AI{% endblock %} {%
+block content %} {% set _upi_bank_sel = namespace(acc=None) %} {% if
+bank_accounts %} {% for b in bank_accounts %} {% if preferred_bank_account_id is
+not none and preferred_bank_account_id == b.id %} {% set _upi_bank_sel.acc = b
+%} {% endif %} {% endfor %} {% if _upi_bank_sel.acc is none %} {% for b in
+bank_accounts %} {% if b.is_primary %}{% set _upi_bank_sel.acc = b %}{% endif %}
+{% endfor %} {% endif %} {% if _upi_bank_sel.acc is none %}{% set
+_upi_bank_sel.acc = bank_accounts[0] %}{% endif %} {% endif %}
+<div class="row gy-3 upi-gpay-shell upi-gpay-shell--premium">
+  <div class="col-12">
+    <div class="card chart-card upi-pay-card upi-pay-card--premium">
+      <div class="card-body">
+        <p class="eyebrow mb-1">Payments</p>
+        <h4 class="mb-2 d-flex align-items-center gap-2 flex-wrap">
+          Pay via UPI
+          <span class="badge-trust secure small"
+            ><span aria-hidden="true">✓</span> Secure session</span
+          >
+        </h4>
+        <div
+          class="d-flex flex-wrap gap-2 mb-2 upi-rail-chips"
+          role="list"
+          aria-label="UPI rails"
+        >
+          <span class="upi-rail-chip" role="listitem">Bank linked</span>
+          <span class="upi-rail-chip" role="listitem">UPI PIN / OTP</span>
+          <span class="upi-rail-chip" role="listitem"
+            >Live notification status</span
+          >
+        </div>
+        <p class="text-muted small">
+          Production-style flow on localhost: pick your linked bank (simulated
+          balance), enter payee VPA, authorize with <strong>UPI PIN</strong> or
+          a one-time OTP. Internal transfers to
+          <code class="small">@spft</code> IDs settle instantly; other VPAs use
+          a delayed “NPCI” simulation.
+        </p>
+        {% if user.account_type and user.account_type.value == 'child' %}
+        <div
+          class="alert alert-warning border-0 small py-2 mb-3 spft-child-upi-policy"
+          role="note"
+        >
+          <span class="fw-semibold">Parent control:</span> On child accounts,
+          UPI amounts under <strong>₹2,000</strong> pay immediately after you
+          authorize. <strong>₹2,000 or more</strong> is held until your linked
+          parent approves the request — you’ll see a confirmation screen when
+          that happens.
+        </div>
+        {% endif %}
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <a
+            href="{{ url_for('enter_upi_pin') }}"
+            class="btn btn-sm btn-outline-secondary"
+            >{% if user.upi_pin_hash %}Change UPI PIN{% else %}Set UPI PIN{%
+            endif %}</a
+          >
+          <a
+            href="{{ url_for('add_bank_account') }}"
+            class="btn btn-sm btn-outline-secondary"
+            >{% if has_linked_banks|default(false) %}Link another bank{% else
+            %}Link bank{% endif %}</a
+          >
+          {% if has_linked_banks|default(false) %}
+          <a
+            href="{{ url_for('bank_accounts') }}"
+            class="btn btn-sm btn-outline-secondary"
+            >Manage accounts &amp; primary</a
+          >
+          {% endif %}
+        </div>
+        {% if user.upi_id_masked %}
+        <p class="small mb-1">
+          Your linked UPI (masked): <strong>{{ user.upi_id_masked }}</strong> {%
+          if not user.upi_verified %}<span
+            class="badge bg-warning text-dark ms-1"
+            >Unverified</span
+          >{% endif %}
+        </p>
+        {% endif %} {% if user.upi_mobile_masked %}
+        <p class="small mb-1">
+          Linked mobile (masked):
+          <strong>{{ user.upi_mobile_masked }}</strong> {% if not
+          user.upi_mobile_verified %}<span
+            class="badge bg-warning text-dark ms-1"
+            >SMS unverified</span
+          >{% endif %}
+        </p>
+        {% endif %} {% if not user.upi_id_masked and not user.upi_mobile_masked
+        %}
+        <div class="alert alert-secondary small">
+          Optional:
+          <a href="{{ url_for('add_upi') }}">Link VPA or mobile</a> for your
+          profile; paying out works without it.
+        </div>
+        {% endif %}
+
+        <div class="row gx-3 gy-0 align-items-center mb-3 upi-scanner-block">
+          <div class="col-auto mx-auto mb-3 mb-md-0">
+            <div
+              class="upi-scanner-frame"
+              role="img"
+              aria-label="Simulated QR scanner preview"
+            ></div>
+            <p class="small text-muted text-center mt-2 mb-0">
+              Scanner preview (demo)
+            </p>
+          </div>
+          <div class="col">
+            <p class="small fw-semibold mb-1">Recent payees (device)</p>
+            <ul
+              class="list-unstyled small text-muted mb-0 upi-recent-payees-list"
+              id="spft-upi-recent-list"
+            ></ul>
+          </div>
+        </div>
+
+        {% if not user.upi_pin_hash %}
+        <form
+          method="post"
+          action="{{ url_for('upi_payment_request_otp') }}"
+          class="mb-3"
+        >
+          <button type="submit" class="btn btn-outline-info btn-sm">
+            Send payment OTP (simulated)
+          </button>
+          <span class="small text-muted ms-2"
+            >Or set a UPI PIN to skip OTPs.</span
+          >
+        </form>
+        {% endif %}
+        <form
+          method="post"
+          action="{{ url_for('process_payment') }}"
+          class="row g-3 upi-form-grid"
+          id="upi-pay-form"
+          data-spft-auto-location
+          {% if user.account_type and user.account_type.value == 'child' %}data-spft-force-location="1"{% endif %}
+        >
+          <div class="col-12">
+            <div class="upi-section-head">Pay money</div>
+          </div>
+          {% if has_linked_banks|default(false) and bank_accounts %}
+          <div class="col-12">
+            <label
+              class="form-label"
+              id="spft-upi-bank-lbl"
+              for="spft-upi-bank-btn"
+              >Pay from bank <span class="text-danger">*</span></label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-upi-bank-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-upi-bank-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-upi-bank-lbl"
+              >
+                <span
+                  id="spft-upi-bank-label"
+                  class="text-truncate text-start flex-grow-1"
+                  >{% if _upi_bank_sel.acc %}{{ _upi_bank_sel.acc.bank_name }}{%
+                  if _upi_bank_sel.acc.is_primary %} (primary){% endif %} — {{
+                  _upi_bank_sel.acc.account_number_masked }} (₹{{
+                  '%.2f'|format(_upi_bank_sel.acc.balance or 0) }}) · {{
+                  _upi_bank_sel.acc.spft_upi_vpa or 'UPI pending' }}{% endif
+                  %}</span
+                >
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-upi-bank-btn"
+              >
+                {% for b in bank_accounts %}
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if _upi_bank_sel.acc and _upi_bank_sel.acc.id == b.id %} active{% endif %}"
+                    role="option"
+                    data-value="{{ b.id }}"
+                    aria-selected="{{ 'true' if _upi_bank_sel.acc and _upi_bank_sel.acc.id == b.id else 'false' }}"
+                  >
+                    {{ b.bank_name }}{% if b.is_primary %} (primary){% endif %}
+                    — {{ b.account_number_masked }} (₹{{ '%.2f'|format(b.balance
+                    or 0) }}) · {{ b.spft_upi_vpa or 'UPI pending' }}
+                  </button>
+                </li>
+                {% endfor %}
+              </ul>
+              <input
+                type="hidden"
+                name="bank_account_id"
+                id="spft-upi-bank-value"
+                value="{{ _upi_bank_sel.acc.id if _upi_bank_sel.acc else '' }}"
+                required
+              />
+            </div>
+            <small class="text-muted"
+              >Choose which linked account debits this payment. Default is your
+              <strong>primary</strong> account; switch anytime.
+              <a href="{{ url_for('bank_accounts') }}">Manage banks</a>.</small
+            >
+          </div>
+          {% endif %}
+          <div class="col-md-6">
+            <label class="form-label"
+              >Receiver UPI ID <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              name="receiver_upi"
+              id="receiver_upi"
+              class="form-control"
+              placeholder="friend@spft or merchant@okaxis"
+              required
+              list="spft-upi-datalist"
+              autocomplete="off"
+            />
+            <datalist id="spft-upi-datalist"></datalist>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Receiver name</label>
+            <input
+              type="text"
+              name="receiver_name"
+              id="receiver_name"
+              class="form-control"
+              placeholder="Merchant / friend"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"
+              >Amount (INR) <span class="text-danger">*</span></label
+            >
+            <input
+              type="number"
+              name="amount"
+              class="form-control"
+              step="0.01"
+              min="0.01"
+              required
+            />
+          </div>
+          {% if user.upi_pin_hash %}
+          <div class="col-md-6">
+            <label class="form-label"
+              >UPI PIN <span class="text-danger">*</span></label
+            >
+            <input
+              type="password"
+              name="upi_pin"
+              class="form-control"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="[0-9]{4}"
+              required
+              autocomplete="one-time-code"
+            />
+          </div>
+          {% else %}
+          <div class="col-md-6">
+            <label class="form-label"
+              >Payment OTP <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              name="payment_otp"
+              class="form-control"
+              maxlength="6"
+              required
+              autocomplete="one-time-code"
+            />
+          </div>
+          {% endif %}
+          <div class="col-12">
+            <label class="form-label">Note (optional)</label>
+            <input
+              type="text"
+              name="note"
+              class="form-control"
+              placeholder="Lunch, rent, etc."
+            />
+          </div>
+          <div class="col-12">
+            {% if user.account_type.value != 'child' %}
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="spft-upi-save-location"
+                data-spft-location-opt-in
+                checked
+              />
+              <label class="form-check-label small" for="spft-upi-save-location"
+                >Attach current location to this payment (for the transaction
+                map)</label
+              >
+            </div>
+            {% else %}
+            <p class="small text-muted mb-2">
+              Location is auto-captured for child UPI payments.
+            </p>
+            {% endif %}
+            <input type="hidden" name="location_address" value="" />
+            <input type="hidden" name="location_lat" value="" />
+            <input type="hidden" name="location_lng" value="" />
+            <p class="small text-muted mb-1">
+              <span class="badge bg-secondary-soft">Status</span> Submitted →
+              processing → success (simulated webhook)
+            </p>
+          </div>
+          {% if user.account_type.value == 'child' %}
+          <div class="col-12">
+            <div class="alert alert-warning small mb-0">
+              Child accounts: UPI payments above ₹2000 require parent approval
+              before funds are considered cleared.
+            </div>
+          </div>
+          {% endif %}
+          <div class="col-12 d-flex gap-2 flex-wrap">
+            <button
+              type="submit"
+              class="btn btn-gradient upi-fab-lock btn-lg px-4 upi-premium-cta"
+            >
+              Pay
+            </button>
+            <a
+              href="{{ url_for('upi_transactions') }}"
+              class="btn btn-outline-light upi-premium-secondary"
+              >UPI history</a
+            >
+          </div>
+        </form>
+
+        <hr class="border-secondary-subtle my-4" id="spft-upi-receive" />
+        <h6 class="mb-2">Receive money (UPI QR)</h6>
+        <p class="small text-muted mb-3">
+          Your <strong>personal collect QR</strong> below encodes your linked
+          <strong>FinWise_AI UPI</strong> (<code class="small">@spft</code>) so
+          someone can pay you from any UPI app (they enter the amount). To
+          <strong>record it in FinWise_AI</strong>: when the money has arrived, fill
+          the <strong>Receive</strong> form with that amount and your PIN/OTP —
+          your <strong>balance</strong> and <strong>transaction history</strong>
+          update immediately (demo settlement).
+        </p>
+        {% if receive_collect %}
+        <div
+          class="card border border-secondary-subtle rounded-3 mb-3 upi-receive-qr-card"
+          style="
+            background: color-mix(
+              in srgb,
+              var(--bg-panel) 92%,
+              var(--primary) 8%
+            );
+          "
+        >
+          <div class="card-body py-3">
+            <p
+              class="small fw-bold text-uppercase mb-2"
+              style="letter-spacing: 0.06em; font-size: 0.65rem"
+            >
+              Your receive QR
+            </p>
+            <p class="small text-muted mb-3 mb-md-2">
+              Payer scans and types ₹ in their app — no fixed amount in the QR.
+            </p>
+            <div class="row g-3 align-items-center">
+              <div class="col-auto mx-auto mx-sm-0">
+                <div class="bg-white p-2 rounded-3 shadow-sm d-inline-block">
+                  <img
+                    id="spft-receive-qr-img"
+                    src="data:image/png;base64,{{ receive_collect.qr_b64 }}"
+                    alt="UPI collect QR for your FinWise_AI VPA"
+                    width="200"
+                    height="200"
+                    class="d-block img-fluid"
+                    style="max-width: 200px"
+                  />
+                </div>
+              </div>
+              <div class="col">
+                <p class="small mb-1">
+                  <span class="text-muted">Collect on</span>
+                  <strong class="text-break" data-spft-receive-vpa
+                    >{{ receive_collect.vpa }}</strong
+                  >
+                </p>
+                <p
+                  class="small text-muted text-break font-monospace mb-2"
+                  id="spft-receive-uri-line"
+                >
+                  {{ receive_collect.uri }}
+                </p>
+                <a
+                  class="btn btn-sm btn-success"
+                  id="spft-receive-open-upi"
+                  href="{{ receive_collect.uri }}"
+                  >Open in UPI app</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %} {% if not has_linked_banks|default(false) %}
+        <p class="small text-warning mb-0">
+          Link a bank on this page to enable receive.
+        </p>
+        {% else %}
+        <form
+          method="post"
+          action="{{ url_for('process_upi_receive') }}"
+          class="row g-3 upi-form-grid"
+          id="upi-receive-form"
+          data-spft-auto-location
+          {% if user.account_type and user.account_type.value == 'child' %}data-spft-force-location="1"{% endif %}
+        >
+          <div class="col-12">
+            <div class="upi-section-head">Record received amount</div>
+          </div>
+          <div class="col-12">
+            <label
+              class="form-label"
+              id="spft-upi-receive-bank-lbl"
+              for="spft-upi-receive-bank-btn"
+              >Credit to bank <span class="text-danger">*</span></label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-upi-receive-bank-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-upi-receive-bank-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-upi-receive-bank-lbl"
+              >
+                <span
+                  id="spft-upi-receive-bank-label"
+                  class="text-truncate text-start flex-grow-1"
+                  >{% if _upi_bank_sel.acc %}{{ _upi_bank_sel.acc.bank_name }}{%
+                  if _upi_bank_sel.acc.is_primary %} (primary){% endif %} — {{
+                  _upi_bank_sel.acc.spft_upi_vpa or 'UPI pending' }}{% endif
+                  %}</span
+                >
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-upi-receive-bank-btn"
+              >
+                {% for b in bank_accounts %}
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if _upi_bank_sel.acc and _upi_bank_sel.acc.id == b.id %} active{% endif %}"
+                    role="option"
+                    data-value="{{ b.id }}"
+                    aria-selected="{{ 'true' if _upi_bank_sel.acc and _upi_bank_sel.acc.id == b.id else 'false' }}"
+                  >
+                    {{ b.bank_name }}{% if b.is_primary %} (primary){% endif %}
+                    — {{ b.spft_upi_vpa or 'UPI pending' }}
+                  </button>
+                </li>
+                {% endfor %}
+              </ul>
+              <input
+                type="hidden"
+                name="bank_account_id_receive"
+                id="spft-upi-receive-bank-select"
+                value="{{ _upi_bank_sel.acc.id if _upi_bank_sel.acc else '' }}"
+                required
+              />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"
+              >Amount (INR) <span class="text-danger">*</span></label
+            >
+            <input
+              type="number"
+              name="amount"
+              class="form-control"
+              step="0.01"
+              min="0.01"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Payer name (optional)</label>
+            <input
+              type="text"
+              name="payer_name"
+              class="form-control"
+              placeholder="Who paid you"
+              autocomplete="name"
+            />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Payer UPI ID (optional)</label>
+            <input
+              type="text"
+              name="payer_upi"
+              class="form-control"
+              placeholder="name@paytm"
+              autocomplete="off"
+            />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Note (optional)</label>
+            <input
+              type="text"
+              name="receive_note"
+              class="form-control"
+              placeholder="Rent, refund, etc."
+            />
+          </div>
+          {% if user.upi_pin_hash %}
+          <div class="col-md-6">
+            <label class="form-label"
+              >UPI PIN <span class="text-danger">*</span></label
+            >
+            <input
+              type="password"
+              name="upi_pin_receive"
+              class="form-control"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="[0-9]{4}"
+              required
+              autocomplete="one-time-code"
+            />
+          </div>
+          {% else %}
+          <div class="col-md-6">
+            <label class="form-label"
+              >Payment OTP <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              name="payment_otp_receive"
+              class="form-control"
+              maxlength="6"
+              required
+              autocomplete="one-time-code"
+            />
+          </div>
+          {% endif %}
+          <div class="col-12">
+            {% if user.account_type.value != 'child' %}
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="spft-upi-receive-save-location"
+                data-spft-location-opt-in
+                checked
+              />
+              <label
+                class="form-check-label small"
+                for="spft-upi-receive-save-location"
+                >Attach current location to this receive entry (for the
+                map)</label
+              >
+            </div>
+            {% else %}
+            <p class="small text-muted mb-2">
+              Location is auto-captured for child receive entries.
+            </p>
+            {% endif %}
+            <input type="hidden" name="location_address" value="" />
+            <input type="hidden" name="location_lat" value="" />
+            <input type="hidden" name="location_lng" value="" />
+            <p class="small text-muted mb-1">
+              <span class="badge bg-secondary-soft">Status</span> Simulated
+              collect — same security step as Pay
+            </p>
+          </div>
+          <div class="col-12 d-flex gap-2 flex-wrap">
+            <button
+              type="submit"
+              class="btn btn-gradient upi-fab-lock btn-lg px-4 upi-premium-cta"
+            >
+              Receive
+            </button>
+          </div>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="upi-success-overlay" id="upi-success-overlay" aria-hidden="true">
+  <div class="upi-success-card">
+    <div class="upi-success-check" aria-hidden="true">✓</div>
+    <h5 class="mb-1">Payment queued</h5>
+    <p class="small text-muted mb-0">
+      We recorded your UPI request. Watch notifications for status updates.
+    </p>
+    <button
+      type="button"
+      class="btn btn-gradient btn-sm mt-3"
+      id="upi-success-dismiss"
+    >
+      Continue
+    </button>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  (function () {
+    var KEY = "spftUpiRecent";
+    var form = document.getElementById("upi-pay-form");
+    var vpaInput = document.getElementById("receiver_upi");
+    var nameInput = document.getElementById("receiver_name");
+    var datalist = document.getElementById("spft-upi-datalist");
+    var listHost = document.getElementById("spft-upi-recent-list");
+
+    function loadRecent() {
+      try {
+        return JSON.parse(localStorage.getItem(KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecent(entry) {
+      var r = loadRecent().filter(function (x) {
+        return x.vpa !== entry.vpa;
+      });
+      r.unshift(entry);
+      r = r.slice(0, 8);
+      try {
+        localStorage.setItem(KEY, JSON.stringify(r));
+      } catch (e) {}
+    }
+
+    function refreshUi() {
+      var rows = loadRecent();
+      if (datalist) {
+        datalist.innerHTML = "";
+        rows.forEach(function (x) {
+          var o = document.createElement("option");
+          o.value = x.vpa;
+          datalist.appendChild(o);
+        });
+      }
+      if (listHost) {
+        listHost.innerHTML = "";
+        if (!rows.length) {
+          listHost.textContent =
+            "Pay someone once — we will suggest their UPI ID next time.";
+          return;
+        }
+        rows.forEach(function (x) {
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-link btn-sm p-0 text-start";
+          btn.textContent = (x.name ? x.name + " · " : "") + x.vpa;
+          btn.addEventListener("click", function () {
+            vpaInput.value = x.vpa;
+            if (nameInput && x.name) nameInput.value = x.name;
+          });
+          li.appendChild(btn);
+          listHost.appendChild(li);
+        });
+      }
+    }
+
+    refreshUi();
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        if (e.defaultPrevented) return;
+        if (!form.checkValidity()) return;
+        var v = (vpaInput && vpaInput.value) || "";
+        var n = (nameInput && nameInput.value) || "";
+        if (v.indexOf("@") !== -1)
+          saveRecent({ vpa: v.trim(), name: n.trim() });
+        refreshUi();
+        var ov = document.getElementById("upi-success-overlay");
+        if (ov) {
+          setTimeout(function () {
+            ov.classList.add("is-visible");
+            ov.setAttribute("aria-hidden", "false");
+          }, 400);
+        }
+      });
+    }
+
+    var dismiss = document.getElementById("upi-success-dismiss");
+    var overlay = document.getElementById("upi-success-overlay");
+    if (dismiss && overlay) {
+      dismiss.addEventListener("click", function () {
+        overlay.classList.remove("is-visible");
+        overlay.setAttribute("aria-hidden", "true");
+      });
+    }
+  })();
+</script>
+<script>
+  (function () {
+    function bindBankDropdown(wrapId, hiddenId, labelId, dispatchChange) {
+      var wrap = document.getElementById(wrapId);
+      var hidden = document.getElementById(hiddenId);
+      var labelEl = document.getElementById(labelId);
+      var toggleBtn = wrap
+        ? wrap.querySelector(".spft-custom-select-toggle")
+        : null;
+      function applyUi(val) {
+        var v = val == null ? "" : String(val);
+        if (!wrap || !labelEl) return;
+        var done = false;
+        wrap
+          .querySelectorAll(".spft-custom-select-option")
+          .forEach(function (b) {
+            var dv = b.getAttribute("data-value");
+            var on = String(dv) === v;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+            if (on && !done) {
+              labelEl.textContent = (b.textContent || "").trim();
+              done = true;
+            }
+          });
+      }
+      function setValue(raw) {
+        if (!hidden) return;
+        hidden.value = raw == null ? "" : String(raw);
+        applyUi(hidden.value);
+        if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+          var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+          if (inst) inst.hide();
+        }
+        if (dispatchChange)
+          hidden.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      if (!wrap || !hidden) return;
+      wrap
+        .querySelectorAll(".spft-custom-select-option")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setValue(this.getAttribute("data-value"));
+          });
+        });
+      applyUi(hidden.value);
+      if (dispatchChange)
+        hidden.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    bindBankDropdown(
+      "spft-upi-bank-wrap",
+      "spft-upi-bank-value",
+      "spft-upi-bank-label",
+      false,
+    );
+    bindBankDropdown(
+      "spft-upi-receive-bank-wrap",
+      "spft-upi-receive-bank-select",
+      "spft-upi-receive-bank-label",
+      true,
+    );
+  })();
+</script>
+<script>
+  (function () {
+    var sel = document.getElementById("spft-upi-receive-bank-select");
+    var img = document.getElementById("spft-receive-qr-img");
+    var uriLine = document.getElementById("spft-receive-uri-line");
+    var openBtn = document.getElementById("spft-receive-open-upi");
+    var vpaEl = document.querySelector("[data-spft-receive-vpa]");
+    if (!sel || !img || !uriLine || !openBtn || !vpaEl) return;
+
+    var api = {{ url_for("api_upi_collect_qr") | tojson }};
+
+    function setReceiveQrError(msg) {
+      img.classList.add("d-none");
+      img.removeAttribute("src");
+      img.alt = msg || "No collect QR for this account";
+      uriLine.textContent = msg || "";
+      openBtn.removeAttribute("href");
+      openBtn.setAttribute("aria-disabled", "true");
+      openBtn.classList.add("disabled");
+      vpaEl.textContent = msg || "—";
+    }
+
+    function refreshReceiveQr() {
+      var id = sel.value;
+      if (!id) return;
+      var url =
+        api + (api.indexOf("?") >= 0 ? "&" : "?") + "bank_account_id=" + encodeURIComponent(id);
+      fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } })
+        .then(function (r) {
+          return r.json().then(function (data) {
+            return { ok: r.ok, data: data };
+          });
+        })
+        .then(function (res) {
+          var data = res.data;
+          if (!res.ok || !data.ok) {
+            var err = (data && data.error) || "unavailable";
+            if (err === "no_vpa")
+              setReceiveQrError("UPI pending for this bank — link or pick another account.");
+            else setReceiveQrError("Could not load collect QR for this account.");
+            return;
+          }
+          openBtn.classList.remove("disabled");
+          openBtn.removeAttribute("aria-disabled");
+          img.classList.remove("d-none");
+          img.src = "data:image/png;base64," + data.qr_b64;
+          img.alt = "UPI collect QR for " + data.vpa;
+          vpaEl.textContent = data.vpa;
+          uriLine.textContent = data.uri;
+          openBtn.href = data.uri;
+        })
+        .catch(function () {
+          setReceiveQrError("Network error loading QR.");
+        });
+    }
+
+    sel.addEventListener("change", refreshReceiveQr);
+  })();
+</script>
+{% endblock %}

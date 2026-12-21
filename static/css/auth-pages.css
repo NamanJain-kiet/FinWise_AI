@@ -1,0 +1,518 @@
+/**
+ * SPFT — Login & register: layout + visuals aligned with landing (glass, gradients).
+ * Loaded after auth-showcase.css. Does not change form field names or POST behavior.
+ *
+ * Background atmosphere: body.theme-body only (same family as landing). No second
+ * full-bleed ::before sheet — that read as an extra frosted “wrapper” around the columns.
+ */
+
+.spft-auth-shell {
+  --spft-auth-r-card: 28px;
+  --spft-auth-r-control: 14px;
+  --spft-auth-r-btn: 16px;
+  position: relative;
+  /* visible: hover lift + 3D tilt extend past the box; clip was cutting cards/shadows */
+  overflow-x: visible;
+  overflow-y: visible;
+  isolation: isolate;
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* Login / register: flex ancestors used min-height:0 — keep hover/tilt paint outside without clipping */
+body.spft-auth-page .spft-guest-auth-wrap,
+body.spft-auth-page .spft-guest-auth-wrap > .container.page-shell {
+  overflow: visible !important;
+}
+
+/* Breathing room so translateY(-4px), larger shadows, and tilt don’t hit the row edge */
+.spft-auth-shell .spft-auth-layout.register-hero {
+  padding-top: clamp(0.5rem, 2vw, 1rem);
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.spft-auth-shell .spft-auth-copy-col,
+.spft-auth-shell .spft-auth-form-col {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+/* Top navigation strip */
+.spft-auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  text-decoration: none;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0;
+  border-radius: 10px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.spft-auth-back:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.spft-auth-back:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.dark-theme .spft-auth-back {
+  color: #c7d2fe;
+}
+
+.dark-theme .spft-auth-back:hover {
+  color: #e0e7ff;
+}
+
+/* Hero / copy column — glass panel (landing-adjacent) */
+.spft-auth-hero-panel {
+  position: relative;
+  border-radius: var(--spft-auth-r-card);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 45%, rgba(255, 255, 255, 0.22));
+  background: color-mix(in srgb, var(--bg-panel) 58%, transparent);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 12px 40px color-mix(in srgb, var(--primary) 8%, transparent);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+}
+
+.dark-theme .spft-auth-hero-panel {
+  background: color-mix(in srgb, var(--bg-panel) 52%, rgba(49, 46, 129, 0.35));
+  border-color: rgba(165, 180, 252, 0.16);
+  backdrop-filter: blur(22px) saturate(1.1);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+}
+
+.spft-auth-hero-panel .badge-soft {
+  margin-bottom: 0.65rem;
+}
+
+/* Form column card — stronger glass, landing-style edge */
+.spft-auth-shell .spft-auth-form-3d.card.shine {
+  border-radius: var(--spft-auth-r-card);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 40%, rgba(255, 255, 255, 0.2));
+  backdrop-filter: blur(22px) saturate(1.12);
+  -webkit-backdrop-filter: blur(22px) saturate(1.12);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--bg-panel) 62%, transparent),
+    color-mix(in srgb, var(--bg-panel) 68%, transparent),
+    color-mix(in srgb, var(--primary) 6%, transparent)
+  ) !important;
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.04),
+    0 16px 48px color-mix(in srgb, var(--primary) 12%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark-theme .spft-auth-shell .spft-auth-form-3d.card.shine {
+  border-color: rgba(165, 180, 252, 0.14);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--bg-panel) 55%, transparent),
+    color-mix(in srgb, var(--bg-panel) 62%, transparent),
+    color-mix(in srgb, #7c3aed 8%, transparent)
+  ) !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    0 20px 56px color-mix(in srgb, var(--primary) 10%, transparent);
+  backdrop-filter: blur(24px) saturate(1.08);
+  -webkit-backdrop-filter: blur(24px) saturate(1.08);
+}
+
+.spft-auth-shell .spft-auth-form-3d.card {
+  /* Bootstrap .card is flex column; avoid stretching with a taller sibling column */
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.spft-auth-shell .spft-auth-form-3d .card-body {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  /* Default BS .card-body is flex: 1 1 auto — creates empty space when the card is stretched */
+  flex: 0 1 auto;
+}
+
+/* Eyebrow + form title hierarchy */
+.spft-auth-shell .eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 0.35rem;
+}
+
+.dark-theme .spft-auth-shell .eyebrow {
+  color: #a5b4fc;
+  text-shadow: 0 0 14px rgba(129, 140, 248, 0.35);
+}
+
+.spft-auth-shell .spft-auth-form-3d h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+}
+
+/* Register: step header row */
+.spft-auth-register-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Logical section breaks inside the registration form */
+.spft-auth-form-section-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent-strong);
+  margin-top: 0.25rem;
+}
+
+.dark-theme .spft-auth-form-section-label {
+  color: #c7d2fe;
+}
+
+.spft-auth-step-pill {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  background: color-mix(in srgb, var(--primary) 14%, var(--bg-secondary));
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.dark-theme .spft-auth-step-pill {
+  color: #e0e7ff;
+  background: color-mix(in srgb, #312e81 40%, transparent);
+  border-color: rgba(165, 180, 252, 0.35);
+}
+
+.spft-auth-shell .progress {
+  height: 0.45rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg-secondary) 85%, var(--primary) 15%);
+}
+
+.spft-auth-shell .progress-bar.bg-gradient {
+  background: linear-gradient(90deg, #4f46e5, #7c3aed, #6366f1) !important;
+}
+
+/* Primary actions */
+.spft-auth-shell .btn-gradient {
+  border-radius: var(--spft-auth-r-btn);
+  font-weight: 700;
+  min-height: 46px;
+}
+
+.spft-auth-shell .btn-outline-light {
+  border-radius: var(--spft-auth-r-btn);
+  font-weight: 600;
+  border-width: 2px;
+}
+
+/* Form controls — slightly rounder */
+.spft-auth-shell .form-control.glow,
+.spft-auth-shell .spft-custom-select-toggle {
+  border-radius: var(--spft-auth-r-control);
+}
+
+/* In-card notices */
+.spft-auth-shell .spft-auth-form-3d .alert {
+  border-radius: var(--spft-auth-r-control);
+}
+
+.spft-auth-shell .spft-auth-hero-panel .alert {
+  border-radius: var(--spft-auth-r-control);
+}
+
+.spft-auth-shell .dropdown-menu.spft-custom-select-menu {
+  border-radius: var(--spft-auth-r-control);
+}
+
+/* Tighter layout on small screens */
+@media (max-width: 991.98px) {
+  .spft-auth-shell .spft-auth-copy-col {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spft-auth-back {
+    transition: none;
+  }
+}
+
+/* 3D tilt (global initSpftCardTilt in app.js) — glass panels only, not the form card */
+.spft-auth-hero-panel[data-tilt-card] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.spft-auth-spotlight__item[data-tilt-card] {
+  transform-style: preserve-3d;
+}
+
+.spft-auth-playground[data-tilt-card] {
+  transform-style: preserve-3d;
+}
+
+.spft-auth-carousel[data-tilt-card] {
+  transform-style: preserve-3d;
+}
+
+.spft-auth-service[data-tilt-card] {
+  transform-style: preserve-3d;
+}
+
+/* ---------- Login & register: two columns, content height only ---------- */
+/* Wider than default Bootstrap container cap so hero + form breathe on large screens */
+.spft-auth-shell .spft-auth-shell__inner {
+  max-width: min(100%, 1320px);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/*
+ * See style.css: .register-hero rows with .spft-auth-layout are excluded from 100vh min-height.
+ * Login (lg+): row stretches so both glass cards match height; register stays content-sized.
+ */
+.spft-auth-shell .spft-auth-layout.register-hero {
+  min-height: 0;
+  height: auto;
+}
+
+.spft-auth-layout--login,
+.spft-auth-layout--register {
+  align-items: flex-start !important;
+  --bs-gutter-x: 1.75rem;
+  --bs-gutter-y: 1.75rem;
+}
+
+/* Login: on large screens, stretch both columns so the two glass cards share one height */
+@media (min-width: 992px) {
+  .spft-auth-shell--login .spft-auth-layout--login.register-hero {
+    align-items: stretch !important;
+  }
+}
+
+.spft-auth-layout--register .spft-auth-copy-col,
+.spft-auth-layout--register .spft-auth-form-col {
+  align-self: flex-start;
+}
+
+.spft-auth-layout--login .spft-auth-copy-col,
+.spft-auth-layout--login .spft-auth-form-col {
+  align-self: flex-start;
+}
+
+@media (min-width: 992px) {
+  .spft-auth-layout--login .spft-auth-copy-col,
+  .spft-auth-layout--login .spft-auth-form-col {
+    align-self: stretch;
+  }
+}
+
+@media (min-width: 992px) {
+  .spft-auth-layout--register .spft-auth-copy-col,
+  .spft-auth-layout--register .spft-auth-form-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spft-auth-layout--register .spft-auth-hero-panel,
+  .spft-auth-layout--register .spft-auth-form-3d {
+    flex: 0 1 auto;
+    min-height: 0;
+    height: auto;
+    width: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .spft-auth-layout--login .spft-auth-copy-col,
+  .spft-auth-layout--login .spft-auth-form-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spft-auth-layout--login .spft-auth-hero-panel,
+  .spft-auth-layout--login .spft-auth-form-3d {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .spft-auth-shell--login .spft-auth-form-3d.card {
+    flex: 1 1 auto;
+  }
+
+  .spft-auth-shell--login .spft-auth-form-3d .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/*
+ * Ambient blobs + heavy stacked shadows read as a second “card” behind the glass panel.
+ * Hide blobs and use a single soft shadow so the hero reads as one surface.
+ */
+.spft-auth-copy-col .spft-auth-ambient {
+  display: none;
+}
+
+/* Elevated glass panel — one subtle shadow (no purple “deck” behind the card) */
+.spft-auth-shell--login .spft-auth-hero-panel {
+  z-index: 1;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 4px 20px color-mix(in srgb, var(--primary) 6%, transparent),
+    0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.dark-theme .spft-auth-shell--login .spft-auth-hero-panel {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 4px 24px rgba(0, 0, 0, 0.25),
+    0 12px 36px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.spft-auth-shell--login .spft-auth-form-3d.card.shine {
+  z-index: 1;
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    0 12px 28px color-mix(in srgb, var(--primary) 14%, transparent),
+    0 28px 56px color-mix(in srgb, var(--primary) 10%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.dark-theme .spft-auth-shell--login .spft-auth-form-3d.card.shine {
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.35),
+    0 22px 56px color-mix(in srgb, var(--primary) 18%, transparent),
+    0 36px 72px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spft-auth-shell--login .spft-auth-hero-panel,
+  .spft-auth-shell--login .spft-auth-form-3d.card {
+    transition: box-shadow 0.35s ease;
+  }
+
+  .spft-auth-shell--login .spft-auth-hero-panel:hover,
+  .spft-auth-shell--login .spft-auth-form-3d.card.shine:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.14) inset,
+      0 6px 28px color-mix(in srgb, var(--primary) 9%, transparent),
+      0 16px 40px rgba(15, 23, 42, 0.08);
+  }
+
+  .dark-theme .spft-auth-shell--login .spft-auth-hero-panel:hover,
+  .dark-theme .spft-auth-shell--login .spft-auth-form-3d.card.shine:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.08) inset,
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      0 18px 44px color-mix(in srgb, var(--primary) 14%, transparent);
+  }
+}
+
+/* Password visibility toggle — login + register */
+.spft-password-wrap {
+  position: relative;
+  display: block;
+}
+
+.spft-password-wrap .form-control {
+  padding-right: 3.1rem;
+}
+
+.spft-password-toggle {
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.12s ease, opacity 0.12s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.spft-password-toggle:active {
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spft-password-toggle {
+    transition: none;
+  }
+}
+
+.spft-password-toggle:focus-visible {
+  outline: 2px solid rgba(79, 70, 229, 0.45);
+  outline-offset: 2px;
+}
+
+/* Visible password: icon tint only — no chip, ring, or glow */
+.spft-password-toggle[aria-pressed='true'] {
+  color: var(--primary-dark);
+  background: transparent;
+  box-shadow: none;
+}
+
+.spft-password-toggle__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.spft-password-toggle__icon[hidden] {
+  display: none !important;
+}
+
+.dark-theme .spft-password-toggle {
+  background: transparent;
+  color: #cbd5e1;
+  box-shadow: none;
+}
+
+.dark-theme .spft-password-toggle[aria-pressed='true'] {
+  color: #a5b4fc;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dark-theme .spft-password-toggle:focus-visible {
+  outline-color: rgba(165, 180, 252, 0.65);
+}

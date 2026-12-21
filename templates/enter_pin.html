@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}UPI PIN - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center upi-gpay-shell" data-rise>
+  <div class="col-12 col-md-6 col-lg-5">
+    <div class="card shine form-card">
+      <div class="card-body">
+        <p class="eyebrow mb-1">Security</p>
+        <h3 class="mb-2">{% if user.upi_pin_hash %}Change UPI PIN{% else %}Set UPI PIN{% endif %}</h3>
+        <p class="text-muted small mb-4">4-digit PIN (like Google Pay / PhonePe). Required for each payment once set. Stored as a hash only.</p>
+        <form method="post" class="row g-3" autocomplete="off">
+          {% if user.upi_pin_hash %}
+          <div class="col-12">
+            <label class="form-label">Current PIN</label>
+            <input type="password" name="current_pin" class="form-control glow" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required />
+          </div>
+          {% endif %}
+          <div class="col-12">
+            <label class="form-label">New PIN</label>
+            <input type="password" name="upi_pin" class="form-control glow" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Confirm PIN</label>
+            <input type="password" name="upi_pin_confirm" class="form-control glow" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required />
+          </div>
+          <div class="col-12 d-grid gap-2">
+            <button type="submit" class="btn btn-gradient">Save PIN</button>
+            <a href="{{ url_for('upi_payment_page') }}" class="btn btn-outline-light btn-sm">Back to Pay</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,994 @@
+[
+  {
+    "code": "BOB",
+    "label": "Bank of Baroda",
+    "category": "Public Sector Bank",
+    "color": "#F48120",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/b/b5/Bank_of_Baroda_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbankofbaroda.in&size=256"
+  },
+  {
+    "code": "BOI",
+    "label": "Bank of India",
+    "category": "Public Sector Bank",
+    "color": "#E85D04",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/5/55/Bank_of_India_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbankofindia.co.in&size=256"
+  },
+  {
+    "code": "BOM",
+    "label": "Bank of Maharashtra",
+    "category": "Public Sector Bank",
+    "color": "#00529C",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Bank_of_Maharashtra_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbankofmaharashtra.in&size=256"
+  },
+  {
+    "code": "CANARA",
+    "label": "Canara Bank",
+    "category": "Public Sector Bank",
+    "color": "#00A651",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Canara_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fcanarabank.com&size=256"
+  },
+  {
+    "code": "CBI",
+    "label": "Central Bank of India",
+    "category": "Public Sector Bank",
+    "color": "#004C97",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Central_Bank_of_India_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fcentralbankofindia.co.in&size=256"
+  },
+  {
+    "code": "INDIANB",
+    "label": "Indian Bank",
+    "category": "Public Sector Bank",
+    "color": "#004B8D",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Indian_Bank_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Findianbank.in&size=256"
+  },
+  {
+    "code": "IOB",
+    "label": "Indian Overseas Bank",
+    "category": "Public Sector Bank",
+    "color": "#1E4694",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Indian_Overseas_Bank_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fiob.in&size=256"
+  },
+  {
+    "code": "PSB",
+    "label": "Punjab & Sind Bank",
+    "category": "Public Sector Bank",
+    "color": "#0F4C81",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fpsbindia.co.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "PNB",
+    "label": "Punjab National Bank",
+    "category": "Public Sector Bank",
+    "color": "#0B4F9C",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Punjab_National_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fpnbindia.in&size=256"
+  },
+  {
+    "code": "SBI",
+    "label": "State Bank of India",
+    "category": "Public Sector Bank",
+    "color": "#224B96",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/81/State_Bank_of_India_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsbi.co.in&size=256"
+  },
+  {
+    "code": "UCO",
+    "label": "UCO Bank",
+    "category": "Public Sector Bank",
+    "color": "#004990",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/8/8c/UCO_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fucobank.com&size=256"
+  },
+  {
+    "code": "UNION",
+    "label": "Union Bank of India",
+    "category": "Public Sector Bank",
+    "color": "#FF6600",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Union_Bank_of_India_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Funionbankofindia.co.in&size=256"
+  },
+  {
+    "code": "AXIS",
+    "label": "Axis Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#800080",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Axis_Bank_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Faxisbank.com&size=256"
+  },
+  {
+    "code": "BANDHAN",
+    "label": "Bandhan Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#5C2D91",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Bandhan_Bank_Svg_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbandhanbank.com&size=256"
+  },
+  {
+    "code": "CUB",
+    "label": "City Union Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#C41E3A",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/2/21/City_Union_Bank.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fcityunionbank.in&size=256"
+  },
+  {
+    "code": "CSB",
+    "label": "CSB Bank Limited",
+    "category": "Private Sector Bank",
+    "color": "#0E3A59",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9f/CSB_Bank_New_Logo-02.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fcsbbank.com&size=256"
+  },
+  {
+    "code": "DCB",
+    "label": "DCB Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#003D7A",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/19/Development_Credit_Bank.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fdcbbank.com&size=256"
+  },
+  {
+    "code": "DHANLAX",
+    "label": "Dhanlaxmi Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#8B1538",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fdhanbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "FEDERAL",
+    "label": "Federal Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#004E98",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Federal_bank_India.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ffederalbank.co.in&size=256"
+  },
+  {
+    "code": "HDFC",
+    "label": "HDFC Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#004C8F",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/2d/HDFC_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fhdfcbank.com&size=256"
+  },
+  {
+    "code": "ICICI",
+    "label": "ICICI Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#F37A20",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/1d/ICICI_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ficicibank.com&size=256"
+  },
+  {
+    "code": "IDBI",
+    "label": "IDBI Bank Limited",
+    "category": "Private Sector Bank",
+    "color": "#007F3D",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/4/41/IDBI_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fidbibank.in&size=256"
+  },
+  {
+    "code": "IDFCFIRST",
+    "label": "IDFC FIRST Bank Limited",
+    "category": "Private Sector Bank",
+    "color": "#73246C",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/c/c5/IDFC_First_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fidfcfirstbank.com&size=256"
+  },
+  {
+    "code": "INDUS",
+    "label": "IndusInd Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#ED1C24",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/5/5a/IndusInd_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Findusind.com&size=256"
+  },
+  {
+    "code": "JKB",
+    "label": "Jammu & Kashmir Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#006B3F",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/1/12/Jammu_%26_Kashmir_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fjkbank.com&size=256"
+  },
+  {
+    "code": "KARNATAKA",
+    "label": "Karnataka Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#B8860B",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fkarnatakabank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "KVB",
+    "label": "Karur Vysya Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#003B7A",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/92/Karur_Vysya_Bank.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fkvb.co.in&size=256"
+  },
+  {
+    "code": "KOTAK",
+    "label": "Kotak Mahindra Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#EC1C24",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/30/Kotak_Mahindra_Group_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fkotak.com&size=256"
+  },
+  {
+    "code": "NAINITAL",
+    "label": "Nainital Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#1B5E20",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fnainitalbank.co.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RBL",
+    "label": "RBL Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#003978",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/8/8d/RBL_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Frblbank.com&size=256"
+  },
+  {
+    "code": "SIB",
+    "label": "South Indian Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#003DA5",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/8/81/South_Indian_Bank_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsouthindianbank.com&size=256"
+  },
+  {
+    "code": "TMB",
+    "label": "Tamilnad Mercantile Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#B71C1C",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ftmb.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "YESB",
+    "label": "YES Bank Ltd.",
+    "category": "Private Sector Bank",
+    "color": "#00418D",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/5/5a/YES_Bank_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fyesbank.in&size=256"
+  },
+  {
+    "code": "COASTAL",
+    "label": "Coastal Local Area Bank Ltd",
+    "category": "Local Area Bank",
+    "color": "#0277BD",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fcoastalareabank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "KBSLAB",
+    "label": "Krishna Bhima Samruddhi LAB Ltd",
+    "category": "Local Area Bank",
+    "color": "#6A1B9A",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fkbsbank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "AUSFB",
+    "label": "AU Small Finance Bank Ltd.",
+    "category": "Small Finance Bank",
+    "color": "#C62828",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Faubank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "CAPSFB",
+    "label": "Capital Small Finance Bank Ltd",
+    "category": "Small Finance Bank",
+    "color": "#1565C0",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbankcasf.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "EQUITAS",
+    "label": "Equitas Small Finance Bank Ltd",
+    "category": "Small Finance Bank",
+    "color": "#00838F",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fequitasbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "ESAF",
+    "label": "ESAF Small Finance Bank Ltd.",
+    "category": "Small Finance Bank",
+    "color": "#2E7D32",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fesafbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "JANA",
+    "label": "Jana Small Finance Bank Ltd",
+    "category": "Small Finance Bank",
+    "color": "#283593",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fjanabank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SHIVALIK",
+    "label": "Shivalik Small Finance Bank Ltd.",
+    "category": "Small Finance Bank",
+    "color": "#37474F",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fshivalikbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SLICESFB",
+    "label": "Slice Small Finance Bank Ltd.",
+    "category": "Small Finance Bank",
+    "color": "#6A1B9A",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsliceit.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SURYODAY",
+    "label": "Suryoday Small Finance Bank Ltd.",
+    "category": "Small Finance Bank",
+    "color": "#C2185B",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsuryodaybank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "UJJIVAN",
+    "label": "Ujjivan Small Finance Bank Ltd.",
+    "category": "Small Finance Bank",
+    "color": "#E65100",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fujjivansfb.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "UNITY",
+    "label": "Unity Small Finance Bank Ltd.",
+    "category": "Small Finance Bank",
+    "color": "#00695C",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Funitybank.co.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "UTKARSH",
+    "label": "Utkarsh Small Finance Bank Ltd.",
+    "category": "Small Finance Bank",
+    "color": "#4527A0",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Futkarsh.bank&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "AIRTELPB",
+    "label": "Airtel Payments Bank Ltd",
+    "category": "Payments Bank",
+    "color": "#E60012",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Airtel_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fairtel.in&size=256"
+  },
+  {
+    "code": "FINOPB",
+    "label": "FINO Payments Bank Ltd",
+    "category": "Payments Bank",
+    "color": "#1565C0",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ffinobank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "IPPB",
+    "label": "India Post Payments Bank Ltd",
+    "category": "Payments Bank",
+    "color": "#D84315",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fippbonline.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "JIOPB",
+    "label": "Jio Payments Bank Ltd",
+    "category": "Payments Bank",
+    "color": "#0A2885",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fjiobank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "NSDLPB",
+    "label": "NSDL Payments Bank Limited",
+    "category": "Payments Bank",
+    "color": "#1A237E",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fnsdlbank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "PAYTMPB",
+    "label": "Paytm Payments Bank Ltd",
+    "category": "Payments Bank",
+    "color": "#00BAF2",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fpaytmpaymentsbank.com&size=256"
+  },
+  {
+    "code": "RRB_APGB",
+    "label": "Andhra Pradesh Grameena Bank",
+    "category": "Regional Rural Bank",
+    "color": "#0D47A1",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fandhrapragathigrameenabank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_APRB",
+    "label": "Arunachal Pradesh Rural Bank",
+    "category": "Regional Rural Bank",
+    "color": "#455A64",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Faprb.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_AGVB",
+    "label": "Assam Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#33691E",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fassamgraminbank.org&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_BGB",
+    "label": "Bihar Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#B71C1C",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbihargraminbank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_CGGB",
+    "label": "Chhattisgarh Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#FF6F00",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fchhattisgarhgraminbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_GGB",
+    "label": "Gujarat Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#283593",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fgujaratgraminbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_HRGB",
+    "label": "Haryana Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#558B2E",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fharyanagraminbank.org&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_HPGB",
+    "label": "Himachal Pradesh Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#0277BD",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fhimachalpradeshgraminbank.org&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_JKGB",
+    "label": "Jammu and Kashmir Grameen Bank",
+    "category": "Regional Rural Bank",
+    "color": "#004D40",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fjkgrameenbank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_JRGB",
+    "label": "Jharkhand Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#6A1B9A",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fjharkhandgraminbank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_KTKGB",
+    "label": "Karnataka Grameena Bank",
+    "category": "Regional Rural Bank",
+    "color": "#F57F17",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fkarnatakagraminbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_KGB",
+    "label": "Kerala Grameena Bank",
+    "category": "Regional Rural Bank",
+    "color": "#1B5E20",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fkeralagrameenbank.org&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_MPGB",
+    "label": "Madhya Pradesh Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#BF360C",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fmpgb.co.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_MHGB",
+    "label": "Maharashtra Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#4A148C",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fmahagramin.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_MNRB",
+    "label": "Manipur Rural Bank",
+    "category": "Regional Rural Bank",
+    "color": "#311B92",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fmanipurruralbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_MGRB",
+    "label": "Meghalaya Rural Bank",
+    "category": "Regional Rural Bank",
+    "color": "#006064",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fmeghalayaruralbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_MIZRB",
+    "label": "Mizoram Rural Bank",
+    "category": "Regional Rural Bank",
+    "color": "#33691E",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fmizoramruralbank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_NLARB",
+    "label": "Nagaland Rural Bank",
+    "category": "Regional Rural Bank",
+    "color": "#880E4F",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fnagalandruralbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_ODGB",
+    "label": "Odisha Grameen Bank",
+    "category": "Regional Rural Bank",
+    "color": "#E65100",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fodishabank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_PYGB",
+    "label": "Puducherry Grama Bank",
+    "category": "Regional Rural Bank",
+    "color": "#004D40",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fpygb.bank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_PNGB",
+    "label": "Punjab Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#01579B",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fpunjabgraminbank.org&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_RJGB",
+    "label": "Rajasthan Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#B71C1C",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Frajasthangraminbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_TNGB",
+    "label": "Tamil Nadu Grama Bank",
+    "category": "Regional Rural Bank",
+    "color": "#1565C0",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ftamilnadagramabank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_TSGB",
+    "label": "Telangana Grameena Bank",
+    "category": "Regional Rural Bank",
+    "color": "#6A1B9A",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ftelanganabank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_TRGB",
+    "label": "Tripura Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#33691E",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ftripuragraminbank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_UPGB",
+    "label": "Uttar Pradesh Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#C62828",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fupgb.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_UKGB",
+    "label": "Uttarakhand Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#2E7D32",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Futtarakhandgraminbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "RRB_WBGB",
+    "label": "West Bengal Gramin Bank",
+    "category": "Regional Rural Bank",
+    "color": "#00695C",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbangiyagrameenbank.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "ABBANK",
+    "label": "AB Bank Ltd.",
+    "category": "Foreign Bank",
+    "color": "#0D47A1",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fabbl.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "AMEX",
+    "label": "American Express Banking Corporation",
+    "category": "Foreign Bank",
+    "color": "#006FCF",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Famericanexpress.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "ANZ",
+    "label": "Australia and New Zealand Banking Group Ltd.",
+    "category": "Foreign Bank",
+    "color": "#007DB3",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fanz.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "BOFA",
+    "label": "Bank of America",
+    "category": "Foreign Bank",
+    "color": "#012169",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbankofamerica.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "BBK",
+    "label": "Bank of Bahrain and Kuwait B.S.C.",
+    "category": "Foreign Bank",
+    "color": "#004F6E",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbbkonline.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "BOCEYLON",
+    "label": "Bank of Ceylon",
+    "category": "Foreign Bank",
+    "color": "#FFD200",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbankofceylon.lk&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "BOCHINA",
+    "label": "Bank of China Limited",
+    "category": "Foreign Bank",
+    "color": "#A71E32",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbankofchina.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SCOTIA",
+    "label": "Bank of Nova Scotia",
+    "category": "Foreign Bank",
+    "color": "#EC111A",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fscotiabank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "BARCLAYS",
+    "label": "Barclays Bank Plc.",
+    "category": "Foreign Bank",
+    "color": "#00AEEF",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Barclays_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbarclays.co.uk&size=256"
+  },
+  {
+    "code": "BNPP",
+    "label": "BNP Paribas",
+    "category": "Foreign Bank",
+    "color": "#00965E",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/04/BNP_Paribas.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbnpparibas.com&size=256"
+  },
+  {
+    "code": "CITI",
+    "label": "Citibank N.A.",
+    "category": "Foreign Bank",
+    "color": "#056DAE",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Citi.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fciti.com&size=256"
+  },
+  {
+    "code": "RABO",
+    "label": "Cooperative Rabobank U.A.",
+    "category": "Foreign Bank",
+    "color": "#FF6600",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Frabobank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "CREDAG",
+    "label": "Credit Agricole Corporate and Investment Bank",
+    "category": "Foreign Bank",
+    "color": "#00A94F",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fcredit-agricole.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "CTBC",
+    "label": "CTBC Bank Co., Ltd.",
+    "category": "Foreign Bank",
+    "color": "#E4002B",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fctbcbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "DBS",
+    "label": "DBS Bank India Limited",
+    "category": "Foreign Bank",
+    "color": "#CC0000",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/4e/DBS_Bank_Logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fdbs.com&size=256"
+  },
+  {
+    "code": "DEUTSCHE",
+    "label": "Deutsche Bank A.G.",
+    "category": "Foreign Bank",
+    "color": "#0018A8",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Deutsche_Bank_logo_without_wordmark.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fdb.com&size=256"
+  },
+  {
+    "code": "DOHA",
+    "label": "Doha Bank Q.P.S.C",
+    "category": "Foreign Bank",
+    "color": "#8B1538",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fdohabank.qa&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "ENBD",
+    "label": "Emirates NBD Bank P.J.S.C",
+    "category": "Foreign Bank",
+    "color": "#003B70",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Femiratesnbd.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "FAB",
+    "label": "First Abu Dhabi Bank PJSC",
+    "category": "Foreign Bank",
+    "color": "#003DA5",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbankfab.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "FIRSTRAND",
+    "label": "FirstRand Bank Limited",
+    "category": "Foreign Bank",
+    "color": "#5C2D91",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ffirstrand.co.za&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "HSBC",
+    "label": "Hong Kong and Shanghai Banking Corporation Limited",
+    "category": "Foreign Bank",
+    "color": "#DB0011",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/c/c2/HSBC_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fhsbc.co.in&size=256"
+  },
+  {
+    "code": "ICBC",
+    "label": "Industrial and Commercial Bank of China",
+    "category": "Foreign Bank",
+    "color": "#C8102E",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Ficbc.com.cn&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "IBK",
+    "label": "Industrial Bank of Korea",
+    "category": "Foreign Bank",
+    "color": "#0064A5",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fibk.co.kr&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "JPM",
+    "label": "J.P. Morgan Chase Bank N.A.",
+    "category": "Foreign Bank",
+    "color": "#117ACA",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fjpmorganchase.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "VTB",
+    "label": "JSC VTB Bank",
+    "category": "Foreign Bank",
+    "color": "#0D1A6D",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fvtb.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "HANA",
+    "label": "KEB Hana Bank",
+    "category": "Foreign Bank",
+    "color": "#0082CA",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fhanabank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "KOOKMIN",
+    "label": "Kookmin Bank",
+    "category": "Foreign Bank",
+    "color": "#E4002B",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fkbstar.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "MASHREQ",
+    "label": "Mashreqbank PSC",
+    "category": "Foreign Bank",
+    "color": "#FFD500",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fmashreqbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "MIZUHO",
+    "label": "Mizuho Bank Ltd.",
+    "category": "Foreign Bank",
+    "color": "#004C97",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fmizuhogroup.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "MUFG",
+    "label": "MUFG Bank, Ltd.",
+    "category": "Foreign Bank",
+    "color": "#E60012",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fbk.mufg.jp&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "NATWEST",
+    "label": "NatWest Markets Plc",
+    "category": "Foreign Bank",
+    "color": "#42145F",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fnatwest.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "NONGHYUP",
+    "label": "Nong Hyup Bank",
+    "category": "Foreign Bank",
+    "color": "#00A651",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fnhbank.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "MAYBANK",
+    "label": "PT Bank Maybank Indonesia TBK",
+    "category": "Foreign Bank",
+    "color": "#FFD100",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fmaybank2u.com.my&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "QNB",
+    "label": "Qatar National Bank (Q.P.S.C.)",
+    "category": "Foreign Bank",
+    "color": "#831F2A",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fqnb.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SBER",
+    "label": "Sberbank",
+    "category": "Foreign Bank",
+    "color": "#21A038",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsberbank.ru&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SBM",
+    "label": "SBM Bank (India) Limited",
+    "category": "Foreign Bank",
+    "color": "#C62828",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsbmbank.co.in&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SHINHAN",
+    "label": "Shinhan Bank",
+    "category": "Foreign Bank",
+    "color": "#0046AD",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fshinhanglobal.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SOCGEN",
+    "label": "Societe Generale",
+    "category": "Foreign Bank",
+    "color": "#E6002E",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsocietegenerale.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "SONALI",
+    "label": "Sonali Bank Ltd.",
+    "category": "Foreign Bank",
+    "color": "#FF6600",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsonalibank.com.bd&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "STANCHART",
+    "label": "Standard Chartered Bank",
+    "category": "Foreign Bank",
+    "color": "#006747",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Standard_Chartered_logo.svg",
+    "logo_backup": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsc.com&size=256"
+  },
+  {
+    "code": "SMBC",
+    "label": "Sumitomo Mitsui Banking Corporation",
+    "category": "Foreign Bank",
+    "color": "#004C97",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fsmbcgroup.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "UBS",
+    "label": "UBS AG",
+    "category": "Foreign Bank",
+    "color": "#E60000",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fubs.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "UOB",
+    "label": "United Overseas Bank Limited",
+    "category": "Foreign Bank",
+    "color": "#002469",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fuobgroup.com&size=256",
+    "logo_backup": null
+  },
+  {
+    "code": "WOORI",
+    "label": "Woori Bank",
+    "category": "Foreign Bank",
+    "color": "#0064A5",
+    "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https%3A%2F%2Fwooribank.com&size=256",
+    "logo_backup": null
+  }
+]

@@ -1,0 +1,28 @@
+{% if session.get('user_id') and current_user_obj and not is_admin_panel %}
+<a
+  href="{{ url_for('profile') }}"
+  class="spft-navbar-avatar-link"
+  title="Your profile"
+  aria-label="Open your profile"
+>
+  <span class="spft-navbar-avatar spft-avatar-protected">
+    {% if current_user_obj.profile_picture %}
+    <img
+      src="{{ url_for('account_avatar', v=current_user_obj.profile_picture) }}"
+      alt=""
+      width="34"
+      height="34"
+      draggable="false"
+      loading="lazy"
+    />
+    {% else %}
+    <span
+      class="spft-navbar-avatar__inner spft-navbar-avatar__inner--initials"
+      aria-hidden="true"
+      >{{ avatar_initials or '?' }}</span
+    >
+    {% endif %}
+    <span class="spft-navbar-avatar__live" aria-hidden="true"></span>
+  </span>
+</a>
+{% endif %}

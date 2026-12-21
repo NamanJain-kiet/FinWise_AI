@@ -1,0 +1,565 @@
+{# Promo ticker, carousel, and service chips for login / register #}
+<section class="spft-auth-showcase" aria-label="FinWise_AI highlights and tips">
+  <div
+    class="spft-auth-offer-ticker spft-auth-offer-ticker--3d"
+    role="region"
+    aria-label="FinWise_AI product highlights"
+  >
+    <div class="spft-auth-offer-ticker__track">
+      <div class="spft-auth-offer-ticker__dup" aria-hidden="false">
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">🇮🇳</span> Made for India — multi-bank personal finance in one workspace</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">📲</span> UPI-style pay &amp; receive, linked banks, per-account @spft VPAs</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">📊</span> Report download — IST month, full year, or custom HTML + copy as TSV</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">👨‍👩‍👧</span> Parent, child &amp; Individual (18+) modes, approvals &amp; bell alerts</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">🗺️</span> Transaction map, saving goals, budgets &amp; Chart.js insights</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">🛡️</span> Optional email OTP on sign-in, encrypted sensitive fields, AI from +</span
+        >
+      </div>
+      <div class="spft-auth-offer-ticker__dup" aria-hidden="true">
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">🇮🇳</span> Made for India — multi-bank personal finance in one workspace</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">📲</span> UPI-style pay &amp; receive, linked banks, per-account @spft VPAs</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">📊</span> Report download — IST month, full year, or custom HTML + copy as TSV</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">👨‍👩‍👧</span> Parent, child &amp; Individual (18+) modes, approvals &amp; bell alerts</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">🗺️</span> Transaction map, saving goals, budgets &amp; Chart.js insights</span
+        >
+        <span class="spft-auth-offer-pill"
+          ><span class="ico" aria-hidden="true">🛡️</span> Optional email OTP on sign-in, encrypted sensitive fields, AI from +</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="spft-auth-spotlight" aria-label="Product highlights">
+    <div class="spft-auth-spotlight__grid">
+      <div class="spft-auth-spotlight__item" data-tilt-card>
+        <span class="spft-auth-spotlight__label">Report download</span>
+        <span class="spft-auth-spotlight__detail">IST month · year · custom dates</span>
+      </div>
+      <div class="spft-auth-spotlight__item" data-tilt-card>
+        <span class="spft-auth-spotlight__label">UPI-style money</span>
+        <span class="spft-auth-spotlight__detail">Link, pay, history in one ledger</span>
+      </div>
+      <div class="spft-auth-spotlight__item" data-tilt-card>
+        <span class="spft-auth-spotlight__label">Household ready</span>
+        <span class="spft-auth-spotlight__detail">Approvals · map notes · 2FA option</span>
+      </div>
+    </div>
+  </div>
+
+  <section
+    class="spft-auth-playground"
+    aria-labelledby="spft-auth-playground-title"
+    data-tilt-card
+  >
+    <div class="spft-auth-playground__head">
+      <p class="spft-auth-playground__eyebrow">Interactive</p>
+      <h3 class="spft-auth-playground__title" id="spft-auth-playground-title">
+        Explore FinWise_AI in seconds
+      </h3>
+      <p class="spft-auth-playground__lede">
+        Tab through what FinWise_AI does today: linked banks, UPI-style pay and receive,
+        Report download (IST ranges), family approvals, maps, and dashboard
+        insights—aligned with the About page tour.
+      </p>
+    </div>
+    <div
+      class="spft-auth-playground__tabs"
+      role="tablist"
+      aria-label="FinWise_AI feature summary"
+    >
+      <button
+        type="button"
+        class="spft-auth-playground__tab"
+        role="tab"
+        id="spft-tab-pg-overview"
+        aria-selected="true"
+        aria-controls="spft-pg-overview"
+      >
+        Snapshots
+      </button>
+      <button
+        type="button"
+        class="spft-auth-playground__tab"
+        role="tab"
+        id="spft-tab-pg-upi"
+        aria-selected="false"
+        aria-controls="spft-pg-upi"
+        tabindex="-1"
+      >
+        UPI &amp; banks
+      </button>
+      <button
+        type="button"
+        class="spft-auth-playground__tab"
+        role="tab"
+        id="spft-tab-pg-family"
+        aria-selected="false"
+        aria-controls="spft-pg-family"
+        tabindex="-1"
+      >
+        Family flow
+      </button>
+      <button
+        type="button"
+        class="spft-auth-playground__tab"
+        role="tab"
+        id="spft-tab-pg-insights"
+        aria-selected="false"
+        aria-controls="spft-pg-insights"
+        tabindex="-1"
+      >
+        Dashboard helpers
+      </button>
+    </div>
+
+    <div
+      id="spft-pg-overview"
+      class="spft-auth-playground__panel spft-auth-playground__panel--active"
+      role="tabpanel"
+      aria-labelledby="spft-tab-pg-overview"
+    >
+      <p class="spft-auth-playground__panel-intro">
+        Short descriptions only—nothing here connects to your bank outside FinWise_AI.
+      </p>
+      <div class="spft-auth-mini-grid">
+        <div class="spft-auth-mini-card spft-auth-mini-card--tilt" data-tilt-card>
+          <span class="spft-auth-mini-card__ico" aria-hidden="true">➕</span>
+          <strong>Quick actions</strong>
+          <span class="spft-auth-mini-card__meta"
+            >Floating + menu: add expense, Pay via UPI, Report download, and AI
+            assistant—mirrored on mobile in the bottom shortcuts bar.</span
+          >
+        </div>
+        <div class="spft-auth-mini-card spft-auth-mini-card--tilt" data-tilt-card>
+          <span class="spft-auth-mini-card__ico" aria-hidden="true">📍</span>
+          <strong>Maps &amp; reports</strong>
+          <span class="spft-auth-mini-card__meta"
+            ><strong>/map</strong> plots transactions with locations;
+            <strong>Report download</strong> picks month, year, or custom dates, then opens a styled HTML sheet (with copy-as-TSV for spreadsheets).</span
+          >
+        </div>
+        <div class="spft-auth-mini-card spft-auth-mini-card--tilt" data-tilt-card>
+          <span class="spft-auth-mini-card__ico" aria-hidden="true">💡</span>
+          <strong>Smart insights</strong>
+          <span class="spft-auth-mini-card__meta"
+            >With a monthly budget set, you get threshold messages at 60%, 80%,
+            and 95% of that cap, plus goal-aware tips and top spend category
+            guidance when data exists.</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="spft-pg-upi"
+      class="spft-auth-playground__panel"
+      role="tabpanel"
+      aria-labelledby="spft-tab-pg-upi"
+      hidden
+    >
+      <p class="spft-auth-playground__panel-intro">
+        UPI-style flows follow familiar link, pay, OTP, and PIN steps; balances
+        update in FinWise_AI as you confirm—always reconcile settlement in your bank’s
+        official app.
+      </p>
+      <ul class="spft-auth-facts-list">
+        <li>
+          After sign-in you’ll use <strong>Link UPI</strong>, <strong>Pay via UPI</strong>,
+          PIN / OTP steps, and <strong>UPI history</strong>—the same routes as the sidebar.
+        </li>
+        <li>
+          Banks are chosen from the bundled Indian catalog with IFSC, balances,
+          masked numbers in lists, and optional UPI mobile on file per account.
+        </li>
+        <li>
+          Parents still see child pay requests through the same
+          <strong>Approvals</strong> queue as other spending.
+        </li>
+      </ul>
+    </div>
+
+    <div
+      id="spft-pg-family"
+      class="spft-auth-playground__panel"
+      role="tabpanel"
+      aria-labelledby="spft-tab-pg-family"
+      hidden
+    >
+      <p class="spft-auth-playground__panel-intro">
+        Parents, children, and 18+ individuals each get the right controls, with
+        direct child account view and a clear return path to parent mode.
+      </p>
+      <div class="spft-auth-family-demo" data-step="1">
+        <div class="spft-auth-family-demo__rail" aria-hidden="true">
+          <span class="spft-auth-family-demo__node spft-auth-family-demo__node--1"></span>
+          <span class="spft-auth-family-demo__node spft-auth-family-demo__node--2"></span>
+          <span class="spft-auth-family-demo__node spft-auth-family-demo__node--3"></span>
+          <span class="spft-auth-family-demo__line"></span>
+        </div>
+        <div class="spft-auth-family-demo__actions">
+          <button
+            type="button"
+            class="spft-auth-family-demo__btn"
+            data-set-step="1"
+          >
+            1 · Child request
+          </button>
+          <button
+            type="button"
+            class="spft-auth-family-demo__btn"
+            data-set-step="2"
+          >
+            2 · Parent reviews
+          </button>
+          <button
+            type="button"
+            class="spft-auth-family-demo__btn"
+            data-set-step="3"
+          >
+            3 · Approved &amp; logged
+          </button>
+        </div>
+        <p class="spft-auth-family-demo__caption">
+          Labels match the live <strong>/approvals</strong> queue, parent
+          monitoring, and bell notifications; steps are illustrative.
+        </p>
+      </div>
+    </div>
+
+    <div
+      id="spft-pg-insights"
+      class="spft-auth-playground__panel"
+      role="tabpanel"
+      aria-labelledby="spft-tab-pg-insights"
+      hidden
+    >
+      <p class="spft-auth-playground__panel-intro">
+        After login, the dashboard renders <strong>Chart.js</strong> summaries,
+        budget threshold cards (60% / 80% / 95%), top-category hints, goal
+        progress, and child-friendly wording when a child profile is active.
+      </p>
+      <ul class="spft-auth-facts-list">
+        <li>
+          <strong>Smart insight cards</strong> when a monthly budget exists:
+          messages at <strong>60%</strong>, <strong>80%</strong>, and
+          <strong>95%</strong> of that budget, plus a <strong>top category</strong>
+          suggestion when expenses roll up for the month.
+        </li>
+        <li>
+          <strong>Bell notifications</strong> for approval events and UPI status
+          changes over Socket.IO (same client bootstrap as the rest of the app).
+        </li>
+        <li>
+          <strong>Voice entry</strong> on the dashboard uses the browser&rsquo;s
+          speech recognition where available; it feeds the same command helpers
+          as the text AI flow.
+        </li>
+        <li>
+          <strong>Child safety defaults</strong> enforce expense-only transaction
+          flows and location capture for parent visibility and map activity.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="spft-auth-carousel-stage">
+    <div
+      id="spftAuthPromoCarousel"
+      class="carousel slide spft-auth-carousel"
+      data-tilt-card
+      data-bs-ride="carousel"
+      data-bs-interval="5600"
+      data-bs-touch="true"
+      aria-label="What FinWise_AI offers"
+    >
+      <div class="carousel-indicators spft-auth-carousel__dots">
+        {% for i in range(6) %}
+        <button
+          type="button"
+          data-bs-target="#spftAuthPromoCarousel"
+          data-bs-slide-to="{{ i }}"
+          {% if i == 0 %}class="active" aria-current="true"{% endif %}
+          aria-label="Slide {{ i + 1 }}"
+        ></button>
+        {% endfor %}
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="spft-auth-slide spft-auth-slide--split spft-auth-slide--s0">
+            <div class="spft-auth-slide__art" aria-hidden="true">
+              <div class="spft-auth-slide__art-inner spft-auth-slide__art-inner--slow">
+                <svg viewBox="0 0 140 120" width="140" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="aas0" x1="20" y1="20" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#6366f1" /><stop offset="1" stop-color="#a855f7" />
+                    </linearGradient>
+                    <linearGradient id="abs0" x1="70" y1="75" x2="70" y2="118" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#c7d2fe" stop-opacity="0" /><stop offset="1" stop-color="#6366f1" stop-opacity="0.35" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="70" cy="108" rx="48" ry="10" fill="url(#abs0)" />
+                  <rect x="28" y="24" width="84" height="68" rx="16" fill="url(#aas0)" opacity="0.9" />
+                  <rect x="36" y="36" width="68" height="44" rx="8" fill="rgba(255,255,255,0.2)" />
+                  <path d="M48 52h24M48 60h44M48 68h32" stroke="rgba(255,255,255,0.85)" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="102" cy="40" r="14" fill="#fef08a" opacity="0.95" />
+                  <text x="96" y="46" fill="#854d0e" font-size="14" font-weight="800">₹</text>
+                  <path d="M18 48l12-8v64l-12 8V48z" fill="#4f46e5" opacity="0.5" />
+                </svg>
+              </div>
+            </div>
+            <div class="spft-auth-slide__body">
+              <p class="spft-auth-slide__tag">What is FinWise_AI?</p>
+              <h2 class="spft-auth-slide__title">FinWise_AI</h2>
+              <p class="spft-auth-slide__text">
+                An India-focused workspace to <strong>track spending</strong>, <strong>plan budgets</strong>,
+                run <strong>UPI-style pay and receive</strong> alongside linked banks, and coordinate household money—with
+                <strong>Report download</strong> for IST month, year, or custom ranges.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-auth-slide spft-auth-slide--split spft-auth-slide--s1">
+            <div class="spft-auth-slide__art" aria-hidden="true">
+              <div class="spft-auth-slide__art-inner">
+                <svg viewBox="0 0 140 120" width="140" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="aas1" x1="30" y1="100" x2="110" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#22d3ee" /><stop offset="1" stop-color="#6366f1" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="24" y="72" width="20" height="36" rx="4" fill="url(#aas1)" opacity="0.85" />
+                  <rect x="52" y="56" width="20" height="52" rx="4" fill="url(#aas1)" opacity="0.95" />
+                  <rect x="80" y="40" width="20" height="68" rx="4" fill="url(#aas1)" />
+                  <rect x="108" y="64" width="20" height="44" rx="4" fill="url(#aas1)" opacity="0.75" />
+                  <path d="M20 92h104" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="4 4" opacity="0.5" />
+                  <circle cx="118" cy="28" r="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+                  <path d="M112 28l4 4 10-10" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="spft-auth-slide__body">
+              <p class="spft-auth-slide__tag">Budgets &amp; habits</p>
+              <h2 class="spft-auth-slide__title">See cash flow before it surprises you</h2>
+              <p class="spft-auth-slide__text">
+                Set category caps, watch <strong>live charts</strong>, and get gentle nudges — so exams, rent, and outings stay predictable.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-auth-slide spft-auth-slide--split spft-auth-slide--s2">
+            <div class="spft-auth-slide__art" aria-hidden="true">
+              <div class="spft-auth-slide__art-inner spft-auth-slide__art-inner--alt">
+                <svg viewBox="0 0 140 120" width="140" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="aas2" x1="40" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#0d9488" /><stop offset="1" stop-color="#4f46e5" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="34" y="20" width="72" height="88" rx="14" fill="#1e293b" />
+                  <rect x="42" y="32" width="56" height="68" rx="6" fill="url(#aas2)" opacity="0.25" />
+                  <circle cx="70" cy="58" r="22" stroke="rgba(255,255,255,0.9)" stroke-width="2" fill="none" class="spft-auth-svg-pulse" />
+                  <path d="M52 88h36" stroke="rgba(255,255,255,0.5)" stroke-width="6" stroke-linecap="round" />
+                  <rect x="58" y="94" width="24" height="4" rx="2" fill="#34d399" />
+                </svg>
+              </div>
+            </div>
+            <div class="spft-auth-slide__body">
+              <p class="spft-auth-slide__tag">UPI &amp; banks</p>
+              <h2 class="spft-auth-slide__title">Same rhythm as your everyday UPI apps</h2>
+              <p class="spft-auth-slide__text">
+                Link and verify your profile VPA, pay with PIN or OTP from a linked account, and keep <strong>UPI history</strong> next to manual entries—confirm final settlement in your bank’s official channels.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-auth-slide spft-auth-slide--split spft-auth-slide--s3">
+            <div class="spft-auth-slide__art" aria-hidden="true">
+              <div class="spft-auth-slide__art-inner">
+                <svg viewBox="0 0 140 120" width="140" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="48" cy="52" r="22" fill="#c4b5fd" opacity="0.9" />
+                  <circle cx="92" cy="48" r="20" fill="#a5b4fc" opacity="0.95" />
+                  <circle cx="70" cy="78" r="24" fill="#818cf8" />
+                  <path d="M48 46v12M92 42v12M70 74v14" stroke="#312e81" stroke-width="3" stroke-linecap="round" />
+                  <path d="M38 102c12-8 52-8 64 0" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="spft-auth-slide__body">
+              <p class="spft-auth-slide__tag">Family-first</p>
+              <h2 class="spft-auth-slide__title">Parents, kids &amp; adults — one system</h2>
+              <p class="spft-auth-slide__text">
+                <strong>Parent</strong> approvals, <strong>child</strong> requests, or a standalone <strong>18+ individual</strong> ledger — pick what fits your home.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-auth-slide spft-auth-slide--split spft-auth-slide--s4">
+            <div class="spft-auth-slide__art" aria-hidden="true">
+              <div class="spft-auth-slide__art-inner spft-auth-slide__art-inner--slow">
+                <svg viewBox="0 0 140 120" width="140" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M28 88 L70 32 L112 88 Z" fill="#e0e7ff" stroke="#6366f1" stroke-width="2" />
+                  <circle cx="52" cy="72" r="6" fill="#ef4444" />
+                  <circle cx="88" cy="64" r="6" fill="#22c55e" />
+                  <circle cx="72" cy="52" r="5" fill="#eab308" />
+                  <path d="M70 38v-8M56 48l-6-6M84 48l6-6" stroke="#4338ca" stroke-width="2" stroke-linecap="round" />
+                  <rect x="52" y="92" width="36" height="10" rx="3" fill="#4f46e5" opacity="0.85" />
+                </svg>
+              </div>
+            </div>
+            <div class="spft-auth-slide__body">
+              <p class="spft-auth-slide__tag">Maps &amp; exports</p>
+              <h2 class="spft-auth-slide__title">Where you spent — and proof for later</h2>
+              <p class="spft-auth-slide__text">
+                Open the <strong>transaction map</strong> for geo-tagged spends, then <strong>Report download</strong> to pick an IST month, full year, or inclusive custom dates and export a self-contained HTML sheet (sort, filter, copy visible as TSV).
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-auth-slide spft-auth-slide--split spft-auth-slide--s5">
+            <div class="spft-auth-slide__art" aria-hidden="true">
+              <div class="spft-auth-slide__art-inner">
+                <svg viewBox="0 0 140 120" width="140" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="aas5" x1="50" y1="25" x2="90" y2="95" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#34d399" /><stop offset="1" stop-color="#3b82f6" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M70 18 L118 40 V76 C118 96 70 108 70 108 C70 108 22 96 22 76 V40 Z" fill="url(#aas5)" opacity="0.88" />
+                  <path d="M52 58h36M52 68h28" stroke="rgba(255,255,255,0.85)" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="70" cy="48" r="10" fill="rgba(255,255,255,0.95)" />
+                  <path d="M66 48l4 4 8-8" stroke="#059669" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="spft-auth-slide__body">
+              <p class="spft-auth-slide__tag">Privacy &amp; security mindset</p>
+              <h2 class="spft-auth-slide__title">Your data, your deployment story</h2>
+              <p class="spft-auth-slide__text">
+                Passwords are <strong>hashed</strong>, optional <strong>email OTP</strong> on sign-in is available, sensitive bank and UPI fields are encrypted, and sessions respect who is signed in on shared devices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#spftAuthPromoCarousel"
+        data-bs-slide="prev"
+        aria-label="Previous slide"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#spftAuthPromoCarousel"
+        data-bs-slide="next"
+        aria-label="Next slide"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <p class="spft-auth-services-title mb-0">What you can do in FinWise_AI</p>
+  <div class="spft-auth-services" role="list">
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Charts, budgets, category splits, and weekday heatmaps update from the same ledger you use for Report download."
+      ><span class="ico" aria-hidden="true">📈</span> Live dashboards</span
+    >
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Link UPI, Pay via UPI, PIN/OTP checkout, and UPI history—same sidebar routes as after sign-in."
+      ><span class="ico" aria-hidden="true">💳</span> UPI-style hub</span
+    >
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Parent approvals, child accounts, spending limits, and the /approvals queue."
+      ><span class="ico" aria-hidden="true">👨‍👩‍👧</span> Family roles</span
+    >
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Choose IST calendar month, full year, or inclusive custom dates; open the branded HTML sheet and copy visible rows as TSV."
+      ><span class="ico" aria-hidden="true">📥</span> Report download</span
+    >
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Budget-threshold tips on the dashboard plus real-time bell notifications for approvals and UPI."
+      ><span class="ico" aria-hidden="true">🔔</span> Tips &amp; alerts</span
+    >
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Plot expenses on a map to see patterns by place."
+      ><span class="ico" aria-hidden="true">🗺️</span> Transaction map</span
+    >
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Track active saving goals, progress rings, and adjust targets anytime without breaking your history."
+      ><span class="ico" aria-hidden="true">🎯</span> Saving goals</span
+    >
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Admins open Analytics, Activity, and Feedback from the admin sidebar to review usage and submissions."
+      ><span class="ico" aria-hidden="true">🛡️</span> Admin panel</span
+    >
+    <span
+      class="spft-auth-service spft-auth-service--3d"
+      data-tilt-card
+      role="listitem"
+      tabindex="0"
+      data-spft-tip="Ask plain-language questions about spending, budgets, Report download, or UPI history from the + menu."
+      ><span class="ico" aria-hidden="true">🤖</span> AI assistant</span
+    >
+  </div>
+</section>

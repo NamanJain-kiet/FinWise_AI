@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard - FinWise_AI{% endblock %}
+
+{% block content %}
+<div class="card hero-panel mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label mb-1">Start date (optional)</label>
+        <input type="date" class="form-control" name="start_date" value="{{ chart_start_date }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label mb-1">End date (optional)</label>
+        <input type="date" class="form-control" name="end_date" value="{{ chart_end_date }}">
+      </div>
+      <div class="col-md-4 d-grid">
+        <button class="btn btn-gradient" type="submit">Apply exact range</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card hero-panel h-100">
+      <div class="card-body">
+      <div class="text-secondary small">Total Users</div>
+      <div class="h3 mb-0">{{ total_users }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card hero-panel h-100">
+      <div class="card-body">
+      <div class="text-secondary small">Active Users</div>
+      <div class="h3 mb-0">{{ active_users }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card hero-panel h-100">
+      <div class="card-body">
+      <div class="text-secondary small">Total Transactions</div>
+      <div class="h3 mb-0">{{ total_transactions }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card hero-panel h-100">
+      <div class="card-body">
+      <div class="text-secondary small">Total Feedbacks</div>
+      <div class="h3 mb-0">{{ total_feedbacks }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4" id="spft-admin-analytics">
+  <div class="col-lg-6">
+    <div class="card hero-panel">
+      <div class="card-body">
+      <div class="fw-semibold mb-2">Users Growth</div>
+      <canvas id="usersGrowthChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card hero-panel">
+      <div class="card-body">
+      <div class="fw-semibold mb-2">Daily Transactions</div>
+      <canvas id="dailyTxChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-12">
+    <div class="card hero-panel">
+      <div class="card-body">
+      <div class="fw-semibold mb-2">Category Spending (Top Expense Categories)</div>
+      <canvas id="categorySpendingChart" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-4">
+    <div class="card hero-panel h-100">
+      <div class="card-body">
+      <div class="fw-semibold mb-2">System Alert: High Spending</div>
+      {% if alerts_high_spend %}
+        {% for row in alerts_high_spend %}
+          <div class="small mb-2">
+            <span class="badge badge-soft me-1">High</span>
+            {{ row[0] or row[1] }} - Rs {{ '%.2f'|format(row[2] or 0) }}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="small text-secondary">No high spending alert right now.</div>
+      {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card hero-panel h-100">
+      <div class="card-body">
+      <div class="fw-semibold mb-2">System Alert: Frequent Transactions</div>
+      {% if alerts_frequent %}
+        {% for row in alerts_frequent %}
+          <div class="small mb-2">
+            <span class="badge badge-soft me-1">Frequent</span>
+            {{ row[0] or row[1] }} - {{ row[2] }} txns today
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="small text-secondary">No frequent transaction alert right now.</div>
+      {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card hero-panel h-100">
+      <div class="card-body">
+      <div class="fw-semibold mb-2">System Alert: Suspicious Activity</div>
+      {% if alerts_suspicious %}
+        {% for row in alerts_suspicious %}
+          <div class="small mb-2">
+            <span class="badge badge-soft me-1">Review</span>
+            {{ row[0] or row[1] }} - Rs {{ '%.2f'|format(row[2] or 0) }}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="small text-secondary">No suspicious alert right now.</div>
+      {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card hero-panel" id="spft-admin-feed">
+  <div class="card-body">
+    <div class="fw-semibold mb-2">Real-time Activity Feed</div>
+    <div id="activityFeed">
+      {% for item in activity_feed %}
+        <div class="small border-bottom border-secondary py-2">
+          <div>{{ item.event }}</div>
+          <div class="text-secondary">{{ item.meta }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const usersGrowthLabels = {{ user_growth_labels|safe }};
+  const usersGrowthValues = {{ user_growth_values|safe }};
+  const dailyTxLabels = {{ daily_tx_labels|safe }};
+  const dailyTxValues = {{ daily_tx_values|safe }};
+  const categoryLabels = {{ category_labels|safe }};
+  const categoryValues = {{ category_values|safe }};
+
+  function makeLineChart(id, labels, values, color) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new Chart(el, {
+      type: 'line',
+      data: { labels, datasets: [{ data: values, borderColor: color, backgroundColor: color + '40', tension: .35, fill: true }] },
+      options: { plugins: { legend: { display: false } }, scales: { y: { ticks: { color: '#cfd7ff' } }, x: { ticks: { color: '#cfd7ff' } } } }
+    });
+  }
+
+  function makeBarChart(id, labels, values, color) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new Chart(el, {
+      type: 'bar',
+      data: { labels, datasets: [{ data: values, backgroundColor: color }] },
+      options: { plugins: { legend: { display: false } }, scales: { y: { ticks: { color: '#cfd7ff' } }, x: { ticks: { color: '#cfd7ff' } } } }
+    });
+  }
+
+  makeLineChart('usersGrowthChart', usersGrowthLabels, usersGrowthValues, '#8b5cf6');
+  makeLineChart('dailyTxChart', dailyTxLabels, dailyTxValues, '#22d3ee');
+  makeBarChart('categorySpendingChart', categoryLabels, categoryValues, '#a78bfa');
+
+  async function refreshActivityFeed() {
+    try {
+      const res = await fetch('{{ url_for("admin_activity_feed") }}?limit=50', { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) return;
+      const data = await res.json();
+      const root = document.getElementById('activityFeed');
+      if (!root || !data.items) return;
+      root.innerHTML = data.items.map((item) => `
+        <div class="small border-bottom border-secondary py-2">
+          <div>${item.event || ''}</div>
+          <div class="text-secondary">${item.meta || ''}</div>
+        </div>
+      `).join('');
+    } catch (_) {}
+  }
+  setInterval(refreshActivityFeed, 30000);
+</script>
+{% endblock %}

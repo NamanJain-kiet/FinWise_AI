@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% block title %}Transaction report — FinWise_AI{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="/static/css/transaction-report-options.css" />
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center spft-report-options-page">
+  <div class="col-12 col-xl-11">
+    <div class="card border-0 shadow-sm mb-3 overflow-visible spft-report-main-card">
+      <div class="card-body p-4 p-md-5 overflow-visible">
+        <p class="eyebrow text-muted mb-1 small text-uppercase fw-bold">Reports</p>
+        <h1 class="h3 fw-bold mb-2">Download transaction report</h1>
+        <p class="text-muted mb-4">
+          Book dates use your transaction <strong>date</strong> field (same rules as the dashboard).
+          Parents get their own and linked children’s rows in one file. Choose a period, then download the
+          styled HTML sheet — you can still <strong>Copy visible (TSV)</strong> inside it for Excel or Google Sheets.
+        </p>
+
+        <div class="row g-4 spft-report-option-grid">
+          <div class="col-md-4 overflow-visible">
+            <div class="spft-report-option-card border rounded-3 p-3 h-100 bg-body-secondary bg-opacity-25 overflow-visible">
+              <h2 class="h6 fw-bold mb-3">Calendar month</h2>
+              <form method="get" action="{{ url_for('export_transaction_sheet') }}" class="d-flex flex-column gap-3">
+                <input type="hidden" name="period" value="month" />
+                <div>
+                  <label class="form-label small mb-1" id="rep-month-lbl" for="rep-month-btn">Month</label>
+                  <div class="dropdown spft-custom-select-field w-100" id="rep-month-wrap">
+                    <button
+                      type="button"
+                      class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                      id="rep-month-btn"
+                      data-bs-toggle="dropdown"
+                      data-bs-display="static"
+                      data-bs-offset="0, 8"
+                      aria-expanded="false"
+                      aria-haspopup="listbox"
+                      aria-labelledby="rep-month-lbl"
+                    >
+                      <span id="rep-month-label" class="text-truncate text-start flex-grow-1"></span>
+                    </button>
+                    <ul
+                      class="dropdown-menu spft-custom-select-menu spft-report-select-menu w-100"
+                      role="listbox"
+                      aria-labelledby="rep-month-btn"
+                    >
+                      {% for m, mname in report_months %}
+                      <li role="none">
+                        <button
+                          type="button"
+                          class="dropdown-item spft-custom-select-option{% if m == default_month %} active{% endif %}"
+                          role="option"
+                          data-value="{{ m }}"
+                          aria-selected="{{ 'true' if m == default_month else 'false' }}"
+                        >
+                          {{ mname }}
+                        </button>
+                      </li>
+                      {% endfor %}
+                    </ul>
+                    <input type="hidden" name="month" id="rep-month-hidden" value="{{ default_month }}" />
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label small mb-1" id="rep-myear-lbl" for="rep-myear-btn">Year</label>
+                  <div class="dropdown spft-custom-select-field w-100" id="rep-myear-wrap">
+                    <button
+                      type="button"
+                      class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                      id="rep-myear-btn"
+                      data-bs-toggle="dropdown"
+                      data-bs-display="static"
+                      data-bs-offset="0, 8"
+                      aria-expanded="false"
+                      aria-haspopup="listbox"
+                      aria-labelledby="rep-myear-lbl"
+                    >
+                      <span id="rep-myear-label" class="text-truncate text-start flex-grow-1"></span>
+                    </button>
+                    <ul
+                      class="dropdown-menu spft-custom-select-menu spft-report-select-menu w-100"
+                      role="listbox"
+                      aria-labelledby="rep-myear-btn"
+                    >
+                      {% for y in report_years %}
+                      <li role="none">
+                        <button
+                          type="button"
+                          class="dropdown-item spft-custom-select-option{% if y == default_year %} active{% endif %}"
+                          role="option"
+                          data-value="{{ y }}"
+                          aria-selected="{{ 'true' if y == default_year else 'false' }}"
+                        >
+                          {{ y }}
+                        </button>
+                      </li>
+                      {% endfor %}
+                    </ul>
+                    <input type="hidden" name="year" id="rep-myear-hidden" value="{{ default_year }}" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm mt-1">Download HTML</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-md-4 overflow-visible">
+            <div class="spft-report-option-card border rounded-3 p-3 h-100 bg-body-secondary bg-opacity-25 overflow-visible">
+              <h2 class="h6 fw-bold mb-3">Full calendar year</h2>
+              <form method="get" action="{{ url_for('export_transaction_sheet') }}" class="d-flex flex-column gap-3">
+                <input type="hidden" name="period" value="year" />
+                <div>
+                  <label class="form-label small mb-1" id="rep-yonly-lbl" for="rep-yonly-btn">Year</label>
+                  <div class="dropdown spft-custom-select-field w-100" id="rep-yonly-wrap">
+                    <button
+                      type="button"
+                      class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                      id="rep-yonly-btn"
+                      data-bs-toggle="dropdown"
+                      data-bs-display="static"
+                      data-bs-offset="0, 8"
+                      aria-expanded="false"
+                      aria-haspopup="listbox"
+                      aria-labelledby="rep-yonly-lbl"
+                    >
+                      <span id="rep-yonly-label" class="text-truncate text-start flex-grow-1"></span>
+                    </button>
+                    <ul
+                      class="dropdown-menu spft-custom-select-menu spft-report-select-menu w-100"
+                      role="listbox"
+                      aria-labelledby="rep-yonly-btn"
+                    >
+                      {% for y in report_years %}
+                      <li role="none">
+                        <button
+                          type="button"
+                          class="dropdown-item spft-custom-select-option{% if y == default_year %} active{% endif %}"
+                          role="option"
+                          data-value="{{ y }}"
+                          aria-selected="{{ 'true' if y == default_year else 'false' }}"
+                        >
+                          {{ y }}
+                        </button>
+                      </li>
+                      {% endfor %}
+                    </ul>
+                    <input type="hidden" name="year" id="rep-yonly-hidden" value="{{ default_year }}" />
+                  </div>
+                </div>
+                <p class="small text-muted mb-0">1 January through 31 December (IST calendar year).</p>
+                <button type="submit" class="btn btn-primary btn-sm mt-1">Download HTML</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-md-4 overflow-visible">
+            <div class="spft-report-option-card border rounded-3 p-3 h-100 bg-body-secondary bg-opacity-25 overflow-visible">
+              <h2 class="h6 fw-bold mb-3">Custom date range</h2>
+              <form method="get" action="{{ url_for('export_transaction_sheet') }}" class="d-flex flex-column gap-2">
+                <input type="hidden" name="period" value="range" />
+                <div>
+                  <label class="form-label small mb-1" for="rep-from">From</label>
+                  <input class="form-control" type="date" id="rep-from" name="date_from" required />
+                </div>
+                <div>
+                  <label class="form-label small mb-1" for="rep-to">To</label>
+                  <input class="form-control" type="date" id="rep-to" name="date_to" required />
+                </div>
+                <p class="small text-muted mb-0 mt-1">Both dates are inclusive. Maximum span: 370 days.</p>
+                <button type="submit" class="btn btn-primary btn-sm mt-2">Download HTML</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <p class="small text-muted mt-4 mb-0">
+          Tip: open the downloaded file in any browser. No period selected on the export link still means
+          <strong>this calendar month</strong> (Asia/Kolkata).
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    function bindSpftSelect(wrapId, hiddenId, labelId, toggleBtnId) {
+      var wrap = document.getElementById(wrapId);
+      var hidden = document.getElementById(hiddenId);
+      var labelEl = document.getElementById(labelId);
+      var toggleBtn = document.getElementById(toggleBtnId);
+      if (!wrap || !hidden || !labelEl) return;
+
+      function applyUi(val) {
+        var v = String(val);
+        var done = false;
+        wrap.querySelectorAll(".spft-custom-select-option").forEach(function (b) {
+          var dv = b.getAttribute("data-value");
+          var on = String(dv) === v;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+          if (on && !done) {
+            labelEl.textContent = (b.textContent || "").trim();
+            done = true;
+          }
+        });
+        if (!done) {
+          var first = wrap.querySelector(".spft-custom-select-option");
+          if (first) {
+            hidden.value = first.getAttribute("data-value") || "";
+            applyUi(hidden.value);
+          }
+        }
+      }
+
+      function setValue(raw) {
+        hidden.value = raw == null ? "" : String(raw);
+        applyUi(hidden.value);
+        if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+          var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+          if (inst) inst.hide();
+        }
+      }
+
+      wrap.querySelectorAll(".spft-custom-select-option").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setValue(this.getAttribute("data-value"));
+        });
+      });
+      applyUi(hidden.value);
+    }
+
+    bindSpftSelect("rep-month-wrap", "rep-month-hidden", "rep-month-label", "rep-month-btn");
+    bindSpftSelect("rep-myear-wrap", "rep-myear-hidden", "rep-myear-label", "rep-myear-btn");
+    bindSpftSelect("rep-yonly-wrap", "rep-yonly-hidden", "rep-yonly-label", "rep-yonly-btn");
+  })();
+</script>
+{% endblock %}

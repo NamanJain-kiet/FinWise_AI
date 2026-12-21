@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+{% block title %}Admin Activity Feed - FinWise_AI{% endblock %}
+
+{% block content %}
+<div class="card hero-panel">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h5 class="mb-0">Complete Activity Feed (Real records)</h5>
+        <small class="text-secondary">Total activities: <strong id="activity-total-count">{{ activity_feed|length }}</strong></small>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <small class="text-secondary" id="refresh-activity-status"></small>
+        <button class="btn btn-outline-danger btn-sm" id="delete-selected-activity-btn" type="button">Delete selected</button>
+        <button class="btn btn-outline-danger btn-sm" id="delete-all-activity-btn" type="button">Delete all</button>
+        <button class="btn btn-outline-primary btn-sm" id="refresh-activity-btn" type="button">Refresh</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table modern-table align-middle" id="activity-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Type</th>
+            <th>Event</th>
+            <th>Details</th>
+            <th class="text-center">
+              <input type="checkbox" id="activity-select-all" aria-label="Select all activities" />
+            </th>
+          </tr>
+        </thead>
+        <tbody id="activity-table-body">
+          {% for item in activity_feed %}
+            <tr>
+              <td>{{ item.ts_display or item.ts }}</td>
+              <td>{{ item.kind }}</td>
+              <td>{{ item.event }}</td>
+              <td>{{ item.meta }}</td>
+              <td class="text-center">
+                {% if item.kind == 'audit' and item.id %}
+                <input type="checkbox" class="spft-activity-row-select" value="{{ item.id }}" aria-label="Select activity {{ item.id }}" />
+                {% else %}
+                <span class="text-secondary small">—</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" class="text-secondary">No activity records found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let activityRefreshInFlight = false;
+  let latestActivityReqId = 0;
+  let refreshController = null;
+  const selectedActivityIds = new Set();
+
+  function getSelectedActivityIds() {
+    return Array.from(selectedActivityIds.values()).filter(function (x) {
+      return Number.isInteger(x) && x > 0;
+    });
+  }
+
+  function syncSelectionFromDom() {
+    const domChecked = Array.from(document.querySelectorAll('.spft-activity-row-select:checked'))
+      .map(function (el) { return Number(el.value || 0); })
+      .filter(function (id) { return Number.isInteger(id) && id > 0; });
+    if (domChecked.length) {
+      selectedActivityIds.clear();
+      domChecked.forEach(function (id) { selectedActivityIds.add(id); });
+    }
+  }
+
+  function syncSelectAllState() {
+    const master = document.getElementById('activity-select-all');
+    const deleteSelectedBtn = document.getElementById('delete-selected-activity-btn');
+    if (!master) return;
+    const rows = Array.from(document.querySelectorAll('.spft-activity-row-select'));
+    if (!rows.length) {
+      master.checked = false;
+      master.indeterminate = false;
+      if (deleteSelectedBtn) deleteSelectedBtn.disabled = true;
+      return;
+    }
+    const checkedCount = rows.filter(function (el) { return el.checked; }).length;
+    master.checked = checkedCount > 0 && checkedCount === rows.length;
+    master.indeterminate = checkedCount > 0 && checkedCount < rows.length;
+    if (deleteSelectedBtn) deleteSelectedBtn.disabled = checkedCount < 1;
+  }
+
+  function renderActivityRows(items) {
+    const body = document.getElementById('activity-table-body');
+    const totalCountEl = document.getElementById('activity-total-count');
+    if (!body) return;
+    if (totalCountEl) {
+      totalCountEl.textContent = String((items && items.length) ? items.length : 0);
+    }
+    const allowedIds = new Set(
+      (items || [])
+        .filter(function (item) { return (item.kind || '') === 'audit' && item.id; })
+        .map(function (item) { return Number(item.id); })
+        .filter(function (id) { return Number.isInteger(id) && id > 0; })
+    );
+    Array.from(selectedActivityIds).forEach(function (id) {
+      if (!allowedIds.has(id)) selectedActivityIds.delete(id);
+    });
+    body.innerHTML = '';
+    if (!items || !items.length) {
+      body.innerHTML = '<tr><td colspan="5" class="text-secondary">No activity records found.</td></tr>';
+      return;
+    }
+    for (const item of items) {
+      const tr = document.createElement('tr');
+      const tdTs = document.createElement('td');
+      const tdKind = document.createElement('td');
+      const tdEvent = document.createElement('td');
+      const tdMeta = document.createElement('td');
+      const tdAction = document.createElement('td');
+      tdTs.textContent = item.ts_display || item.ts || '';
+      tdKind.textContent = item.kind || '';
+      tdEvent.textContent = item.event || '';
+      tdMeta.textContent = item.meta || '';
+      tdAction.className = 'text-center';
+      if ((item.kind || '') === 'audit' && item.id) {
+        const rowId = Number(item.id);
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'spft-activity-row-select';
+        cb.value = String(rowId);
+        cb.checked = selectedActivityIds.has(rowId);
+        cb.setAttribute('aria-label', 'Select activity ' + String(rowId));
+        cb.addEventListener('change', syncSelectAllState);
+        tdAction.appendChild(cb);
+      } else {
+        tdAction.innerHTML = '<span class="text-secondary small">—</span>';
+      }
+      tr.appendChild(tdTs);
+      tr.appendChild(tdKind);
+      tr.appendChild(tdEvent);
+      tr.appendChild(tdMeta);
+      tr.appendChild(tdAction);
+      body.appendChild(tr);
+    }
+    syncSelectAllState();
+  }
+
+  function setRefreshStatus(message) {
+    const status = document.getElementById('refresh-activity-status');
+    if (status) status.textContent = message || '';
+  }
+
+  async function refreshActivityTable(options) {
+    const opts = options || {};
+    const isManual = !!opts.manual;
+    syncSelectionFromDom();
+    if (!isManual && selectedActivityIds.size > 0) {
+      setRefreshStatus('Auto-refresh paused while selection is active.');
+      return;
+    }
+    if (activityRefreshInFlight) return;
+    activityRefreshInFlight = true;
+    const reqId = ++latestActivityReqId;
+    const refreshBtn = document.getElementById('refresh-activity-btn');
+    try {
+      if (isManual && refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.setAttribute('aria-busy', 'true');
+      }
+      if (isManual) setRefreshStatus('Refreshing...');
+      if (refreshController) refreshController.abort();
+      refreshController = new AbortController();
+      const res = await fetch('{{ url_for("admin_activity_feed") }}?limit=1000&_ts=' + Date.now(), {
+        headers: { 'Accept': 'application/json' },
+        cache: 'no-store',
+        credentials: 'same-origin',
+        signal: refreshController.signal
+      });
+      if (!res.ok) throw new Error('Request failed');
+      const data = await res.json();
+      if (reqId !== latestActivityReqId) return;
+      const items = data.items || [];
+      renderActivityRows(items);
+      setRefreshStatus('Updated just now');
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      if (isManual) setRefreshStatus('Refresh failed. Try again.');
+    } finally {
+      if (refreshBtn) {
+        refreshBtn.disabled = false;
+        refreshBtn.removeAttribute('aria-busy');
+      }
+      activityRefreshInFlight = false;
+    }
+  }
+  async function deleteSelectedActivityRecords() {
+    const ids = getSelectedActivityIds();
+    if (!ids.length) {
+      setRefreshStatus('Select activity rows to delete.');
+      return;
+    }
+    if (!confirm('Delete ' + ids.length + ' selected activity record(s)?')) return;
+    const deleteSelectedBtn = document.getElementById('delete-selected-activity-btn');
+    if (deleteSelectedBtn) deleteSelectedBtn.disabled = true;
+    setRefreshStatus('Deleting selected records...');
+    try {
+      const res = await fetch('{{ url_for("admin_activity_delete_selected") }}', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ ids: ids })
+      });
+      if (!res.ok) throw new Error('Delete selected failed');
+      const data = await res.json();
+      selectedActivityIds.clear();
+      setRefreshStatus('Deleted ' + (data.deleted || 0) + ' selected record(s).');
+      refreshActivityTable({ manual: false });
+    } catch (err) {
+      setRefreshStatus('Delete selected failed. Try again.');
+    } finally {
+      if (deleteSelectedBtn) deleteSelectedBtn.disabled = false;
+    }
+  }
+  async function deleteAllActivityRecords() {
+    if (!confirm('Delete ALL activity records permanently from database?')) return;
+    setRefreshStatus('Deleting all records...');
+    const deleteAllBtn = document.getElementById('delete-all-activity-btn');
+    if (deleteAllBtn) deleteAllBtn.disabled = true;
+    try {
+      const res = await fetch('{{ url_for("admin_activity_delete_all") }}', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        credentials: 'same-origin'
+      });
+      if (!res.ok) throw new Error('Delete all failed');
+      const data = await res.json();
+      setRefreshStatus('Deleted ' + (data.deleted || 0) + ' record(s).');
+      refreshActivityTable({ manual: false });
+    } catch (err) {
+      setRefreshStatus('Delete all failed. Try again.');
+    } finally {
+      if (deleteAllBtn) deleteAllBtn.disabled = false;
+    }
+  }
+  const refreshBtn = document.getElementById('refresh-activity-btn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', function () {
+      refreshActivityTable({ manual: true });
+    });
+  }
+  const deleteSelectedBtn = document.getElementById('delete-selected-activity-btn');
+  if (deleteSelectedBtn) {
+    deleteSelectedBtn.addEventListener('click', function () {
+      deleteSelectedActivityRecords();
+    });
+  }
+  const deleteAllBtn = document.getElementById('delete-all-activity-btn');
+  if (deleteAllBtn) {
+    deleteAllBtn.addEventListener('click', function () {
+      deleteAllActivityRecords();
+    });
+  }
+  const selectAll = document.getElementById('activity-select-all');
+  if (selectAll) {
+    selectAll.addEventListener('change', function () {
+      const checked = !!selectAll.checked;
+      document.querySelectorAll('.spft-activity-row-select').forEach(function (el) {
+        el.checked = checked;
+        const rowId = Number(el.value || 0);
+        if (!Number.isInteger(rowId) || rowId < 1) return;
+        if (checked) selectedActivityIds.add(rowId);
+        else selectedActivityIds.delete(rowId);
+      });
+      syncSelectAllState();
+    });
+  }
+  const activityBody = document.getElementById('activity-table-body');
+  if (activityBody) {
+    activityBody.addEventListener('click', function (evt) {
+      const rowCb = evt.target && evt.target.classList && evt.target.classList.contains('spft-activity-row-select');
+      if (!rowCb) return;
+      const rowId = Number(rowCb.value || 0);
+      if (Number.isInteger(rowId) && rowId > 0) {
+        if (rowCb.checked) selectedActivityIds.add(rowId);
+        else selectedActivityIds.delete(rowId);
+      }
+      syncSelectAllState();
+    });
+    activityBody.addEventListener('change', function (evt) {
+      const rowCb = evt.target && evt.target.classList && evt.target.classList.contains('spft-activity-row-select');
+      if (!rowCb) return;
+      const rowId = Number(rowCb.value || 0);
+      if (Number.isInteger(rowId) && rowId > 0) {
+        if (rowCb.checked) selectedActivityIds.add(rowId);
+        else selectedActivityIds.delete(rowId);
+      }
+      syncSelectAllState();
+    });
+  }
+  syncSelectAllState();
+  window.addEventListener('focus', function () {
+    refreshActivityTable({ manual: false });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') refreshActivityTable({ manual: false });
+  });
+  refreshActivityTable({ manual: false });
+  if (window.__spftAdminActivityInterval) {
+    clearInterval(window.__spftAdminActivityInterval);
+  }
+  window.__spftAdminActivityInterval = setInterval(function () {
+    syncSelectionFromDom();
+    refreshActivityTable({ manual: false });
+  }, 3000);
+</script>
+{% endblock %}

@@ -1,0 +1,599 @@
+{% extends 'base.html' %} {% block title %}Add Bank Account - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center" data-rise>
+  <div class="col-lg-7">
+    <div class="card shine form-card">
+      <div class="card-body">
+        <div class="mb-3">
+          <p class="eyebrow">Add Bank Account</p>
+          <h3 class="mb-0">Link an Indian bank</h3>
+          <small class="text-muted d-block mt-1">
+            Account numbers are encrypted. Each link gets its own simulated UPI
+            ID ending in <strong>@spft</strong>. You can link
+            <strong>multiple accounts</strong> (different banks or more than one
+            at the same bank).
+          </small>
+        </div>
+        {% if existing_bank_count %}
+        <div class="alert alert-info py-2 small mb-3" role="status">
+          You already have <strong>{{ existing_bank_count }}</strong> linked
+          account{{ 's' if existing_bank_count != 1 else '' }}. Add as many as
+          you need—each stays separate with its own balance and UPI ID.
+        </div>
+        {% endif %}
+        <form method="post" class="row g-3" id="spft-add-bank-form" novalidate>
+          <div class="col-12">
+            <input
+              type="hidden"
+              name="bank_name"
+              id="spft-bank-code"
+              value=""
+              autocomplete="off"
+            />
+            <div id="spft-bank-picker-block">
+              <label class="form-label fw-semibold" id="spft-bank-label"
+                >Choose your bank <span class="text-danger" aria-hidden="true">*</span></label
+              >
+              <p class="small text-muted mb-2" id="spft-bank-picker-hint">
+                Search or browse by category. After you pick one, the list hides
+                so you can finish the form—use
+                <strong>Change bank</strong> below to pick another (e.g. a
+                second account).
+              </p>
+              <div class="spft-bank-catalog mb-2">
+                <input
+                  type="search"
+                  class="form-control glow spft-bank-search"
+                  id="spft-bank-search"
+                  placeholder="Type bank name…"
+                  autocomplete="off"
+                  aria-label="Filter banks"
+                />
+                <div data-spft-bank-catalog>
+                  {% set delay_step = namespace(i=0) %} {% for section in
+                  indian_bank_sections %}
+                  <section class="spft-bank-section" data-spft-bank-section>
+                    <h4 class="spft-bank-section-title">{{ section.title }}</h4>
+                    <div
+                      class="spft-bank-pick-grid"
+                      role="radiogroup"
+                      aria-labelledby="spft-bank-label"
+                      data-spft-bank-grid
+                    >
+                      {% for b in section.banks %}
+                      <button
+                        type="button"
+                        class="spft-bank-tile"
+                        data-code="{{ b.code }}"
+                        data-label="{{ b.label | e }}"
+                        data-logo="{{ b.logo or '' }}"
+                        data-logo-backup="{{ b.logo_backup or '' }}"
+                        data-accent="{{ b.color }}"
+                        data-search="{{ (b.label ~ ' ' ~ b.code)|lower }}"
+                        aria-label="{{ b.label }}"
+                        aria-checked="false"
+                        role="radio"
+                        style="--spft-bank-delay: {{ (delay_step.i * 0.02) }}s; --bank-accent: {{ b.color }};"
+                      >
+                        <span class="spft-bank-tile-logo" aria-hidden="true">
+                          {% if b.logo %}
+                          <img
+                            class="spft-bank-logo-img"
+                            src="{{ b.logo }}"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            {%
+                            if
+                            b.logo_backup
+                            %}data-logo-backup="{{ b.logo_backup }}"
+                            {%
+                            endif
+                            %}
+                          />
+                          {% endif %}
+                          <span
+                            class="spft-bank-fallback{% if not b.logo %} is-visible{% endif %}"
+                            >{{ b.code }}</span
+                          >
+                        </span>
+                        <span class="spft-bank-tile-name">{{ b.label }}</span>
+                      </button>
+                      {% set delay_step.i = delay_step.i + 1 %} {% endfor %}
+                    </div>
+                  </section>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+            <div
+              class="small text-danger mt-1 d-none"
+              id="spft-bank-error"
+              role="alert"
+            >
+              Please select a bank.
+            </div>
+            <div
+              class="spft-bank-selected-summary d-none mt-3"
+              id="spft-bank-selected-summary"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <div class="spft-bank-selected-card">
+                <span class="spft-bank-selected-eyebrow">Selected bank</span>
+                <div class="spft-bank-selected-row">
+                  <span
+                    class="spft-bank-selected-logo"
+                    id="spft-bank-selected-logo-wrap"
+                    aria-hidden="true"
+                  >
+                    <img
+                      class="spft-bank-logo-img spft-bank-selected-img d-none"
+                      id="spft-bank-selected-img"
+                      alt=""
+                      decoding="async"
+                    />
+                    <span
+                      class="spft-bank-fallback spft-bank-selected-fallback"
+                      id="spft-bank-selected-fallback"
+                    ></span>
+                  </span>
+                  <div class="spft-bank-selected-text">
+                    <strong
+                      class="spft-bank-selected-name"
+                      id="spft-bank-selected-name"
+                    ></strong>
+                    <span
+                      class="spft-bank-selected-code text-muted"
+                      id="spft-bank-selected-code"
+                    ></span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary spft-bank-change-btn mt-3"
+                  id="spft-bank-change-btn"
+                >
+                  Change bank
+                </button>
+                <p class="small text-muted mb-0 mt-2 spft-bank-change-hint">
+                  Use this if you picked the wrong bank or want to link another
+                  institution after this one.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label"
+              >Account holder name <span class="text-danger" aria-hidden="true">*</span></label
+            >
+            <input
+              type="text"
+              name="account_holder_name"
+              class="form-control glow"
+              placeholder="As per bank records"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="spft-linked-mobile"
+              >Linked mobile number <span class="text-danger" aria-hidden="true">*</span></label
+            >
+            <input
+              type="tel"
+              name="linked_mobile"
+              id="spft-linked-mobile"
+              class="form-control glow"
+              inputmode="tel"
+              autocomplete="tel-national"
+              maxlength="16"
+              required
+              placeholder="e.g. 9876543210, +91 9876543210, or 919876543210"
+              aria-describedby="spft-linked-mobile-hint"
+            />
+            <small class="text-muted d-block mt-1" id="spft-linked-mobile-hint"
+              >Indian mobile registered on UPI for this bank: 10 digits (first digit 6–9), or +91 / 91 prefix.
+              Spaces are ignored. Stored encrypted; only a masked value is shown later (e.g. ******3210).</small
+            >
+          </div>
+          <div class="col-md-7">
+            <label class="form-label"
+              >Account number <span class="text-danger" aria-hidden="true">*</span></label
+            >
+            <input
+              type="text"
+              name="account_number"
+              class="form-control glow"
+              placeholder="e.g. 1101 0000 1234"
+              required
+              autocomplete="off"
+            />
+            <small class="text-muted"
+              >Stored encrypted; only masked digits shown later.</small
+            >
+          </div>
+          <div class="col-md-5">
+            <label class="form-label"
+              >IFSC <span class="text-danger" aria-hidden="true">*</span></label
+            >
+            <input
+              type="text"
+              name="ifsc_code"
+              class="form-control glow text-uppercase"
+              placeholder="e.g. HDFC0001234"
+              required
+              maxlength="11"
+            />
+          </div>
+          <div class="col-md-6">
+            <label
+              class="form-label"
+              id="spft-bank-acct-type-lbl"
+              for="spft-bank-acct-type-btn"
+              >Account type <span class="text-danger" aria-hidden="true">*</span></label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-bank-acct-type-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-bank-acct-type-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-bank-acct-type-lbl"
+              >
+                <span
+                  id="spft-bank-acct-type-label"
+                  class="text-truncate text-start flex-grow-1"
+                  >Savings</span
+                >
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-bank-acct-type-btn"
+              >
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option active"
+                    role="option"
+                    data-value="savings"
+                    aria-selected="true"
+                  >
+                    Savings
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option"
+                    role="option"
+                    data-value="current"
+                    aria-selected="false"
+                  >
+                    Current
+                  </button>
+                </li>
+              </ul>
+              <input
+                type="hidden"
+                name="account_type"
+                id="spft-bank-acct-type"
+                value="savings"
+                required
+              />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Opening balance (demo)</label>
+            <input
+              type="number"
+              name="opening_balance"
+              class="form-control glow"
+              step="0.01"
+              min="0"
+              placeholder="25000"
+            />
+            <small class="text-muted"
+              >Simulated balance for localhost demos.</small
+            >
+          </div>
+          <div class="col-12">
+            <input type="hidden" name="currency" value="INR" />
+            {% if not existing_bank_count %}
+            <input type="hidden" name="is_primary" value="1" />
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                checked
+                disabled
+                id="is_primary_first"
+              />
+              <label class="form-check-label text-muted" for="is_primary_first"
+                >Primary account for UPI — your <strong>first</strong> linked
+                bank is always primary (you can change it later under Bank
+                accounts).</label
+              >
+            </div>
+            {% else %}
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="is_primary"
+                value="1"
+                id="is_primary"
+              />
+              <label class="form-check-label" for="is_primary"
+                >Make this my <strong>primary</strong> account for UPI (optional
+                — replaces current primary)</label
+              >
+            </div>
+            {% endif %}
+            <div class="form-check mt-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="link_another"
+                value="1"
+                id="link_another"
+              />
+              <label class="form-check-label" for="link_another"
+                >After linking, continue to add <strong>another</strong> bank
+                account</label
+              >
+            </div>
+            <small class="text-muted d-block mt-1"
+              >Leave unchecked to return to your bank list after this link
+              succeeds.</small
+            >
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <a href="/bank-accounts" class="btn btn-outline-light flex-grow-1"
+              >Cancel</a
+            >
+            <button type="submit" class="btn btn-gradient flex-grow-1">
+              Link bank &amp; create @spft UPI
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  (function () {
+    var form = document.getElementById("spft-add-bank-form");
+    var hidden = document.getElementById("spft-bank-code");
+    var err = document.getElementById("spft-bank-error");
+    var search = document.getElementById("spft-bank-search");
+    var catalogRoot = document.querySelector("[data-spft-bank-catalog]");
+    var summary = document.getElementById("spft-bank-selected-summary");
+    var summaryName = document.getElementById("spft-bank-selected-name");
+    var summaryCodeEl = document.getElementById("spft-bank-selected-code");
+    var summaryImg = document.getElementById("spft-bank-selected-img");
+    var summaryFallback = document.getElementById(
+      "spft-bank-selected-fallback",
+    );
+    var summaryLogoWrap = document.getElementById(
+      "spft-bank-selected-logo-wrap",
+    );
+    var pickerBlock = document.getElementById("spft-bank-picker-block");
+    var changeBankBtn = document.getElementById("spft-bank-change-btn");
+
+    function setPickerVisible(show) {
+      if (!pickerBlock) return;
+      pickerBlock.classList.toggle("d-none", !show);
+    }
+
+    function allTiles() {
+      return catalogRoot
+        ? catalogRoot.querySelectorAll(".spft-bank-tile")
+        : document.querySelectorAll(".spft-bank-tile");
+    }
+
+    function updateSelectedSummary(code) {
+      if (
+        !summary ||
+        !summaryName ||
+        !summaryCodeEl ||
+        !summaryImg ||
+        !summaryFallback ||
+        !summaryLogoWrap
+      )
+        return;
+      if (!code) {
+        summary.classList.add("d-none");
+        return;
+      }
+      var btn =
+        catalogRoot &&
+        catalogRoot.querySelector('.spft-bank-tile[data-code="' + code + '"]');
+      if (!btn) {
+        summary.classList.add("d-none");
+        return;
+      }
+      var label = btn.getAttribute("data-label") || "";
+      var logo = (btn.getAttribute("data-logo") || "").trim();
+      var logoBackup = (btn.getAttribute("data-logo-backup") || "").trim();
+      var accent = btn.getAttribute("data-accent") || "#334155";
+
+      summaryName.textContent = label;
+      summaryCodeEl.textContent = code;
+      summaryLogoWrap.style.setProperty("--bank-accent", accent);
+
+      summaryImg.classList.remove("spft-bank-logo-img--broken");
+      summaryImg.removeAttribute("data-logo-backup");
+      summaryFallback.classList.remove("is-visible");
+      summaryFallback.textContent = code;
+
+      if (logo) {
+        summaryImg.classList.remove("d-none");
+        if (logoBackup) summaryImg.setAttribute("data-logo-backup", logoBackup);
+        summaryImg.src = logo;
+        summaryImg.alt = "";
+      } else {
+        summaryImg.classList.add("d-none");
+        summaryImg.removeAttribute("src");
+        summaryFallback.classList.add("is-visible");
+      }
+
+      summary.classList.remove("d-none");
+      if (code) setPickerVisible(false);
+    }
+
+    function setSelected(code) {
+      hidden.value = code || "";
+      allTiles().forEach(function (btn) {
+        var on = btn.getAttribute("data-code") === code;
+        btn.classList.toggle("is-selected", on);
+        btn.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      if (!code) {
+        if (summary) summary.classList.add("d-none");
+        setPickerVisible(true);
+      } else {
+        updateSelectedSummary(code);
+      }
+      if (err) err.classList.toggle("d-none", true);
+    }
+
+    function bindTiles() {
+      allTiles().forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setSelected(btn.getAttribute("data-code"));
+        });
+      });
+    }
+
+    function applyFilter() {
+      if (!catalogRoot || !search) return;
+      var q = (search.value || "").trim().toLowerCase();
+      catalogRoot
+        .querySelectorAll("[data-spft-bank-section]")
+        .forEach(function (sec) {
+          var any = false;
+          sec.querySelectorAll(".spft-bank-tile").forEach(function (btn) {
+            var hay = (btn.getAttribute("data-search") || "").toLowerCase();
+            var show = !q || hay.indexOf(q) !== -1;
+            btn.classList.toggle("d-none", !show);
+            if (show) any = true;
+          });
+          var title = sec.querySelector(".spft-bank-section-title");
+          if (title) title.classList.toggle("d-none", !any);
+        });
+    }
+
+    bindTiles();
+
+    function onBankLogoError(img) {
+      var bak = img.getAttribute("data-logo-backup");
+      if (bak) {
+        img.removeAttribute("data-logo-backup");
+        img.src = bak;
+        return;
+      }
+      img.classList.add("spft-bank-logo-img--broken");
+      var fb =
+        img.parentElement &&
+        img.parentElement.querySelector(".spft-bank-fallback");
+      if (fb) fb.classList.add("is-visible");
+    }
+
+    if (catalogRoot) {
+      catalogRoot
+        .querySelectorAll(".spft-bank-tile .spft-bank-logo-img")
+        .forEach(function (img) {
+          img.addEventListener("error", function () {
+            onBankLogoError(img);
+          });
+        });
+    }
+
+    if (summaryImg) {
+      summaryImg.addEventListener("error", function () {
+        onBankLogoError(summaryImg);
+      });
+    }
+
+    if (search) {
+      search.addEventListener("input", applyFilter);
+      search.addEventListener("search", applyFilter);
+    }
+
+    if (changeBankBtn) {
+      changeBankBtn.addEventListener("click", function () {
+        setPickerVisible(true);
+        if (search) {
+          search.focus({ preventScroll: true });
+          pickerBlock &&
+            pickerBlock.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (pickerBlock) {
+          pickerBlock.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        if (!hidden.value) {
+          e.preventDefault();
+          if (err) err.classList.remove("d-none");
+          setPickerVisible(true);
+          if (pickerBlock)
+            pickerBlock.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+            });
+        }
+      });
+    }
+  })();
+
+  (function () {
+    var wrap = document.getElementById("spft-bank-acct-type-wrap");
+    var hidden = document.getElementById("spft-bank-acct-type");
+    var labelEl = document.getElementById("spft-bank-acct-type-label");
+    var toggleBtn = document.getElementById("spft-bank-acct-type-btn");
+    var labels = { savings: "Savings", current: "Current" };
+    function applyUi(value) {
+      var v = value == null ? "" : String(value);
+      if (labelEl) labelEl.textContent = labels[v] || labels.savings;
+      if (!wrap) return;
+      wrap.querySelectorAll(".spft-custom-select-option").forEach(function (b) {
+        var on = b.getAttribute("data-value") === v;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    function setValue(value) {
+      if (!hidden) return;
+      var v = value == null || value === "" ? "savings" : String(value);
+      if (v !== "savings" && v !== "current") v = "savings";
+      hidden.value = v;
+      applyUi(v);
+      if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+        var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+        if (inst) inst.hide();
+      }
+    }
+    if (wrap) {
+      wrap
+        .querySelectorAll(".spft-custom-select-option")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setValue(this.getAttribute("data-value"));
+          });
+        });
+    }
+    if (hidden) applyUi(hidden.value);
+  })();
+</script>
+{% endblock %}

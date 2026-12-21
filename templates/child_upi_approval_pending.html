@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}UPI request status - FinWise_AI{% endblock %}
+{% block content %}
+<div class="container py-4 page-shell" style="max-width: 560px">
+  <div
+    class="card border-0 shadow-lg"
+    style="background: var(--bg-panel); border: 1px solid var(--border) !important"
+    data-rise
+  >
+    <div class="card-body p-4 text-center">
+      {% if approval.status.value == 'pending' %}
+      <div
+        class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+        style="
+          width: 4rem;
+          height: 4rem;
+          background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(124, 58, 237, 0.15));
+        "
+        aria-hidden="true"
+      >
+        <span class="fs-2">🔐</span>
+      </div>
+      <h1 class="h4 mb-2">Approval required</h1>
+      <p class="text-muted small mb-0">
+        UPI payments of <strong>₹{{ '%.0f'|format(threshold|default(2000)) }}</strong> or more on
+        child accounts need a linked parent to approve first.
+      </p>
+      <hr class="my-4 opacity-25" />
+      <p class="mb-2">Request sent to your parent. Payment amount:</p>
+      <p class="fs-4 fw-bold text-gradient mb-3 tabular-nums">
+        ₹{{ '%.2f'|format(approval.amount) }}
+      </p>
+      {% if pending_txn and pending_txn.upi_id %}
+      <p class="small text-muted mb-4">
+        Payee (masked): <strong>{{ pending_txn.upi_id }}</strong>
+      </p>
+      {% endif %}
+      <div class="alert alert-info border-0 small text-start mb-4" role="status">
+        <strong>What happens next?</strong>
+        <ul class="mb-0 mt-2 ps-3">
+          <li>If your parent <strong>approves</strong>, the payment is completed automatically and will show in your activity.</li>
+          <li>If they <strong>reject</strong>, the payment is cancelled — you will get a notification.</li>
+        </ul>
+      </div>
+      {% elif approval.status.value == 'approved' %}
+      <div class="fs-1 mb-2" aria-hidden="true">✅</div>
+      <h1 class="h4 mb-2 text-success">Approved</h1>
+      <p class="text-muted small mb-3">
+        Your parent approved this ₹{{ '%.2f'|format(approval.amount) }} UPI payment. It should appear in your transactions.
+      </p>
+      {% else %}
+      <div class="fs-1 mb-2" aria-hidden="true">❌</div>
+      <h1 class="h4 mb-2 text-danger">Request denied</h1>
+      <p class="text-muted small mb-3">
+        This payment of ₹{{ '%.2f'|format(approval.amount) }} was not approved. You can try again with a lower amount or speak with your parent.
+      </p>
+      {% endif %}
+      <div class="d-flex flex-wrap gap-2 justify-content-center">
+        <a href="{{ url_for('upi_payment_page') }}" class="btn btn-outline-secondary"
+          >UPI pay</a
+        >
+        <a href="{{ url_for('dashboard') }}" class="btn btn-gradient">Dashboard</a>
+      </div>
+      <p class="small text-muted mt-4 mb-0">
+        <a href="{{ url_for('approvals') }}">My requests</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

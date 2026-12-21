@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Admin Analytics - FinWise_AI{% endblock %}
+
+{% block content %}
+<div class="card hero-panel mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label mb-1">Start date (optional)</label>
+        <input type="date" class="form-control" name="start_date" value="{{ chart_start_date }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label mb-1">End date (optional)</label>
+        <input type="date" class="form-control" name="end_date" value="{{ chart_end_date }}">
+      </div>
+      <div class="col-md-4 d-grid">
+        <button class="btn btn-gradient" type="submit">Load real analytics</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card hero-panel">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Users Growth</div>
+        <canvas id="usersGrowthChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card hero-panel">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Daily Transactions</div>
+        <canvas id="dailyTxChart" height="180"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-12">
+    <div class="card hero-panel">
+      <div class="card-body">
+        <div class="fw-semibold mb-2">Category Spending (All real categories)</div>
+        <canvas id="categorySpendingChart" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const usersGrowthLabels = {{ user_growth_labels|safe }};
+  const usersGrowthValues = {{ user_growth_values|safe }};
+  const dailyTxLabels = {{ daily_tx_labels|safe }};
+  const dailyTxValues = {{ daily_tx_values|safe }};
+  const categoryLabels = {{ category_labels|safe }};
+  const categoryValues = {{ category_values|safe }};
+
+  function makeLineChart(id, labels, values, color) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new Chart(el, {
+      type: 'line',
+      data: { labels, datasets: [{ data: values, borderColor: color, backgroundColor: color + '40', tension: .35, fill: true }] },
+      options: { plugins: { legend: { display: false } } }
+    });
+  }
+
+  function makeBarChart(id, labels, values, color) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new Chart(el, {
+      type: 'bar',
+      data: { labels, datasets: [{ data: values, backgroundColor: color }] },
+      options: { plugins: { legend: { display: false } } }
+    });
+  }
+
+  makeLineChart('usersGrowthChart', usersGrowthLabels, usersGrowthValues, '#8b5cf6');
+  makeLineChart('dailyTxChart', dailyTxLabels, dailyTxValues, '#22d3ee');
+  makeBarChart('categorySpendingChart', categoryLabels, categoryValues, '#a78bfa');
+</script>
+{% endblock %}

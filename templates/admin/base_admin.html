@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FinWise_AI Admin{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #0c1222; color: #e8ecff; }
+    .admin-shell { min-height: 100vh; display: grid; grid-template-columns: 270px 1fr; }
+    .admin-sidebar { background: #111a33; border-right: 1px solid #2a365f; padding: 1rem; }
+    .admin-brand { font-weight: 700; letter-spacing: .3px; color: #fff; margin-bottom: 1rem; }
+    .admin-nav a { display: block; padding: .65rem .8rem; border-radius: .6rem; color: #cfd7ff; text-decoration: none; margin-bottom: .4rem; }
+    .admin-nav a:hover, .admin-nav a.active { background: #6f42c1; color: #fff; }
+    .admin-main { padding: 1.25rem; }
+    .admin-card { background: #111a33; border: 1px solid #2a365f; border-radius: .9rem; }
+    .table { color: #e8ecff; }
+    .table thead th { color: #c8d0ff; border-bottom-color: #334272; }
+    .table td, .table th { border-color: #2a365f; }
+    .form-control, .form-select { background: #0f1730; color: #eef2ff; border-color: #3d4e86; }
+    .form-control:focus, .form-select:focus { background: #0f1730; color: #fff; border-color: #7f58d6; box-shadow: 0 0 0 .2rem rgba(127,88,214,.2); }
+    .badge-soft { background: rgba(127,88,214,.25); color: #e8dcff; border: 1px solid rgba(166,124,255,.45); }
+    @media (max-width: 992px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .admin-sidebar { position: sticky; top: 0; z-index: 20; }
+    }
+    main.admin-main p {
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      overflow-wrap: break-word;
+    }
+    main.admin-main p.text-center,
+    main.admin-main p.text-md-center,
+    main.admin-main p.text-lg-center,
+    main.admin-main p.text-start,
+    main.admin-main p.text-md-start,
+    main.admin-main p.text-end,
+    main.admin-main p.text-md-end,
+    main.admin-main .text-center p,
+    main.admin-main .text-md-center p,
+    main.admin-main .text-lg-center p,
+    main.admin-main .text-end p,
+    main.admin-main .text-md-end p,
+    main.admin-main .text-start p,
+    main.admin-main .text-md-start p {
+      hyphens: manual;
+      -webkit-hyphens: manual;
+    }
+    main.admin-main p.text-center,
+    main.admin-main p.text-md-center,
+    main.admin-main p.text-lg-center,
+    main.admin-main .text-center p,
+    main.admin-main .text-md-center p,
+    main.admin-main .text-lg-center p {
+      text-align: center !important;
+    }
+    main.admin-main p.text-start,
+    main.admin-main p.text-md-start,
+    main.admin-main .text-start p,
+    main.admin-main .text-md-start p {
+      text-align: start !important;
+    }
+    main.admin-main p.text-end,
+    main.admin-main p.text-md-end,
+    main.admin-main .text-end p,
+    main.admin-main .text-md-end p {
+      text-align: end !important;
+    }
+  </style>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">FinWise_AI Admin Panel</div>
+      <div class="small text-secondary mb-3">Signed in as {{ admin_user.email }}</div>
+      <nav class="admin-nav">
+        <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('admin_users') }}" class="{% if request.endpoint == 'admin_users' %}active{% endif %}">Users</a>
+        <a href="{{ url_for('admin_transactions') }}" class="{% if request.endpoint == 'admin_transactions' %}active{% endif %}">Transactions</a>
+        <a href="{{ url_for('admin_feedback') }}" class="{% if request.endpoint == 'admin_feedback' %}active{% endif %}">Feedback</a>
+      </nav>
+      <hr class="border-secondary">
+      <a href="{{ url_for('admin_logout') }}" class="btn btn-outline-light btn-sm w-100">Logout</a>
+    </aside>
+    <main class="admin-main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="mb-3">
+            {% for category, message in messages %}
+              <div class="alert alert-{% if category in ['error', 'danger'] %}danger{% elif category == 'warning' %}warning{% elif category == 'success' %}success{% else %}info{% endif %} py-2 mb-2">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block admin_content %}{% endblock %}
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

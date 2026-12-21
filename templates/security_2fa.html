@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Two-factor authentication - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center" data-rise>
+  <div class="col-12 col-lg-8">
+    <div class="card hero-panel">
+      <div class="card-body">
+        <p class="eyebrow mb-1">Security</p>
+        <h2 class="hero-heading mb-2">Google Authenticator (TOTP)</h2>
+        <p class="text-muted small mb-4">
+          Free second factor: scan the QR with Google Authenticator or another TOTP app. Codes refresh every 30 seconds.
+        </p>
+
+        {% if user.two_factor_enabled %}
+        <div class="alert alert-success small">
+          <strong>2FA is on.</strong> You’ll need your authenticator or an email backup code at login.
+        </div>
+        <form method="post" class="row g-3">
+          <input type="hidden" name="action" value="disable" />
+          <div class="col-12 col-md-6">
+            <label class="form-label small">Account password</label>
+            <input type="password" name="password" class="form-control" required autocomplete="current-password" />
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label small">Current authenticator code</label>
+            <input type="text" name="totp_code" class="form-control" maxlength="8" inputmode="numeric" required autocomplete="one-time-code" />
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-outline-danger">Disable 2FA</button>
+          </div>
+        </form>
+        {% else %}
+          {% if user.two_factor_secret and qr_b64 %}
+          <div class="row g-3 align-items-start">
+            <div class="col-12 col-md-5 text-center">
+              <p class="small fw-semibold mb-2">1. Scan this QR</p>
+              <img src="{{ qr_b64 }}" alt="Authenticator QR code" class="img-fluid rounded border" style="max-width: 220px; background: #fff; padding: 8px" />
+            </div>
+            <div class="col-12 col-md-7">
+              <p class="small fw-semibold mb-1">2. Or enter secret manually</p>
+              <code class="small d-block p-2 rounded mb-3 user-select-all" style="background: var(--bg-secondary); word-break: break-all">{{ user.two_factor_secret }}</code>
+              <form method="post" class="row g-2">
+                <input type="hidden" name="action" value="confirm_setup" />
+                <div class="col-12">
+                  <label class="form-label small">3. Enter the 6-digit code</label>
+                  <input type="text" name="totp_code" class="form-control" maxlength="8" inputmode="numeric" required autocomplete="one-time-code" />
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-gradient">Confirm &amp; enable</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          {% else %}
+          <form method="post" class="mb-0">
+            <input type="hidden" name="action" value="start_setup" />
+            <button type="submit" class="btn btn-gradient">Start 2FA setup (show QR)</button>
+          </form>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,690 @@
+{% extends 'base.html' %} {% block title %}FinWise_AI — Unified Personal &amp;
+Family Financial Platform{% endblock %} {% block head_extra %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/landing.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="spft-lp py-3 py-lg-4">
+  <section
+    class="spft-lp-hero spft-lp-hero--3d"
+    aria-labelledby="spft-lp-hero-h"
+    data-spft-lp-hero-scene
+  >
+    <div class="spft-lp-hero__noise" aria-hidden="true"></div>
+    <div class="spft-lp-hero__grid" aria-hidden="true"></div>
+    <div
+      class="spft-lp-hero__orb spft-lp-hero__orb--1"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="spft-lp-hero__orb spft-lp-hero__orb--2"
+      aria-hidden="true"
+    ></div>
+    <div class="row g-4 g-lg-5 align-items-center position-relative">
+      <div class="col-lg-7 text-center text-lg-start">
+        <span class="spft-lp-hero__badge">Unified Personal &amp; Family Financial Platform</span>
+        <h1 id="spft-lp-hero-h" class="spft-lp-hero__title mb-3">
+          Take Control of Your Financial Future
+        </h1>
+        <p class="spft-lp-hero__lead mx-auto mx-lg-0 mb-4">
+          FinWise_AI brings UPI-style payments, multi-bank balances, family approvals,
+          and IST-aware HTML reports into one premium workspace — so you track,
+          analyze, and grow with clarity.
+        </p>
+        <div
+          class="spft-lp-hero__cta d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-center justify-content-lg-start gap-2 gap-sm-3 mb-3"
+        >
+          <a
+            href="{{ url_for('register') }}"
+            class="btn btn-light btn-lg rounded-pill"
+          >
+            Get Started
+          </a>
+          <a
+            href="{{ url_for('login') }}"
+            class="btn btn-outline-light btn-lg rounded-pill fw-bold"
+          >
+            Login
+          </a>
+        </div>
+        <p class="small mb-0 spft-lp-hero__links">
+          <a href="{{ url_for('about') }}" class="spft-lp-hero__link">About</a>
+          <span class="mx-1" aria-hidden="true">·</span>
+          <a href="{{ url_for('support') }}" class="spft-lp-hero__link"
+            >Support</a
+          >
+          <span class="mx-1" aria-hidden="true">·</span>
+          <a href="{{ url_for('download') }}" class="spft-lp-hero__link"
+            >Download</a
+          >
+        </p>
+      </div>
+      <div class="col-lg-5">
+        <div
+          class="spft-lp-hero__float-wrap mx-auto"
+          style="max-width: min(100%, 380px)"
+          aria-hidden="true"
+        >
+          <div class="spft-lp-hero__float spft-lp-hero__float--c">
+            <span aria-hidden="true">🔔</span> Notifications
+            <small>Payments &amp; approvals</small>
+          </div>
+          <div class="spft-lp-hero__float spft-lp-hero__float--d">
+            Reports
+            <small>IST HTML export</small>
+          </div>
+          <div class="spft-lp-hero__float spft-lp-hero__float--a">
+            Balances
+            <small>All linked accounts</small>
+          </div>
+          <div class="spft-lp-hero__float spft-lp-hero__float--e">
+            <span aria-hidden="true">💳</span> UPI hub
+            <small>Pay &amp; receive</small>
+          </div>
+          <div class="spft-lp-hero__float spft-lp-hero__float--b">
+            Budgets &amp; goals
+            <small>Your targets</small>
+          </div>
+          <div
+            class="spft-lp-hero__float spft-lp-hero__float--f spft-lp-hero__float--with-rule"
+          >
+            Family
+            <small>Approvals &amp; limits</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="spft-lp-section"
+    aria-label="Product highlights"
+    data-spft-reveal
+  >
+    <div
+      id="spft-lp-spot-banner"
+      class="carousel slide spft-lp-spot-banner"
+      tabindex="0"
+      data-spft-lp-spot-carousel
+    >
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="spft-lp-spot-banner__slide">
+            <div class="row g-3 g-lg-4 align-items-center">
+              <div
+                class="col-md-4 col-lg-3 text-center spft-lp-spot-banner__art"
+              >
+                <svg
+                  class="spft-lp-spot-banner__svg spft-lp-spot-banner__svg--upi"
+                  viewBox="0 0 120 120"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="spftLpS1"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="100%"
+                    >
+                      <stop offset="0%" stop-color="#6366f1" />
+                      <stop offset="100%" stop-color="#22d3ee" />
+                    </linearGradient>
+                  </defs>
+                  <rect
+                    x="18"
+                    y="28"
+                    width="84"
+                    height="56"
+                    rx="12"
+                    fill="rgba(255,255,255,0.85)"
+                    stroke="url(#spftLpS1)"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M38 52h44M38 64h28"
+                    stroke="#4f46e5"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="78" cy="70" r="10" fill="#22c55e" opacity="0.9" />
+                  <path
+                    d="M74 70l3 3 6-7"
+                    stroke="#fff"
+                    stroke-width="2.5"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="col-md-8 col-lg-9 spft-lp-spot-banner__copy">
+                <p class="spft-lp-spot-banner__kicker">UPI &amp; banks</p>
+                <h2 class="spft-lp-spot-banner__h">
+                  Pay and reconcile — without juggling five apps
+                </h2>
+                <p class="spft-lp-spot-banner__p">
+                  Link multiple IFSC-backed accounts, pick a
+                  <strong>primary bank for UPI</strong>, and keep pay, receive,
+                  and ledger history in one place — so month-end matches your
+                  real balance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-lp-spot-banner__slide">
+            <div class="row g-3 g-lg-4 align-items-center">
+              <div
+                class="col-md-4 col-lg-3 text-center spft-lp-spot-banner__art"
+              >
+                <svg
+                  class="spft-lp-spot-banner__svg spft-lp-spot-banner__svg--family"
+                  viewBox="0 0 120 120"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="44"
+                    cy="38"
+                    r="14"
+                    fill="#fbbf24"
+                    opacity="0.95"
+                  />
+                  <circle
+                    cx="76"
+                    cy="38"
+                    r="14"
+                    fill="#fb923c"
+                    opacity="0.95"
+                  />
+                  <ellipse
+                    cx="60"
+                    cy="78"
+                    rx="36"
+                    ry="22"
+                    fill="#a78bfa"
+                    opacity="0.85"
+                  />
+                  <path
+                    d="M60 56v12"
+                    stroke="#4f46e5"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="col-md-8 col-lg-9 spft-lp-spot-banner__copy">
+                <p class="spft-lp-spot-banner__kicker">Household controls</p>
+                <h2 class="spft-lp-spot-banner__h">
+                  Approvals and limits that feel like real family money
+                </h2>
+                <p class="spft-lp-spot-banner__p">
+                  Route child spends through a parent primary account, use
+                  <strong>approval flows</strong> for larger amounts, and keep
+                  younger profiles on clearer rails — without losing visibility
+                  for adults.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-lp-spot-banner__slide">
+            <div class="row g-3 g-lg-4 align-items-center">
+              <div
+                class="col-md-4 col-lg-3 text-center spft-lp-spot-banner__art"
+              >
+                <svg
+                  class="spft-lp-spot-banner__svg spft-lp-spot-banner__svg--report"
+                  viewBox="0 0 120 120"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="22"
+                    y="20"
+                    width="76"
+                    height="88"
+                    rx="10"
+                    fill="rgba(255,255,255,0.9)"
+                    stroke="#6366f1"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M36 42h48M36 58h36M36 74h42M36 90h28"
+                    stroke="#94a3b8"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M38 96l14-18 12 10 16-24 14 20"
+                    stroke="#22d3ee"
+                    stroke-width="4"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="col-md-8 col-lg-9 spft-lp-spot-banner__copy">
+                <p class="spft-lp-spot-banner__kicker">IST reports</p>
+                <h2 class="spft-lp-spot-banner__h">
+                  Book-date truth — export when your CA asks for it
+                </h2>
+                <p class="spft-lp-spot-banner__p">
+                  Pick a month, year, or custom range and open a self-contained
+                  <strong>HTML workbook</strong>: sort, filter, themes, frozen
+                  columns — then copy rows as TSV for spreadsheets or filing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-lp-spot-banner__slide">
+            <div class="row g-3 g-lg-4 align-items-center">
+              <div
+                class="col-md-4 col-lg-3 text-center spft-lp-spot-banner__art"
+              >
+                <svg
+                  class="spft-lp-spot-banner__svg spft-lp-spot-banner__svg--map"
+                  viewBox="0 0 120 120"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M60 18 L88 38 V92 L60 78 L32 92 V38 Z"
+                    fill="rgba(255,255,255,0.85)"
+                    stroke="#7c3aed"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="52" cy="48" r="6" fill="#ef4444" />
+                  <circle cx="68" cy="56" r="6" fill="#eab308" />
+                  <circle cx="58" cy="66" r="6" fill="#22c55e" />
+                  <path
+                    d="M60 22 L66 34 M60 22 L54 34"
+                    stroke="#6366f1"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="col-md-8 col-lg-9 spft-lp-spot-banner__copy">
+                <p class="spft-lp-spot-banner__kicker">Maps &amp; context</p>
+                <h2 class="spft-lp-spot-banner__h">
+                  See where cash left — and keep proof for later
+                </h2>
+                <p class="spft-lp-spot-banner__p">
+                  Optional notes on a <strong>transaction map</strong> help you
+                  remember trips and errands; pair that with
+                  <strong>Report download</strong> when you need a clean paper
+                  trail for taxes or reimbursements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="spft-lp-spot-banner__slide">
+            <div class="row g-3 g-lg-4 align-items-center">
+              <div
+                class="col-md-4 col-lg-3 text-center spft-lp-spot-banner__art"
+              >
+                <svg
+                  class="spft-lp-spot-banner__svg spft-lp-spot-banner__svg--bell"
+                  viewBox="0 0 120 120"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M60 22c-12 0-22 10-22 22v18l-6 12h56l-6-12V44c0-12-10-22-22-22z"
+                    fill="#fef08a"
+                    stroke="#ca8a04"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M46 96h28a6 6 0 01-12 8h-4a6 6 0 01-12-8z"
+                    fill="#fde68a"
+                    stroke="#ca8a04"
+                    stroke-width="2"
+                  />
+                  <circle cx="60" cy="44" r="6" fill="#f59e0b" />
+                </svg>
+              </div>
+              <div class="col-md-8 col-lg-9 spft-lp-spot-banner__copy">
+                <p class="spft-lp-spot-banner__kicker">Stay in the loop</p>
+                <h2 class="spft-lp-spot-banner__h">
+                  Nothing important hides in a silent inbox
+                </h2>
+                <p class="spft-lp-spot-banner__p">
+                  <strong>Bell notifications</strong> fire when money moves,
+                  approvals wait, or limits approach — so you react in the app
+                  instead of reconstructing the month from SMS.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spft-lp-spot-banner__footer">
+        <button
+          class="carousel-control-prev spft-lp-spot-banner__ctrl"
+          type="button"
+          data-bs-target="#spft-lp-spot-banner"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous highlight</span>
+        </button>
+        <div class="carousel-indicators spft-lp-spot-banner__indicators">
+          <button
+            type="button"
+            data-bs-target="#spft-lp-spot-banner"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Slide 1 — UPI and banks"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#spft-lp-spot-banner"
+            data-bs-slide-to="1"
+            aria-label="Slide 2 — Household controls"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#spft-lp-spot-banner"
+            data-bs-slide-to="2"
+            aria-label="Slide 3 — IST reports"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#spft-lp-spot-banner"
+            data-bs-slide-to="3"
+            aria-label="Slide 4 — Maps and context"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#spft-lp-spot-banner"
+            data-bs-slide-to="4"
+            aria-label="Slide 5 — Notifications"
+          ></button>
+        </div>
+        <button
+          class="carousel-control-next spft-lp-spot-banner__ctrl"
+          type="button"
+          data-bs-target="#spft-lp-spot-banner"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next highlight</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="features"
+    class="spft-lp-section"
+    aria-labelledby="spft-lp-feat-h"
+  >
+    <h2 id="spft-lp-feat-h" class="spft-lp-section__title" data-spft-reveal>
+      Everything you need
+    </h2>
+    <p class="spft-lp-section__sub" data-spft-reveal>
+      Six pillars — one ledger. Built for Indian households and power users
+      alike.
+    </p>
+    <div class="row g-3 g-md-4">
+      <div class="col-md-6 col-xl-4" data-spft-reveal>
+        <article class="spft-lp-feat" data-tilt-card>
+          <div class="spft-lp-feat__ico" aria-hidden="true">📊</div>
+          <h3 class="spft-lp-feat__h">Smart Expense Tracking</h3>
+          <p class="spft-lp-feat__p">
+            Categories, budgets, and a single history for cash, card, and UPI —
+            always in sync with your dashboard totals.
+          </p>
+        </article>
+      </div>
+      <div class="col-md-6 col-xl-4" data-spft-reveal>
+        <article class="spft-lp-feat" data-tilt-card>
+          <div class="spft-lp-feat__ico" aria-hidden="true">⚡</div>
+          <h3 class="spft-lp-feat__h">UPI-Style Payments</h3>
+          <p class="spft-lp-feat__p">
+            Pay and receive with flows you already know — linked accounts, clear
+            status, and in-network @spft addresses.
+          </p>
+        </article>
+      </div>
+      <div class="col-md-6 col-xl-4" data-spft-reveal>
+        <article class="spft-lp-feat" data-tilt-card>
+          <div class="spft-lp-feat__ico" aria-hidden="true">👨‍👩‍👧</div>
+          <h3 class="spft-lp-feat__h">Family Financial Control</h3>
+          <p class="spft-lp-feat__p">
+            Parent, child, and individual profiles with approvals and limits
+            that match real household spending.
+          </p>
+        </article>
+      </div>
+      <div class="col-md-6 col-xl-4" data-spft-reveal>
+        <article class="spft-lp-feat" data-tilt-card>
+          <div class="spft-lp-feat__ico" aria-hidden="true">🔔</div>
+          <h3 class="spft-lp-feat__h">Real-Time Notifications</h3>
+          <p class="spft-lp-feat__p">
+            Bell alerts when money moves or a request needs approval — nothing
+            important stays invisible.
+          </p>
+        </article>
+      </div>
+      <div class="col-md-6 col-xl-4" data-spft-reveal>
+        <article class="spft-lp-feat" data-tilt-card>
+          <div class="spft-lp-feat__ico" aria-hidden="true">📥</div>
+          <h3 class="spft-lp-feat__h">Advanced Reports (HTML export)</h3>
+          <p class="spft-lp-feat__p">
+            Branded IST workbooks by month, year, or custom range — sort,
+            filter, and copy as TSV for your CA or spreadsheet.
+          </p>
+        </article>
+      </div>
+      <div class="col-md-6 col-xl-4" data-spft-reveal>
+        <article class="spft-lp-feat" data-tilt-card>
+          <div class="spft-lp-feat__ico" aria-hidden="true">🏦</div>
+          <h3 class="spft-lp-feat__h">Multi-Bank Integration</h3>
+          <p class="spft-lp-feat__p">
+            Add IFSC-backed accounts from a familiar catalog, pick a primary
+            bank for UPI, and see unified balances at a glance.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="spft-lp-section" aria-labelledby="spft-lp-why-h">
+    <h2 id="spft-lp-why-h" class="spft-lp-section__title" data-spft-reveal>
+      Why FinWise_AI
+    </h2>
+    <p class="spft-lp-section__sub" data-spft-reveal>
+      One workspace for your money — not scattered apps and spreadsheets.
+    </p>
+    <div class="mx-auto spft-lp-compare-wrap" data-spft-reveal>
+      <div class="spft-lp-compare" data-tilt-card>
+        <div class="spft-lp-compare__head">
+          <span>Traditional tools</span>
+          <span>FinWise_AI</span>
+        </div>
+        <div class="spft-lp-compare__row">
+          <span>Fragmented bank apps &amp; manual exports</span>
+          <span>Unified ledger, dashboard, and HTML reports</span>
+        </div>
+        <div class="spft-lp-compare__row">
+          <span>Little visibility for family spends</span>
+          <span>Parent–child controls &amp; approvals</span>
+        </div>
+        <div class="spft-lp-compare__row">
+          <span>Static monthly PDFs</span>
+          <span>AI assistant &amp; live insights in-app</span>
+        </div>
+        <div class="spft-lp-compare__row">
+          <span>Delayed awareness of payments</span>
+          <span>Real-time alerts &amp; approval queue</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spft-lp-section" aria-labelledby="spft-lp-preview-h">
+    <h2 id="spft-lp-preview-h" class="spft-lp-section__title" data-spft-reveal>
+      Dashboard preview
+    </h2>
+    <p class="spft-lp-section__sub" data-spft-reveal>
+      Illustrative preview — sign in to load your real balances, charts, and
+      transactions.
+    </p>
+    <div class="mx-auto spft-lp-preview-wrap" data-spft-reveal>
+      <div class="spft-lp-preview spft-lp-preview--abstract" data-tilt-card>
+        <div class="spft-lp-preview__chrome">
+          <span class="spft-lp-preview__dot"></span>
+          <span class="spft-lp-preview__dot"></span>
+          <span class="spft-lp-preview__dot"></span>
+          <span class="spft-lp-preview__title">Overview</span>
+        </div>
+        <p class="spft-lp-preview__abstract-note">
+          Sample bars for layout — your real balances and charts load after
+          sign-in.
+        </p>
+        <div
+          class="spft-lp-preview__chart"
+          role="presentation"
+          aria-hidden="true"
+        >
+          <div class="spft-lp-preview__bar" style="--lp-h: 42%"></div>
+          <div class="spft-lp-preview__bar" style="--lp-h: 68%"></div>
+          <div class="spft-lp-preview__bar" style="--lp-h: 55%"></div>
+          <div class="spft-lp-preview__bar" style="--lp-h: 88%"></div>
+          <div class="spft-lp-preview__bar" style="--lp-h: 48%"></div>
+          <div class="spft-lp-preview__bar" style="--lp-h: 72%"></div>
+          <div class="spft-lp-preview__bar" style="--lp-h: 62%"></div>
+        </div>
+        <ul class="spft-lp-preview__bullets list-unstyled mb-0">
+          <li>Net worth and cash flow from your linked accounts</li>
+          <li>Category and UPI activity for the period you choose</li>
+          <li>Export-ready HTML reports matching your ledger</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="spft-lp-section" aria-labelledby="spft-lp-steps-h">
+    <h2 id="spft-lp-steps-h" class="spft-lp-section__title" data-spft-reveal>
+      How it works
+    </h2>
+    <p class="spft-lp-section__sub" data-spft-reveal>
+      From first account to long-term growth — a clear path.
+    </p>
+    <div class="spft-lp-steps" data-spft-reveal>
+      <div class="spft-lp-step">
+        <div class="spft-lp-step__t">Add account</div>
+        <p class="spft-lp-step__d">
+          Link banks &amp; verify UPI on your primary account.
+        </p>
+      </div>
+      <div class="spft-lp-step">
+        <div class="spft-lp-step__t">Track</div>
+        <p class="spft-lp-step__d">
+          Log and auto-capture spends across channels.
+        </p>
+      </div>
+      <div class="spft-lp-step">
+        <div class="spft-lp-step__t">Analyze</div>
+        <p class="spft-lp-step__d">
+          Charts, budgets, and AI answers in plain language.
+        </p>
+      </div>
+      <div class="spft-lp-step">
+        <div class="spft-lp-step__t">Control</div>
+        <p class="spft-lp-step__d">
+          Family rules, approvals, and instant alerts.
+        </p>
+      </div>
+      <div class="spft-lp-step">
+        <div class="spft-lp-step__t">Grow</div>
+        <p class="spft-lp-step__d">
+          Goals, savings nudges, and export-ready reports.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="spft-lp-section" aria-labelledby="spft-lp-stats-h">
+    <h2 id="spft-lp-stats-h" class="spft-lp-section__title" data-spft-reveal>
+      Platform activity
+    </h2>
+    <p class="spft-lp-section__sub" data-spft-reveal>
+      Live community totals — members, transactions, and active savings goals on
+      FinWise_AI.
+    </p>
+    <div data-spft-reveal>
+      <div class="spft-lp-stats" data-tilt-card>
+        <div class="row g-4 justify-content-center">
+          <div class="col-6 col-md-4">
+            <div class="spft-lp-stat">
+              <div class="spft-lp-stat__num">
+                {{ landing_stats.transaction_count_display }}
+              </div>
+              <div class="spft-lp-stat__lbl">Transactions recorded</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="spft-lp-stat">
+              <div class="spft-lp-stat__num">
+                {{ landing_stats.member_count_display }}
+              </div>
+              <div class="spft-lp-stat__lbl">Registered members</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="spft-lp-stat">
+              <div class="spft-lp-stat__num">
+                {{ landing_stats.active_saving_goals_display }}
+              </div>
+              <div class="spft-lp-stat__lbl">Active saving goals</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spft-lp-section" aria-labelledby="spft-lp-cta-h">
+    <div data-spft-reveal>
+      <div class="spft-lp-cta" data-tilt-card>
+        <h2 id="spft-lp-cta-h" class="spft-lp-cta__h">
+          Start Your Financial Journey Today
+        </h2>
+        <p class="spft-lp-cta__p">
+          Your money. Your momentum. Banks, UPI, family tools &amp; IST reports
+          — finally in one place.
+        </p>
+        <div
+          class="spft-lp-cta__actions d-flex flex-column flex-sm-row gap-2 justify-content-center"
+        >
+          <a
+            href="{{ url_for('register') }}"
+            class="btn btn-light btn-lg rounded-pill px-4 fw-bold"
+          >
+            Get Started
+          </a>
+          <a
+            href="{{ url_for('login') }}"
+            class="btn btn-outline-light btn-lg rounded-pill px-4 fw-bold"
+          >
+            Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %} {% block scripts %}
+<script src="{{ url_for('static', filename='js/landing.js') }}" defer></script>
+{% endblock %}

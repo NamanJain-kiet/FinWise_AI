@@ -1,0 +1,2668 @@
+{% extends 'base.html' %} {% block title %}Dashboard - FinWise_AI{% endblock %} {%
+block content %}
+<div
+  class="row gy-3 spft-dashboard-shell"
+  data-rise
+  data-spft-chart-month="{{ month }}"
+  data-spft-month-filter-active="{{ 'true' if month_filter_active|default(false) else 'false' }}"
+>
+  <div class="col-12">
+    {% if individual_account_mode %}
+    <div
+      class="alert alert-primary border-0 shadow-sm mb-3 spft-individual-banner"
+      role="status"
+    >
+      <strong
+        >Welcome, {{ greeting_name or user.full_name or user.email.split('@')[0]
+        }}</strong
+      >
+      👤 <span class="text-muted">(Individual account)</span><br />
+      <span class="small"
+        >Full personal finance: income, expenses, UPI, banks, and budgets — no
+        family approvals or child limits.</span
+      >
+    </div>
+    {% endif %}
+    <div class="card hero-panel">
+      <div
+        class="card-body d-flex flex-wrap justify-content-between align-items-start gap-3"
+      >
+        <div class="flex-grow-1" style="min-width: min(100%, 280px)">
+          <p class="eyebrow mb-1">Overview</p>
+          <h2
+            class="hero-heading mb-2 d-flex flex-wrap align-items-center column-gap-2 row-gap-1"
+          >
+            <span class="spft-greet-line mb-0">
+              Good
+              <span id="spft-greet-period"
+                >{{ greet_period|default('day') }}</span
+              >,
+              <span class="text-gradient"
+                >{{ greeting_name or user.full_name or user.email.split('@')[0]
+                }}</span
+              >
+            </span>
+            <span
+              class="spft-greet-emojis"
+              id="spft-greet-emojis"
+              aria-hidden="true"
+            >
+              {% for e in greet_emojis|default(['✨', '👋', '✨']) %}
+              <span class="spft-greet-emoji">{{ e }}</span>
+              {% endfor %}
+            </span>
+          </h2>
+          <p
+            class="spft-greet-lovely mb-2"
+            id="spft-greet-lovely"
+            data-gender="{{ user.gender or '' }}"
+          >
+            {{ lovely_greet_message|default('', true) }}
+          </p>
+          <p class="hero-subtitle mb-2">
+            {% if is_child_account %} Your child dashboard for
+            <strong>{{ month }}</strong> — track expenses, send requests, and
+            stay within safe spending limits. {% elif week_compare_msg %}
+            <span class="d-inline-flex align-items-center gap-1"
+              ><span aria-hidden="true">📈</span> {{ week_compare_msg }}</span
+            >
+            {% else %} Your snapshot for <strong>{{ month }}</strong> — live
+            charts, secure UPI, and approvals in one place. {% endif %}
+          </p>
+          <p class="small text-muted mb-3">
+            {% if month_filter_active|default(false) %} Charts and the list
+            below use <strong>{{ month }}</strong> (full calendar month). {%
+            else %} Charts use <strong>{{ month }}</strong> (full calendar
+            month). The transaction list shows <strong>all dates</strong> (up to
+            500 recent). Choose a month below and click Apply to filter the
+            list. {% endif %}
+          </p>
+          <div class="trust-row mb-3">
+            <span class="badge-trust secure" title="Encrypted session">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"
+                />
+              </svg>
+              Secure
+            </span>
+            <span class="badge-trust" title="UPI verified flows">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"
+                />
+              </svg>
+              Verified UPI
+            </span>
+          </div>
+          <div class="quick-actions">
+            {% if is_child_account %}
+            <a class="quick-action-btn" href="#add-transaction-card"
+              ><span class="qa-icon">➕</span> Add expense</a
+            >
+            <a class="quick-action-btn" href="{{ url_for('approvals') }}"
+              ><span class="qa-icon">📋</span> My requests{% if
+              child_pending_approvals_count > 0 %} ({{
+              child_pending_approvals_count }}){% endif %}</a
+            >
+            <a class="quick-action-btn" href="{{ url_for('upi_payment_page') }}"
+              ><span class="qa-icon">📲</span> Pay via UPI</a
+            >
+            <a class="quick-action-btn" href="#recent-transactions"
+              ><span class="qa-icon">🧾</span> Spending history</a
+            >
+            {% else %}
+            <a class="quick-action-btn" href="#add-transaction-card"
+              ><span class="qa-icon">➕</span> Add expense</a
+            >
+            <a class="quick-action-btn" href="{{ url_for('upi_payment_page') }}"
+              ><span class="qa-icon">📲</span> Pay via UPI</a
+            >
+            <a
+              class="quick-action-btn"
+              href="{{ url_for('transaction_report_options') }}"
+              ><span class="qa-icon">📥</span> Report</a
+            >
+            <a class="quick-action-btn" href="/map"
+              ><span class="qa-icon">📍</span> Map</a
+            >
+            {% if user.account_type.value == 'parent' and pending_approvals and
+            pending_approvals|length > 0 %}
+            <a
+              class="quick-action-btn"
+              href="/approvals"
+              style="border-color: rgba(245, 158, 11, 0.5)"
+              ><span class="qa-icon">⚠️</span> Approvals ({{
+              pending_approvals|length }})</a
+            >
+            {% endif %} {% endif %}
+          </div>
+        </div>
+        <form
+          class="filter-card month-picker-form"
+          method="get"
+          action="{{ url_for(spft_dashboard_route|default('dashboard')) }}"
+        >
+          <label class="form-label small text-muted mb-1"
+            >Month filter (charts + optional list)</label
+          >
+          <div class="d-flex align-items-center gap-2">
+            <input
+              class="form-control month-picker"
+              type="text"
+              autocomplete="off"
+              aria-label="Choose calendar month"
+            />
+            <button class="btn btn-gradient btn-sm" type="submit">Apply</button>
+          </div>
+          <input
+            type="hidden"
+            name="month"
+            value="{% if month_filter_active|default(false) %}{{ month }}{% endif %}"
+          />
+          <input
+            type="hidden"
+            name="start_day"
+            value="{{ dashboard_start_day|default(1) }}"
+          />
+          {% if filter_category_id %}<input
+            type="hidden"
+            name="category_id"
+            value="{{ filter_category_id }}"
+          />{% endif %} {% if filter_payment %}<input
+            type="hidden"
+            name="payment"
+            value="{{ filter_payment }}"
+          />{% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {% if is_child_account %}
+  <div class="col-12">
+    <div
+      class="alert alert-warning border-0 shadow-sm mb-0 spft-live-monitor-alert"
+      role="status"
+      data-rise
+    >
+      <span class="spft-live-pill" aria-hidden="true">LIVE</span>
+      <span class="spft-live-indicator-wrap" aria-hidden="true">
+        <span class="spft-live-indicator"></span>
+        <span class="spft-live-indicator-glow"></span>
+      </span>
+      <strong>Live Parent Monitoring Active</strong> — your transactions, UPI
+      activity, and safety alerts are visible to your parent account in real
+      time.
+    </div>
+  </div>
+  <div class="col-12">
+    <div
+      class="card border-0 shadow-sm"
+      style="
+        background: var(--bg-panel);
+        border: 1px solid var(--border) !important;
+      "
+      role="region"
+      aria-label="Child account guidance"
+      data-rise
+    >
+      <div class="card-body py-3">
+        <div
+          class="d-flex flex-wrap gap-2 align-items-center justify-content-between"
+        >
+          <p class="eyebrow mb-0">Child account safeguards</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-primary-soft">Expense categories only</span>
+            <span class="badge bg-warning text-dark"
+              >Approval needed for ₹{{ child_spending_limit_inr }}+</span
+            >
+            <span class="badge bg-secondary-soft"
+              >Pending requests: {{ child_pending_approvals_count }}</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %} {% if is_child_account and child_dashboard_highlights %}
+  <div class="col-12">
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-xl-3">
+        <div
+          class="card border-0 shadow-sm h-100"
+          style="
+            background: var(--bg-panel);
+            border: 1px solid var(--border) !important;
+          "
+        >
+          <div class="card-body py-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <p class="eyebrow mb-0">Today target</p>
+              <span
+                class="badge {% if child_dashboard_highlights.target_pace_label == 'Critical' %}bg-danger-soft{% elif child_dashboard_highlights.target_pace_label == 'Watch' %}bg-warning-soft{% else %}bg-success-soft{% endif %}"
+              >
+                {{ child_dashboard_highlights.target_pace_label }}
+              </span>
+            </div>
+            <h5 class="mb-1">
+              ₹{{ '%.0f'|format(child_dashboard_highlights.daily_safe_spend) }}
+            </h5>
+            <p class="small text-muted mb-2">
+              Safe daily spend for {{ child_dashboard_highlights.days_left }}
+              day(s) left.
+            </p>
+            <p class="small mb-1">
+              Spent today:
+              <strong
+                >₹{{ '%.0f'|format(child_dashboard_highlights.spent_today)
+                }}</strong
+              >
+              {% if child_dashboard_highlights.today_overspend > 0 %}
+              <span class="text-danger"
+                >(over by ₹{{
+                '%.0f'|format(child_dashboard_highlights.today_overspend)
+                }})</span
+              >
+              {% else %}
+              <span class="text-success"
+                >(left ₹{{
+                '%.0f'|format(child_dashboard_highlights.today_remaining)
+                }})</span
+              >
+              {% endif %}
+            </p>
+            <div class="progress" style="height: 6px">
+              <div
+                class="progress-bar {% if child_dashboard_highlights.today_usage_pct >= 100 %}bg-danger{% elif child_dashboard_highlights.today_usage_pct >= 75 %}bg-warning{% else %}bg-success{% endif %}"
+                style="width: {{ child_dashboard_highlights.today_usage_pct }}%"
+                aria-valuenow="{{ child_dashboard_highlights.today_usage_pct }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+            <p class="small text-muted mb-0 mt-1">
+              Daily target usage: {{ child_dashboard_highlights.today_usage_pct
+              }}% · Month budget used: {{
+              child_dashboard_highlights.budget_used_pct }}%
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl-3">
+        <div
+          class="card border-0 shadow-sm h-100"
+          style="
+            background: var(--bg-panel);
+            border: 1px solid var(--border) !important;
+          "
+        >
+          <div class="card-body py-3">
+            <p class="eyebrow mb-1">Top spend area</p>
+            {% if child_dashboard_highlights.top_category_name %}
+            <h6 class="mb-1">
+              {{ child_dashboard_highlights.top_category_name }}
+            </h6>
+            <p class="small text-muted mb-2">
+              ₹{{ '%.0f'|format(child_dashboard_highlights.top_category_amount)
+              }} spent this month.
+            </p>
+            <span class="badge bg-primary-soft"
+              >{{ child_dashboard_highlights.top_category_share_pct }}% of total
+              spend</span
+            >
+            {% else %}
+            <h6 class="mb-1">No category yet</h6>
+            <p class="small text-muted mb-0">
+              Add your first expense to unlock category insights.
+            </p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl-3">
+        <div
+          class="card border-0 shadow-sm h-100"
+          style="
+            background: var(--bg-panel);
+            border: 1px solid var(--border) !important;
+          "
+        >
+          <div class="card-body py-3">
+            <p class="eyebrow mb-1">Smart habits</p>
+            <h6 class="mb-1">
+              {{ child_dashboard_highlights.small_spends_count }} small spend(s)
+            </h6>
+            <p class="small text-muted mb-1">
+              {{ child_dashboard_highlights.weekend_share_pct }}% of spend
+              happened on weekends.
+            </p>
+            <p class="small text-muted mb-0">
+              No-spend streak:
+              <strong
+                >{{ child_dashboard_highlights.no_spend_streak_days }}</strong
+              >
+              day(s).
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-xl-3">
+        <div
+          class="card border-0 shadow-sm h-100"
+          style="
+            background: var(--bg-panel);
+            border: 1px solid var(--border) !important;
+          "
+        >
+          <div class="card-body py-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <p class="eyebrow mb-0">Parent approval watch</p>
+              <span
+                class="badge {% if child_dashboard_highlights.approval_risk_label == 'High risk' %}bg-danger-soft{% elif child_dashboard_highlights.approval_risk_label == 'Medium risk' %}bg-warning-soft{% else %}bg-success-soft{% endif %}"
+              >
+                {{ child_dashboard_highlights.approval_risk_label }}
+              </span>
+            </div>
+            <h6 class="mb-1">
+              {{ child_dashboard_highlights.large_spends_count }} high-value
+              request(s)
+            </h6>
+            <p class="small text-muted mb-1">
+              Projected month spend: ₹{{
+              '%.0f'|format(child_dashboard_highlights.projected_month_expense)
+              }}
+            </p>
+            <p class="small text-muted mb-0">
+              Transactions at or above ₹{{ child_spending_limit_inr }} need
+              approval.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %} {% if user.account_type.value == 'parent' and pending_approvals
+  and pending_approvals|length > 0 %}
+  <div class="col-12">
+    <div
+      class="card border-0 shadow-sm spft-parent-approval-panel"
+      style="
+        background: var(--bg-panel);
+        border: 1px solid var(--border) !important;
+      "
+      role="region"
+      aria-label="Pending approval requests from children"
+      data-rise
+    >
+      <div class="card-body py-3">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
+        >
+          <div>
+            <p class="eyebrow mb-1 small">Family</p>
+            <h3 class="h6 mb-0 d-flex align-items-center gap-2">
+              <span aria-hidden="true">📢</span> Approval requests
+              <span class="badge bg-warning text-dark rounded-pill"
+                >{{ pending_approvals|length }}</span
+              >
+            </h3>
+          </div>
+          <a
+            href="{{ url_for('approvals') }}"
+            class="btn btn-sm btn-outline-secondary"
+            >View all</a
+          >
+        </div>
+        <div class="row g-2">
+          {% for req in pending_approvals %}
+          <div class="col-12 col-md-6 col-xl-4">
+            <div
+              class="border rounded-3 p-3 h-100 spft-approval-request-card"
+              style="border-color: var(--border) !important"
+            >
+              <div
+                class="d-flex justify-content-between align-items-start gap-2 mb-2"
+              >
+                <div class="min-w-0">
+                  <div class="small text-muted text-uppercase fw-semibold">
+                    Amount
+                  </div>
+                  <div class="fs-5 fw-bold tabular-nums text-danger-emphasis">
+                    ₹{{ '%.2f'|format(req.amount) }}
+                  </div>
+                </div>
+                <span class="badge bg-secondary-subtle text-secondary small"
+                  >Pending</span
+                >
+              </div>
+              <p class="small mb-1">
+                <strong
+                  >{{ req.child_user.full_name or req.child_user.email
+                  }}</strong
+                >
+              </p>
+              <p
+                class="small text-muted mb-3 text-truncate"
+                title="{{ req.description or '' }}"
+              >
+                {{ req.description or 'UPI / expense request' }}
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <form
+                  method="post"
+                  action="{{ url_for('approve_request', request_id=req.id) }}"
+                  class="flex-grow-1"
+                >
+                  <button type="submit" class="btn btn-success btn-sm w-100">
+                    Approve
+                  </button>
+                </form>
+                <form
+                  method="post"
+                  action="{{ url_for('deny_request', request_id=req.id) }}"
+                  class="flex-grow-1"
+                >
+                  <button
+                    type="submit"
+                    class="btn btn-outline-danger btn-sm w-100"
+                  >
+                    Reject
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %} {% if saving_goal_widget %}
+  <div class="col-12">
+    <div
+      class="card border-0 shadow-sm spft-saving-goal-card spft-saving-goal-card--pace-{{ saving_goal_widget.pace }}"
+      style="
+        background: var(--bg-panel);
+        border: 1px solid var(--border) !important;
+      "
+      role="region"
+      aria-label="Monthly saving goal"
+      data-rise
+    >
+      <div class="card-body py-3">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2"
+        >
+          <div>
+            <p class="eyebrow mb-1 small">Saving goal</p>
+            <h3 class="h6 mb-0 d-flex align-items-center gap-2 flex-wrap">
+              <span aria-hidden="true">🎯</span>
+              {% if saving_goal_widget.subject_label %}
+              <span>{{ saving_goal_widget.subject_label }}</span>
+              {% endif %} {% if saving_goal_widget.completed %}
+              <span
+                class="badge rounded-pill bg-success-subtle text-success border border-success-subtle small"
+                >🏆 Done</span
+              >
+              {% endif %}
+            </h3>
+          </div>
+          <a
+            href="{{ url_for('saving_goals_page') }}"
+            class="btn btn-sm btn-outline-secondary flex-shrink-0"
+            >Manage</a
+          >
+        </div>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <div class="flex-grow-1" style="min-width: min(100%, 220px)">
+            <div class="d-flex justify-content-between small mb-1">
+              <span
+                >Goal
+                <strong class="tabular-nums"
+                  >₹{{ '%.0f'|format(saving_goal_widget.target) }}</strong
+                ></span
+              >
+              <span
+                >Saved
+                <strong class="tabular-nums"
+                  >₹{{ '%.0f'|format(saving_goal_widget.saved) }}</strong
+                ></span
+              >
+            </div>
+            <div
+              class="spft-goal-progress rounded-pill"
+              role="progressbar"
+              aria-valuenow="{{ saving_goal_widget.pct|round(1) }}"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span
+                class="spft-goal-progress-fill"
+                style="width: {{ saving_goal_widget.pct if saving_goal_widget.pct <= 100 else 100 }}%"
+              ></span>
+            </div>
+            <p class="small text-muted mb-0 mt-2">
+              {{ saving_goal_widget.pct|round(0) }}% complete · ends {{
+              saving_goal_widget.end.strftime('%d %b') }} {% if
+              saving_goal_widget.reminder %}
+              <span class="d-block text-warning-emphasis mt-1"
+                ><span aria-hidden="true">⏰</span> ~₹{{
+                '%.0f'|format(saving_goal_widget.reminder.remaining) }} left ·
+                {{ saving_goal_widget.reminder.days_left }}d</span
+              >
+              {% elif not saving_goal_widget.completed %}
+              <span class="d-block mt-1"
+                >📢 ~₹{{ '%.0f'|format(saving_goal_widget.target -
+                saving_goal_widget.saved if saving_goal_widget.saved <
+                saving_goal_widget.target else 0) }} to go</span
+              >
+              {% endif %}
+            </p>
+            {% if saving_goal_widget.suggestion and not
+            saving_goal_widget.completed %}
+            <p class="small mb-0 mt-2 spft-goal-tip">
+              <span aria-hidden="true">💡</span> ~₹{{
+              saving_goal_widget.suggestion }}/day suggested
+            </p>
+            {% endif %}
+          </div>
+          <div
+            class="spft-goal-ring spft-goal-ring--{{ saving_goal_widget.pace }} mx-auto"
+            style="--pct: {{ saving_goal_widget.pct }}"
+            aria-hidden="true"
+          >
+            <span class="spft-goal-ring__label"
+              >{{ saving_goal_widget.pct|round(0) }}%</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %} {% if dashboard_bank_accounts and dashboard_bank_accounts|length >
+  0 %}
+  <div class="col-12">
+    <div
+      class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+    >
+      <p class="eyebrow mb-0">Linked banks (simulated)</p>
+      <a
+        href="{{ url_for('add_bank_account') }}"
+        class="btn btn-sm btn-outline-secondary"
+        >+ Link another bank</a
+      >
+    </div>
+    <div class="row g-3 mb-2 spft-dash-bank-cards">
+      {% for b in dashboard_bank_accounts %}
+      <div class="col-12 col-sm-6 col-xl-4 d-flex">
+        <div
+          class="card border-0 shadow-sm h-100 w-100 spft-dash-bank-card"
+          style="
+            background: var(--bg-panel);
+            border: 1px solid var(--border) !important;
+          "
+        >
+          <div class="card-body py-3 d-flex flex-column">
+            <div
+              class="d-flex justify-content-between align-items-start gap-2 flex-grow-1"
+            >
+              <div class="min-w-0 pe-1">
+                <div class="small text-muted text-uppercase fw-bold mb-1">
+                  {{ b.bank_name }}
+                </div>
+                <div class="spft-dash-bank-badge-slot">
+                  {% if b.is_primary %}<span
+                    class="badge bg-primary rounded-pill"
+                    >Primary</span
+                  >{% endif %}
+                </div>
+                <div class="fw-semibold">{{ b.account_number_masked }}</div>
+                <div class="spft-dash-bank-vpa-slot small mt-1">
+                  {% if b.spft_upi_vpa %}<span class="badge bg-primary-soft"
+                    >{{ b.spft_upi_vpa }}</span
+                  >{% endif %}
+                </div>
+              </div>
+              <div class="text-end flex-shrink-0 spft-dash-bank-balance-block">
+                <div
+                  class="d-flex align-items-center justify-content-end gap-1 flex-wrap spft-dash-bank-balance-head"
+                >
+                  <span class="small text-muted mb-0">Balance</span>
+                  <button
+                    type="button"
+                    class="spft-dash-bank-balance-toggle"
+                    aria-label="Show balance"
+                    aria-pressed="false"
+                  >
+                    <span
+                      class="spft-dash-bank-balance-toggle__icon spft-dash-bank-balance-toggle__icon--show"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"
+                        />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </span>
+                    <span
+                      class="spft-dash-bank-balance-toggle__icon spft-dash-bank-balance-toggle__icon--hide"
+                      aria-hidden="true"
+                      hidden
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                        <path
+                          d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"
+                        />
+                        <path
+                          d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"
+                        />
+                        <line x1="2" y1="2" x2="22" y2="22" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+                <div
+                  class="mb-0 fw-semibold text-nowrap spft-dash-bank-balance-display tabular-nums"
+                  data-spft-bank-balance="{{ b.balance if b.balance is not none else 0 }}"
+                  data-bank-id="{{ b.id }}"
+                >
+                  ₹ ••••••
+                </div>
+              </div>
+            </div>
+            <div
+              class="d-flex flex-wrap gap-2 pt-3 border-top border-secondary-subtle mt-auto"
+            >
+              <a
+                href="{{ url_for('upi_payment_page', bank_account_id=b.id) }}"
+                class="btn btn-sm btn-gradient flex-grow-1"
+                >Pay from this account</a
+              >
+              <a
+                href="{{ url_for('bank_accounts') }}"
+                class="btn btn-sm btn-outline-secondary flex-grow-1"
+                >Manage</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %} {% if dashboard_upi_recent and dashboard_upi_recent|length > 0 %}
+  <div class="col-12 col-lg-10">
+    <div
+      class="card border-0 shadow-sm spft-recent-upi-tile"
+      style="
+        background: var(--bg-panel);
+        border: 1px solid var(--border) !important;
+      "
+      role="region"
+      aria-label="Recent UPI activity this month"
+    >
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="eyebrow mb-0">Recent UPI</span>
+          <a
+            href="{{ url_for('upi_transactions') }}"
+            class="small spft-recent-upi-tile__all"
+            >View all</a
+          >
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for t in dashboard_upi_recent %}
+          <li
+            class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center border-secondary-subtle spft-recent-upi-tile__row"
+          >
+            <span class="small"
+              >{{ t.upi_id or 'UPI' }} ·
+              <span class="text-muted">{{ t.description or '' }}</span></span
+            >
+            <span class="small"
+              >₹{{ '%.2f'|format(t.amount) }} ·
+              <strong>{{ t.upi_payment_status or '—' }}</strong></span
+            >
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endif %} {% if smart_insights and smart_insights|length > 0 %}
+  <div class="col-12">
+    <p class="eyebrow mb-2">Smart insights</p>
+    <div class="row g-2">
+      {% for s in smart_insights %}
+      <div class="col-12 col-md-6 col-xl-4">
+        <div
+          class="insight-card insight-{{ s.type|default('info') }} h-100"
+          data-tilt-card
+        >
+          <span class="fs-4" aria-hidden="true">{{ s.icon }}</span>
+          <div class="small">{{ s.text }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="col-12 col-lg-8">
+    <div class="row g-3 spft-stat-grid">
+      {% if not is_child_account %}
+      <div class="col-6 col-md-4 col-lg-3 d-flex">
+        <div class="stat-card stat-tile stat-tile--balance w-100">
+          <span>Total balance</span>
+          <h3 id="net">₹0</h3>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 d-flex">
+        <div class="stat-card stat-tile stat-tile--income w-100">
+          <span>Income</span>
+          <h3 id="income">₹0</h3>
+        </div>
+      </div>
+      {% endif %}
+      <div class="col-6 col-md-4 col-lg-3 d-flex">
+        <div class="stat-card stat-tile stat-tile--expense w-100">
+          <span>Expenses</span>
+          <h3 id="expense">₹0</h3>
+        </div>
+      </div>
+      {% if is_child_account %}
+      <div class="col-6 col-md-4 col-lg-3 d-flex">
+        <div class="stat-card stat-tile stat-tile--upi w-100">
+          <span>UPI spending</span>
+          <h3 id="upiSpend">₹0</h3>
+          <small class="text-muted">This month</small>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-6 col-md-4 col-lg-3 d-flex" id="stat-budget">
+        <div class="stat-card stat-tile stat-tile--budget w-100">
+          <span>Monthly Budget</span>
+          <h3 id="budget">₹0</h3>
+          <div id="budget-progress" class="mt-2"></div>
+          <form
+            method="post"
+            action="{{ url_for('update_monthly_budget') }}"
+            class="mt-2 spft-budget-quick-form"
+          >
+            <div class="spft-budget-quick-form-row">
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                name="budget_monthly"
+                class="form-control form-control-sm spft-budget-quick-input"
+                placeholder="{% if user.budget_monthly %}{{ '%.0f'|format(user.budget_monthly) }}{% else %}Set budget{% endif %}"
+                aria-label="Update monthly budget"
+              />
+              <button
+                type="submit"
+                class="btn btn-sm btn-outline-secondary spft-budget-quick-btn"
+              >
+                Update
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      {% endif %}
+      <div class="col-6 col-md-4 col-lg-3 d-flex">
+        <div class="stat-card stat-tile stat-tile--manual w-100">
+          <span>Manual expenses</span>
+          <h3 id="manualSpend">₹0</h3>
+          <small class="text-muted">Non-UPI</small>
+        </div>
+      </div>
+      {% if is_child_account %}
+      <div class="col-6 col-md-4 col-lg-3 d-flex" id="stat-budget">
+        <div class="stat-card stat-tile stat-tile--budget w-100">
+          <span>Monthly Budget</span>
+          <h3 id="budget">₹0</h3>
+          <div id="budget-progress" class="mt-2"></div>
+          <form
+            method="post"
+            action="{{ url_for('update_monthly_budget') }}"
+            class="mt-2 spft-budget-quick-form"
+          >
+            <div class="spft-budget-quick-form-row">
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                name="budget_monthly"
+                class="form-control form-control-sm spft-budget-quick-input"
+                placeholder="{% if user.budget_monthly %}{{ '%.0f'|format(user.budget_monthly) }}{% else %}Set budget{% endif %}"
+                aria-label="Update monthly budget"
+              />
+              <button
+                type="submit"
+                class="btn btn-sm btn-outline-secondary spft-budget-quick-btn"
+              >
+                Update
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-6 col-md-4 col-lg-3 d-flex">
+        <div class="stat-card stat-tile stat-tile--upi w-100">
+          <span>UPI spending</span>
+          <h3 id="upiSpend">₹0</h3>
+          <small class="text-muted">This month</small>
+        </div>
+      </div>
+      {% endif %}
+      <div class="col-6 col-md-4 col-lg-3 d-flex">
+        <div class="stat-card stat-tile stat-tile--activity w-100">
+          <span>All transactions</span>
+          <h3 id="txnCountAll">0</h3>
+          <small class="text-muted">Chart month · income &amp; expenses</small>
+        </div>
+      </div>
+    </div>
+
+    {% if not is_child_account %}
+    <div class="card chart-card mt-3" data-rise id="individual-reports-anchor">
+      <div class="card-body">
+        <div
+          class="d-flex justify-content-between align-items-center mb-2 gap-2"
+        >
+          <div class="min-w-0">
+            <p class="eyebrow mb-0">Income vs Expense</p>
+            <h5 class="mb-0">Trend</h5>
+          </div>
+          <span
+            class="pill-soft ms-auto"
+            title="Trend reflects your latest chart data"
+            >Live</span
+          >
+        </div>
+        <canvas id="lineChart" height="120"></canvas>
+        <p
+          class="small text-muted mt-2 mb-0 d-flex flex-wrap align-items-center gap-2 gap-sm-3"
+        >
+          <span class="mb-0">Need a spreadsheet-style export?</span>
+          <a
+            class="spft-inline-cta"
+            href="{{ url_for('transaction_report_options') }}"
+          >
+            <span class="spft-inline-cta__label"
+              >Choose month, year, or custom dates</span
+            >
+            <span class="spft-inline-cta__icon" aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card chart-card mt-3" data-rise>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <p class="eyebrow mb-0">Split</p>
+            <h5 class="mb-0">UPI vs manual expenses</h5>
+          </div>
+        </div>
+        <div class="mx-auto" style="max-width: 220px">
+          <canvas id="upiManualChart" height="100"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart-card mt-3" data-rise data-tilt-card>
+      <div class="card-body">
+        <div
+          class="d-flex justify-content-between align-items-center mb-2 gap-2"
+        >
+          <div class="min-w-0">
+            <p class="eyebrow mb-0">Rhythm</p>
+            <h5 class="mb-0">Spending by weekday</h5>
+          </div>
+          <span class="pill-soft ms-auto" title="Weekday intensity chart"
+            >Heatmap</span
+          >
+        </div>
+        <canvas id="heatmapChart" height="110"></canvas>
+      </div>
+    </div>
+
+    {% if not is_child_account %}
+    <div class="card chart-card mt-3" data-rise data-tilt-card>
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <p class="eyebrow mb-0">Compare</p>
+            <h5 class="mb-0">This week vs last week</h5>
+          </div>
+        </div>
+        <canvas id="weekCompareChart" height="100"></canvas>
+        <p class="small text-muted mt-2 mb-0" id="mom-compare-hint"></p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="card chart-card mb-3 spft-expense-pie-card" data-rise>
+      <div class="card-body">
+        <div class="mb-2">
+          <h5 class="mb-0">Expense Categories</h5>
+        </div>
+        <div class="spft-expense-pie-chart-wrap">
+          <canvas id="pieChart" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+    <div
+      class="card chart-card mb-3 spft-recent-upi-tile"
+      data-rise
+      role="region"
+      aria-label="Recent UPI activity this month"
+    >
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="mb-0">Recent UPI</h6>
+          <a
+            href="{{ url_for('upi_transactions') }}"
+            class="small spft-recent-upi-tile__all"
+            >All</a
+          >
+        </div>
+        <ul class="list-group list-group-flush rounded overflow-hidden">
+          {% for t in recent_upi_transactions %}
+          <li
+            class="list-group-item bg-transparent border-secondary small d-flex justify-content-between align-items-center spft-recent-upi-tile__row"
+          >
+            <span class="text-body"
+              >{{ t.receiver_name or t.upi_id or 'UPI' }}</span
+            >
+            <span class="text-body"
+              >₹{{ '%.0f'|format(t.amount) }}
+              <span class="text-muted"
+                >({{ t.upi_payment_status or '—' }})</span
+              ></span
+            >
+          </li>
+          {% else %}
+          <li
+            class="list-group-item bg-transparent border-secondary-subtle small spft-recent-upi-tile__empty"
+          >
+            <p class="text-muted text-center mb-2 mb-0">
+              No UPI entries this month.
+            </p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center pt-1">
+              <a
+                href="{{ url_for('upi_payment_page') }}"
+                class="btn btn-sm btn-gradient"
+                >Pay via UPI</a
+              >
+              <a
+                href="{{ url_for('upi_transactions') }}"
+                class="btn btn-sm btn-outline-secondary"
+                >UPI history</a
+              >
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="card shine" data-rise id="add-transaction-card">
+      <div class="card-body">
+        <div
+          class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2"
+        >
+          <h5 class="mb-0">Add transaction</h5>
+          <span class="badge-trust secure small"
+            ><svg
+              width="11"
+              height="11"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
+              />
+            </svg>
+            Secure form</span
+          >
+        </div>
+        <form
+          method="post"
+          action="/transactions/create"
+          class="row g-2"
+          id="spft-create-transaction-form"
+          data-spft-auto-location
+          {%
+          if
+          is_child_account
+          %}data-spft-force-location="1"
+          {%
+          endif
+          %}
+        >
+          <div class="col-6">
+            <input class="form-control" type="date" name="date" required />
+          </div>
+          <div class="col-6">
+            <input
+              class="form-control"
+              type="number"
+              step="0.01"
+              name="amount"
+              placeholder="Amount"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <label
+              class="form-label small"
+              id="spft-txn-type-lbl"
+              for="spft-txn-type-btn"
+              >Type <span class="text-danger">*</span></label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-txn-type-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-txn-type-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-txn-type-lbl"
+              >
+                <span
+                  id="spft-txn-type-label"
+                  class="text-truncate text-start flex-grow-1"
+                  >Expense</span
+                >
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-txn-type-btn"
+              >
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option active"
+                    role="option"
+                    data-value="expense"
+                    aria-selected="true"
+                  >
+                    Expense
+                  </button>
+                </li>
+                {% if not is_child_account %}
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option"
+                    role="option"
+                    data-value="income"
+                    aria-selected="false"
+                  >
+                    Income
+                  </button>
+                </li>
+                {% endif %}
+              </ul>
+              <input
+                type="hidden"
+                name="type"
+                id="spft-txn-type"
+                value="expense"
+                required
+              />
+            </div>
+          </div>
+          <div class="col-12">
+            <label
+              class="form-label small"
+              id="spft-txn-cat-lbl"
+              for="spft-txn-cat-btn"
+              >Category <span class="text-danger">*</span></label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-txn-cat-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-txn-cat-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-txn-cat-lbl"
+                {%
+                if
+                not
+                add_transaction_categories
+                %}disabled{%
+                endif
+                %}
+              >
+                <span
+                  id="spft-txn-cat-label"
+                  class="text-truncate text-start flex-grow-1"
+                  >-- Select Category --</span
+                >
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-txn-cat-btn"
+              >
+                {% if add_transaction_categories %} {% for c in
+                add_transaction_categories %}
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option"
+                    role="option"
+                    data-value="{{ c.id }}"
+                    aria-selected="false"
+                  >
+                    {{ c.name }} ({{ c.type }})
+                  </button>
+                </li>
+                {% endfor %} {% else %}
+                <li role="none">
+                  <span class="dropdown-item text-muted small mb-0 py-2"
+                    >No categories yet — create one below.</span
+                  >
+                </li>
+                {% endif %}
+              </ul>
+              <input
+                type="hidden"
+                name="category_id"
+                id="spft-txn-category-id"
+                value=""
+                required
+              />
+            </div>
+            {% if not add_transaction_categories %}
+            <small class="text-warning d-block mt-1"
+              >⚠️ You need to create categories first. Use the form
+              below.</small
+            >
+            {% endif %} {% if is_child_account %}
+            <small class="text-muted d-block mt-1"
+              >Child account mode: only minor-friendly expense categories are
+              available.</small
+            >
+            {% endif %}
+          </div>
+          <div class="col-12">
+            <input
+              class="form-control"
+              type="text"
+              name="description"
+              placeholder="Description (optional)"
+            />
+          </div>
+          <div class="col-12">
+            <input
+              class="form-control"
+              type="text"
+              name="merchant_name"
+              placeholder="Merchant name (optional)"
+            />
+          </div>
+          <div class="col-12">
+            {% if not is_child_account %}
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="spft-txn-save-location"
+                data-spft-location-opt-in
+                checked
+              />
+              <label class="form-check-label small" for="spft-txn-save-location"
+                >Attach current location to this transaction (for the
+                map)</label
+              >
+            </div>
+            <div class="spft-location-capture-block">
+              <input
+                class="form-control"
+                type="text"
+                name="location_address"
+                data-location-capture
+                placeholder="Location (optional)"
+                autocomplete="street-address"
+              />
+            </div>
+            {% else %}
+            <input type="hidden" name="location_address" value="" />
+            {% endif %}
+            <input type="hidden" name="location_lat" />
+            <input type="hidden" name="location_lng" />
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-gradient flex-grow-1 glow" type="submit">
+              Add
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-info"
+              onclick="startVoiceCommand()"
+              title="Voice Command"
+            >
+              🎤
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-3">
+          <h6 class="mb-2">Create Category</h6>
+          <form method="post" action="/categories/create" class="row g-2">
+            <div class="col-8">
+              <input
+                class="form-control form-control-sm"
+                type="text"
+                name="name"
+                placeholder="Category name"
+                required
+              />
+            </div>
+            <div class="col-4">
+              {% if is_child_account %}
+              <input type="hidden" name="type" value="expense" />
+              <input
+                class="form-control form-control-sm"
+                type="text"
+                value="Expense"
+                disabled
+                aria-label="Category type for child accounts"
+              />
+              {% else %}
+              <label
+                class="form-label small visually-hidden"
+                id="spft-cat-type-lbl"
+                for="spft-cat-type-btn"
+                >Category type</label
+              >
+              <div
+                class="dropdown spft-custom-select-field w-100"
+                id="spft-cat-type-wrap"
+              >
+                <button
+                  type="button"
+                  class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                  id="spft-cat-type-btn"
+                  data-bs-toggle="dropdown"
+                  data-bs-offset="0, 10"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-labelledby="spft-cat-type-lbl"
+                >
+                  <span
+                    id="spft-cat-type-label"
+                    class="text-truncate text-start flex-grow-1"
+                    >Expense</span
+                  >
+                </button>
+                <ul
+                  class="dropdown-menu spft-custom-select-menu w-100"
+                  role="listbox"
+                  aria-labelledby="spft-cat-type-btn"
+                >
+                  <li role="none">
+                    <button
+                      type="button"
+                      class="dropdown-item spft-custom-select-option active"
+                      role="option"
+                      data-value="expense"
+                      aria-selected="true"
+                    >
+                      Expense
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button
+                      type="button"
+                      class="dropdown-item spft-custom-select-option"
+                      role="option"
+                      data-value="income"
+                      aria-selected="false"
+                    >
+                      Income
+                    </button>
+                  </li>
+                </ul>
+                <input
+                  type="hidden"
+                  name="type"
+                  id="spft-cat-type"
+                  value="expense"
+                  required
+                />
+              </div>
+              {% endif %}
+            </div>
+            <div class="col-12">
+              <button
+                type="submit"
+                class="btn btn-sm btn-outline-secondary w-100"
+              >
+                Add Category
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-3" data-rise id="recent-transactions">
+  <div class="card-body">
+    <div
+      class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-3"
+    >
+      <div>
+        <p class="eyebrow mb-0">Recent Transactions</p>
+        <h5 class="mb-0">All activity</h5>
+      </div>
+      <form
+        class="d-flex flex-wrap gap-2 month-picker-form align-items-end"
+        method="get"
+        action="{{ url_for(spft_dashboard_route|default('dashboard')) }}"
+      >
+        <div>
+          <label class="form-label small mb-0 text-muted">Month</label>
+          <input
+            class="form-control form-control-sm month-picker"
+            type="text"
+            autocomplete="off"
+            style="min-width: 8rem"
+            aria-label="Calendar month"
+          />
+        </div>
+        <input
+          type="hidden"
+          name="month"
+          value="{% if month_filter_active|default(false) %}{{ month }}{% endif %}"
+        />
+        <div style="min-width: 9rem">
+          <label
+            class="form-label small mb-0 text-muted"
+            id="spft-dash-fcat-lbl"
+            for="spft-dash-fcat-btn"
+            >Category</label
+          >
+          <div
+            class="dropdown spft-custom-select-field w-100"
+            id="spft-dash-fcat-wrap"
+          >
+            <button
+              type="button"
+              class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+              id="spft-dash-fcat-btn"
+              data-bs-toggle="dropdown"
+              data-bs-offset="0, 10"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              aria-labelledby="spft-dash-fcat-lbl"
+            >
+              <span
+                id="spft-dash-fcat-label"
+                class="text-truncate text-start flex-grow-1"
+              >
+                {% if filter_category_id %}{% for c in categories %}{% if c.id
+                == filter_category_id %}{{ c.name }}{% endif %}{% endfor %}{%
+                else %}All{% endif %}
+              </span>
+            </button>
+            <ul
+              class="dropdown-menu spft-custom-select-menu spft-dashboard-filter-menu-wide"
+              role="listbox"
+              aria-labelledby="spft-dash-fcat-btn"
+            >
+              <li role="none">
+                <button
+                  type="button"
+                  class="dropdown-item spft-custom-select-option{% if not filter_category_id %} active{% endif %}"
+                  role="option"
+                  data-value=""
+                  aria-selected="{{ 'true' if not filter_category_id else 'false' }}"
+                >
+                  All
+                </button>
+              </li>
+              {% for c in categories %}
+              <li role="none">
+                <button
+                  type="button"
+                  class="dropdown-item spft-custom-select-option{% if filter_category_id == c.id %} active{% endif %}"
+                  role="option"
+                  data-value="{{ c.id }}"
+                  aria-selected="{{ 'true' if filter_category_id == c.id else 'false' }}"
+                >
+                  {{ c.name }}
+                </button>
+              </li>
+              {% endfor %}
+            </ul>
+            <input
+              type="hidden"
+              name="category_id"
+              id="spft-dash-fcat-value"
+              value="{{ filter_category_id or '' }}"
+            />
+          </div>
+        </div>
+        <div style="min-width: 7rem">
+          <label
+            class="form-label small mb-0 text-muted"
+            id="spft-dash-fpay-lbl"
+            for="spft-dash-fpay-btn"
+            >Payment</label
+          >
+          <div
+            class="dropdown spft-custom-select-field w-100"
+            id="spft-dash-fpay-wrap"
+          >
+            <button
+              type="button"
+              class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+              id="spft-dash-fpay-btn"
+              data-bs-toggle="dropdown"
+              data-bs-offset="0, 10"
+              aria-expanded="false"
+              aria-haspopup="listbox"
+              aria-labelledby="spft-dash-fpay-lbl"
+            >
+              <span
+                id="spft-dash-fpay-label"
+                class="text-truncate text-start flex-grow-1"
+              >
+                {% if filter_payment == 'upi' %}UPI{% elif filter_payment ==
+                'manual' %}Manual{% elif filter_payment == 'upi_income' %}UPI
+                income{% elif filter_payment == 'manual_income' %}Manual
+                income{% else %}All{% endif %}
+              </span>
+            </button>
+            <ul
+              class="dropdown-menu spft-custom-select-menu spft-dashboard-filter-menu-wide"
+              role="listbox"
+              aria-labelledby="spft-dash-fpay-btn"
+            >
+              <li role="none">
+                <button
+                  type="button"
+                  class="dropdown-item spft-custom-select-option{% if not filter_payment %} active{% endif %}"
+                  role="option"
+                  data-value=""
+                  aria-selected="{{ 'true' if not filter_payment else 'false' }}"
+                >
+                  All
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="dropdown-item spft-custom-select-option{% if filter_payment == 'upi' %} active{% endif %}"
+                  role="option"
+                  data-value="upi"
+                  aria-selected="{{ 'true' if filter_payment == 'upi' else 'false' }}"
+                >
+                  UPI
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="dropdown-item spft-custom-select-option{% if filter_payment == 'manual' %} active{% endif %}"
+                  role="option"
+                  data-value="manual"
+                  aria-selected="{{ 'true' if filter_payment == 'manual' else 'false' }}"
+                >
+                  Manual
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="dropdown-item spft-custom-select-option{% if filter_payment == 'upi_income' %} active{% endif %}"
+                  role="option"
+                  data-value="upi_income"
+                  aria-selected="{{ 'true' if filter_payment == 'upi_income' else 'false' }}"
+                >
+                  UPI income
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="dropdown-item spft-custom-select-option{% if filter_payment == 'manual_income' %} active{% endif %}"
+                  role="option"
+                  data-value="manual_income"
+                  aria-selected="{{ 'true' if filter_payment == 'manual_income' else 'false' }}"
+                >
+                  Manual income
+                </button>
+              </li>
+            </ul>
+            <input
+              type="hidden"
+              name="payment"
+              id="spft-dash-fpay-value"
+              value="{{ filter_payment or '' }}"
+            />
+          </div>
+        </div>
+        <input
+          type="hidden"
+          name="start_day"
+          value="{{ dashboard_start_day|default(1) }}"
+        />
+        <button class="btn btn-gradient btn-sm" type="submit">Apply</button>
+        {% if month_filter_active|default(false) %}
+        <a
+          class="btn btn-outline-secondary btn-sm"
+          href="{{ url_for(spft_dashboard_route|default('dashboard')) }}{% if filter_category_id or filter_payment %}?{% if filter_category_id %}category_id={{ filter_category_id }}{% endif %}{% if filter_category_id and filter_payment %}&amp;{% endif %}{% if filter_payment %}payment={{ filter_payment }}{% endif %}{% endif %}"
+          >All dates</a
+        >
+        {% endif %} {% if filter_category_id or filter_payment %}
+        <a
+          class="btn btn-outline-secondary btn-sm"
+          href="{% if month_filter_active|default(false) %}{{ url_for(spft_dashboard_route|default('dashboard'), month=month, start_day=dashboard_start_day|default(1)) }}{% else %}{{ url_for(spft_dashboard_route|default('dashboard')) }}{% endif %}"
+          >Clear</a
+        >
+        {% endif %}
+      </form>
+    </div>
+    <div
+      class="table-responsive rounded-3 border"
+      style="border-color: var(--border) !important"
+    >
+      {% if transactions and transactions|length > 0 %}
+      <table class="table table-hover align-middle modern-table mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Book date</th>
+            <th scope="col"><span class="text-nowrap">Recorded (IST)</span></th>
+            <th scope="col">Description</th>
+            <th scope="col">Category</th>
+            <th scope="col">Type</th>
+            <th scope="col">Method</th>
+            <th scope="col">UPI</th>
+            <th class="text-end" scope="col">Amount</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in transactions %}
+          <tr>
+            <td class="small text-nowrap">{{ t.date }}</td>
+            <td class="small text-muted text-nowrap">
+              {{ t.transaction_time | spft_txn_ist_time }}
+            </td>
+            <td>{{ t.description or '' }}</td>
+            <td>{{ t.category.name if t.category else '—' }}</td>
+            <td>
+              <span
+                class="badge badge-pill {{ 'bg-success-soft' if t.category and t.category.type=='income' else 'bg-danger-soft' }}"
+              >
+                {{ t.category.type if t.category else '—' }}
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-secondary-soft"
+                >{{ 'UPI' if (t.payment_method or 'manual')|lower == 'upi' else
+                'Manual' }}</span
+              >
+            </td>
+            <td class="small text-muted">{{ t.upi_id or '—' }}</td>
+            <td class="text-end fw-semibold">₹{{ '%.2f'|format(t.amount) }}</td>
+            <td class="text-end">
+              <form
+                method="post"
+                action="/transactions/{{ t.id }}/delete"
+                onsubmit="return confirm('Delete transaction?');"
+              >
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state m-3">
+        <div class="empty-state-icon" aria-hidden="true">📭</div>
+        {% if filter_category_id or filter_payment %}
+        <h6 class="fw-bold mb-1">No matches</h6>
+        <p class="text-muted small mb-3">
+          No transactions match these filters{% if
+          month_filter_active|default(false) %} for
+          <strong>{{ month }}</strong>{% endif %}.
+        </p>
+        <a
+          class="btn btn-gradient btn-sm"
+          href="{% if month_filter_active|default(false) %}{{ url_for(spft_dashboard_route|default('dashboard'), month=month, start_day=dashboard_start_day|default(1)) }}{% else %}{{ url_for(spft_dashboard_route|default('dashboard')) }}{% endif %}"
+          >Clear filters</a
+        >
+        {% else %}
+        <h6 class="fw-bold mb-1">No transactions yet</h6>
+        <p class="text-muted small mb-3">
+          Add your first income or expense to see activity here.
+        </p>
+        <a class="btn btn-gradient btn-sm" href="#add-transaction-card"
+          >Add transaction</a
+        >
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  window.SPFT_USER_LANG = {{ (user.language or 'en')|tojson }};
+  window.SPFT_LOVELY_GREETS = {{ lovely_greet_catalog|default({})|tojson }};
+  window.SPFT_GREET_EMOJIS = {{ greet_emoji_catalog|default({})|tojson }};
+</script>
+<script>
+  (function () {
+    function istHour() {
+      var parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        hour12: false,
+      }).formatToParts(new Date());
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === "hour") return parseInt(parts[i].value, 10);
+      }
+      return 0;
+    }
+    function periodForHour(h) {
+      if (h >= 5 && h < 12) return "Morning";
+      if (h >= 12 && h < 17) return "Afternoon";
+      if (h >= 17 && h < 21) return "Evening";
+      return "Night";
+    }
+    function genderMsgKey(g) {
+      var s = (g || "").toLowerCase().trim();
+      if (s === "female") return "female";
+      if (s === "male") return "male";
+      if (s === "other") return "other";
+      return "neutral";
+    }
+    function lovelyText(period, genderRaw) {
+      var cat = window.SPFT_LOVELY_GREETS && window.SPFT_LOVELY_GREETS[period];
+      if (!cat || typeof cat !== "object") return "";
+      var k = genderMsgKey(genderRaw);
+      return cat[k] || cat.neutral || "";
+    }
+    function emojiRow(period) {
+      var m = window.SPFT_GREET_EMOJIS && window.SPFT_GREET_EMOJIS[period];
+      return m && m.length ? m : ["✨", "👋", "✨"];
+    }
+    function tick() {
+      var period = periodForHour(istHour());
+      var pel = document.getElementById("spft-greet-period");
+      if (pel) pel.textContent = period;
+      var lovelyEl = document.getElementById("spft-greet-lovely");
+      if (lovelyEl) {
+        var g = lovelyEl.getAttribute("data-gender") || "";
+        lovelyEl.textContent = lovelyText(period, g);
+      }
+      var wrap = document.getElementById("spft-greet-emojis");
+      if (wrap) {
+        var row = emojiRow(period);
+        wrap.innerHTML = row
+          .map(function (ch) {
+            return '<span class="spft-greet-emoji">' + ch + "</span>";
+          })
+          .join("");
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", tick);
+    } else {
+      tick();
+    }
+    setInterval(tick, 60000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) tick();
+    });
+  })();
+</script>
+<!-- Flatpickr month picker (loads only on dashboard) -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/plugins/monthSelect/style.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/plugins/monthSelect/index.js"></script>
+<style>
+  .flatpickr-calendar.month-picker-popup {
+    z-index: 5000 !important;
+  }
+</style>
+<script>
+  document.querySelector('input[name="date"]').valueAsDate = new Date();
+
+  const meta = {{ charts|tojson|safe }};
+
+  /* Month + year only (full calendar month); hidden fields: month=YYYY-MM, start_day=1 */
+  (function () {
+    if (typeof flatpickr === 'undefined' || typeof monthSelectPlugin === 'undefined') return;
+
+    var DASH_PICK_KEY = 'spftDashboardPickDate';
+
+    function spftSyncAllStartDayToFirst() {
+      document.querySelectorAll('input[name="start_day"]').forEach(function (el) {
+        el.value = '1';
+      });
+    }
+
+    function spftSyncAllMonthYm(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return;
+      document.querySelectorAll('input[name="month"]').forEach(function (el) {
+        el.value = ym;
+      });
+    }
+
+    function spftFlatpickrLocale() {
+      var lang = (window.SPFT_USER_LANG || 'en').toLowerCase().slice(0, 2);
+      var nav =
+        typeof navigator !== 'undefined' && navigator.language
+          ? navigator.language
+          : 'en-GB';
+      var firstDay = 1;
+      if (lang === 'en' && (nav === 'en-US' || nav.indexOf('en-US') === 0)) {
+        firstDay = 0;
+      }
+      return { firstDayOfWeek: firstDay };
+    }
+
+    function persistDashboardPickFirst(d) {
+      if (!d || isNaN(d.getTime())) return;
+      try {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        sessionStorage.setItem(DASH_PICK_KEY, y + '-' + m + '-01');
+      } catch (e) {}
+    }
+
+    function propagateMonthPickers(sourceInstance, firstOfMonth) {
+      if (!firstOfMonth || isNaN(firstOfMonth.getTime())) return;
+      document.querySelectorAll('.month-picker').forEach(function (inp) {
+        var fp = inp._flatpickr;
+        if (!fp || fp === sourceInstance) return;
+        try {
+          fp.setDate(firstOfMonth, false);
+        } catch (e) {}
+      });
+    }
+
+    function placeMonthCalendar(instance) {
+      var cal = instance.calendarContainer;
+      if (!cal) return;
+      var el = instance.altInput || instance.input;
+      if (!el) return;
+      var er = el.getBoundingClientRect();
+      var margin = 8;
+      var pad = 10;
+      cal.style.position = 'fixed';
+      cal.style.right = 'auto';
+      var calWidth = cal.getBoundingClientRect().width || cal.offsetWidth || 308;
+      var calHeight = cal.getBoundingClientRect().height || cal.offsetHeight || 300;
+      var left = er.left + er.width / 2 - calWidth / 2;
+      if (left + calWidth + pad > window.innerWidth) {
+        left = Math.max(pad, window.innerWidth - calWidth - pad);
+      }
+      left = Math.max(pad, left);
+      var top = er.bottom + margin;
+      if (top + calHeight + pad > window.innerHeight) {
+        top = Math.max(pad, er.top - calHeight - margin);
+      }
+      cal.style.left = left + 'px';
+      cal.style.top = top + 'px';
+    }
+
+    function syncPickerViewToValue(instance) {
+      var v = (instance.input && instance.input.value) || '';
+      v = v.trim();
+      if (!v) return;
+      var jump;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        jump = v.slice(0, 8) + '01';
+      } else if (/^\d{4}-\d{2}$/.test(v)) {
+        jump = v + '-01';
+      } else {
+        return;
+      }
+      try {
+        if (typeof instance.jumpToDate === 'function') {
+          instance.jumpToDate(jump, false);
+        }
+        instance.setDate(jump, false);
+      } catch (e) {}
+    }
+
+    function finalizeFullMonth(instance, rawDate) {
+      if (!instance || !instance.input || !rawDate || isNaN(rawDate.getTime())) return;
+      var y = rawDate.getFullYear();
+      var mo = rawDate.getMonth();
+      var first = new Date(y, mo, 1);
+      try {
+        instance.setDate(first, false);
+      } catch (e) {}
+      var m = String(mo + 1).padStart(2, '0');
+      var ymd = y + '-' + m + '-01';
+      instance.input.value = ymd;
+      if (instance.altInput) {
+        instance.altInput.value = instance.formatDate(
+          first,
+          instance.config.altFormat || 'F Y'
+        );
+      }
+      spftSyncAllMonthYm(y + '-' + m);
+      spftSyncAllStartDayToFirst();
+      persistDashboardPickFirst(first);
+      propagateMonthPickers(instance, first);
+    }
+
+    function attachHoverOpen(inst, input) {
+      var hideTimer = null;
+      function cancelHide() {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+      }
+      function scheduleHide() {
+        cancelHide();
+        hideTimer = setTimeout(function () {
+          try {
+            inst.close();
+          } catch (e) {}
+        }, 220);
+      }
+      function openCal() {
+        cancelHide();
+        try {
+          inst.open();
+        } catch (e) {}
+      }
+      [inst.altInput, inst.input].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('mouseenter', openCal);
+        el.addEventListener('mouseleave', scheduleHide);
+        el.addEventListener('focus', openCal);
+        el.addEventListener('click', openCal);
+      });
+      var cal = inst.calendarContainer;
+      if (cal) {
+        cal.addEventListener('mouseenter', cancelHide);
+        cal.addEventListener('mouseleave', scheduleHide);
+      }
+    }
+
+    var shell = document.querySelector('.spft-dashboard-shell[data-spft-chart-month]');
+    var chartMonthFallback = (shell && shell.getAttribute('data-spft-chart-month')) || '';
+    var _monthHidden = document.querySelector('input[name="month"]');
+    var monthStr = '';
+    if (_monthHidden && _monthHidden.value && /^\d{4}-\d{2}/.test(_monthHidden.value.trim())) {
+      monthStr = _monthHidden.value.trim().slice(0, 7);
+    } else if (/^\d{4}-\d{2}$/.test(String(chartMonthFallback).trim())) {
+      monthStr = String(chartMonthFallback).trim().slice(0, 7);
+    }
+    var sharedDefault = /^\d{4}-\d{2}$/.test(monthStr) ? monthStr + '-01' : null;
+
+    document.querySelectorAll('.month-picker').forEach(function (input) {
+      if (input._flatpickr) return;
+
+      var isPill = input.getAttribute('data-month-pill');
+      var altClass = 'form-control' + (isPill ? ' form-control-sm month-picker-pill-alt' : '');
+
+            flatpickr(input, {
+              altInput: true,
+        altFormat: 'F Y',
+        altInputClass: altClass,
+        dateFormat: 'Y-m-d',
+        defaultDate: sharedDefault,
+        locale: spftFlatpickrLocale(),
+        disableMobile: true,
+        plugins: [
+          new monthSelectPlugin({
+            shorthand: true,
+            dateFormat: 'Y-m-d',
+            altFormat: 'F Y',
+            theme: 'light',
+          }),
+        ],
+        clickOpens: false,
+        closeOnSelect: true,
+        appendTo: document.body,
+        onReady: function () {
+          if (this.calendarContainer) {
+                  this.calendarContainer.classList.add('month-picker-popup');
+            this.calendarContainer.style.minWidth = '280px';
+            this.calendarContainer.setAttribute(
+              'aria-label',
+              'Choose month and year. Charts and list use the full calendar month.'
+            );
+          }
+          var prev = this.calendarContainer && this.calendarContainer.querySelector('.flatpickr-prev-month');
+          var next = this.calendarContainer && this.calendarContainer.querySelector('.flatpickr-next-month');
+          if (prev) prev.setAttribute('aria-label', 'Previous year');
+          if (next) next.setAttribute('aria-label', 'Next year');
+          try {
+            var ds = this.selectedDates && this.selectedDates[0];
+            if (ds) persistDashboardPickFirst(new Date(ds.getFullYear(), ds.getMonth(), 1));
+          } catch (e) {}
+          attachHoverOpen(this, input);
+        },
+        onChange: function (selectedDates, dateStr, instance) {
+          if (!selectedDates || !selectedDates.length) return;
+          finalizeFullMonth(instance, selectedDates[0]);
+        },
+        onOpen: function () {
+          var self = this;
+          syncPickerViewToValue(self);
+          placeMonthCalendar(self);
+          setTimeout(function () {
+            placeMonthCalendar(self);
+                }, 10);
+          setTimeout(function () {
+            placeMonthCalendar(self);
+          }, 100);
+        },
+        onClose: function () {
+          var d = this.selectedDates && this.selectedDates[0];
+          if (d) finalizeFullMonth(this, d);
+        },
+            });
+          });
+
+    document.querySelectorAll('form').forEach(function (form) {
+      if (!form.querySelector('.month-picker')) return;
+      form.addEventListener(
+        'submit',
+        function () {
+          form.querySelectorAll('.month-picker').forEach(function (inp) {
+            var fp = inp._flatpickr;
+            if (fp && fp.selectedDates && fp.selectedDates[0]) {
+              finalizeFullMonth(fp, fp.selectedDates[0]);
+            }
+          });
+        },
+        true
+      );
+    });
+  })();
+
+  const LOCALE = 'en-IN';
+  function money(v, digits = 0){
+    return Number(v||0).toLocaleString(LOCALE,{style:'currency',currency:'INR',maximumFractionDigits:digits});
+  }
+
+  function spftSetStatAmount(id, formatted) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = formatted;
+    el.setAttribute('title', formatted);
+  }
+  spftSetStatAmount('income', money(meta.totals.income, 0));
+  spftSetStatAmount('expense', money(meta.totals.expense, 0));
+  spftSetStatAmount('net', money(meta.totals.income - meta.totals.expense, 0));
+  spftSetStatAmount('budget', money(meta.budget || 0, 0));
+  spftSetStatAmount('upiSpend', money(meta.upiSpendTotal || 0, 0));
+  spftSetStatAmount(
+    'manualSpend',
+    money(meta.upiVsManual && meta.upiVsManual.data ? meta.upiVsManual.data[1] : 0, 0)
+  );
+  var txnCountEl = document.getElementById('txnCountAll');
+  if (txnCountEl) {
+    var _tc = meta.transactionCount != null ? meta.transactionCount : 0;
+    txnCountEl.textContent = String(_tc);
+    txnCountEl.setAttribute(
+      'title',
+      _tc === 1 ? '1 transaction in chart month' : _tc + ' transactions in chart month'
+    );
+  }
+
+  var momEl = document.getElementById('mom-compare-hint');
+  if (momEl && meta.monthOverMonth) {
+    var mm = meta.monthOverMonth;
+    if (mm.pct_change != null && mm.previous_expense > 0) {
+      momEl.textContent =
+        'Vs last month: ' + (mm.pct_change >= 0 ? '+' : '') + mm.pct_change + '% change in expenses.';
+    } else if (!mm.previous_expense && mm.current_expense > 0) {
+      momEl.textContent = 'No expense baseline last month — great time to set a budget rhythm.';
+    }
+  }
+
+  // Budget progress indicator
+  (function(){
+    const budget = Number(meta.budget||0);
+    const expense = Number(meta.totals.expense||0);
+    const container = document.getElementById('budget-progress');
+    if(!container) return;
+    if(budget > 0){
+      const pct = Math.min(100, Math.round((expense / budget) * 100));
+      container.innerHTML = `
+        <div class="budget-meta">
+          <div class="d-flex justify-content-between gap-1">
+            <small class="text-truncate">${pct}% used</small>
+            <small class="text-truncate text-end">Left: ${Number(Math.max(0,budget-expense)).toLocaleString(LOCALE)}</small>
+          </div>
+          <div class="progress mt-1">
+            <div class="progress-bar" role="progressbar" style="width: ${pct}%" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>`;
+
+      if(pct >= 80){
+        const div = document.createElement('div');
+        div.className = 'alert alert-warning mt-2';
+        div.textContent = 'Warning: You have reached 80% of your monthly budget.';
+        document.querySelector('.container').prepend(div);
+      }
+    } else {
+      container.innerHTML = '<small class="text-muted">No monthly budget set</small>';
+    }
+  })();
+
+  var spftDark = document.body.classList.contains('dark-theme');
+  var spftLegendColor = spftDark ? '#f1f5f9' : '#374151';
+  var spftGridColor = spftDark ? 'rgba(148,163,184,0.2)' : 'rgba(15,23,42,0.08)';
+  var spftTickColor = spftDark ? 'rgba(226,232,240,0.88)' : 'rgba(51,65,85,0.92)';
+  var spftLegendFontPx =
+    typeof window.matchMedia !== 'undefined' && window.matchMedia('(max-width: 576px)').matches
+      ? 11
+      : 12;
+  var spftChartTooltip = {
+    backgroundColor: spftDark ? 'rgba(26,35,56,0.96)' : 'rgba(17,24,39,0.92)',
+    titleColor: '#f9fafb',
+    bodyColor: '#f9fafb',
+    cornerRadius: 12,
+    padding: 14,
+    borderColor: 'rgba(79,70,229,0.35)',
+    borderWidth: 1
+  };
+  var spftAnim = { duration: 1000, easing: 'easeOutQuart' };
+
+  var spftDashboardCharts = [];
+
+  function spftDashboardDarkMode() {
+    return document.body.classList.contains('dark-theme');
+  }
+
+  function spftApplyThemeToDashboardCharts() {
+    var dark = spftDashboardDarkMode();
+    var legend = dark ? '#f1f5f9' : '#374151';
+    var grid = dark ? 'rgba(148,163,184,0.2)' : 'rgba(15,23,42,0.08)';
+    var tick = dark ? 'rgba(226,232,240,0.88)' : 'rgba(51,65,85,0.92)';
+    var pieBorder = dark ? '#1a2338' : '#ffffff';
+    var tipBg = dark ? 'rgba(26,35,56,0.96)' : 'rgba(17,24,39,0.92)';
+    var i;
+    for (i = 0; i < spftDashboardCharts.length; i++) {
+      var chart = spftDashboardCharts[i];
+      if (!chart || !chart.options) continue;
+      try {
+        var typ = chart.config.type;
+        var plug = chart.options.plugins;
+        if (plug && plug.legend && plug.legend.labels) {
+          plug.legend.labels.color = legend;
+        }
+        if (plug && plug.tooltip) {
+          plug.tooltip.backgroundColor = tipBg;
+        }
+        if (typ === 'pie' && chart.data && chart.data.datasets && chart.data.datasets[0]) {
+          chart.data.datasets[0].borderColor = pieBorder;
+        }
+        var sc = chart.options.scales;
+        if (sc) {
+          if (sc.x && sc.x.ticks) sc.x.ticks.color = tick;
+          if (sc.y && sc.y.ticks) sc.y.ticks.color = tick;
+          if (sc.y && sc.y.grid) sc.y.grid.color = grid;
+          if (sc.x && sc.x.grid && sc.x.grid.display !== false) sc.x.grid.color = grid;
+        }
+        chart.update('none');
+      } catch (e) {}
+    }
+  }
+
+  if (typeof MutationObserver !== 'undefined') {
+    var spftDashThemeWasDark = spftDashboardDarkMode();
+    new MutationObserver(function () {
+      var d = spftDashboardDarkMode();
+      if (d === spftDashThemeWasDark) return;
+      spftDashThemeWasDark = d;
+      spftApplyThemeToDashboardCharts();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  var spftChartExpensePie = new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+      labels: meta.expenseByCategory.labels,
+      datasets: [{
+        data: meta.expenseByCategory.data,
+        backgroundColor: ['#4f46e5','#22c55e','#f97316','#7c3aed','#ef4444','#06b6d4','#eab308','#6366f1'],
+        borderWidth: 2,
+        borderColor: spftDark ? '#1a2338' : '#ffffff',
+        hoverOffset: 12
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      aspectRatio: 1,
+      layout: { padding: { top: 4, right: 6, bottom: 10, left: 6 } },
+      animation: spftAnim,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          align: 'center',
+          labels: {
+            color: spftLegendColor,
+            font: {
+              size: spftLegendFontPx,
+              weight: '500',
+              family: "'Plus Jakarta Sans', system-ui, sans-serif",
+            },
+            padding: 14,
+            usePointStyle: true,
+            pointStyle: 'circle',
+            boxWidth: 10,
+            boxHeight: 10,
+            textAlign: 'center',
+          },
+        },
+        tooltip: Object.assign({
+          callbacks: {
+            label: function(ctx){
+              var v = ctx.parsed || 0;
+              return ctx.label + ': ' + v.toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+            }
+          }
+        }, spftChartTooltip)
+      }
+    }
+  });
+  spftDashboardCharts.push(spftChartExpensePie);
+
+  if (document.getElementById('upiManualChart') && meta.upiVsManual) {
+    var spftChartUpiManual = new Chart(document.getElementById('upiManualChart'), {
+      type: 'doughnut',
+      data: {
+        labels: meta.upiVsManual.labels,
+        datasets: [{
+          data: meta.upiVsManual.data,
+          backgroundColor: ['#4f46e5', '#a855f7'],
+          borderWidth: 0,
+          hoverOffset: 10
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        aspectRatio: 1,
+        animation: spftAnim,
+        cutout: '62%',
+        layout: { padding: 4 },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            align: 'center',
+            labels: {
+              color: spftLegendColor,
+              font: {
+                size: spftLegendFontPx,
+                weight: '500',
+                family: "'Plus Jakarta Sans', system-ui, sans-serif",
+              },
+              padding: 12,
+              usePointStyle: true,
+              pointStyle: 'circle',
+              boxWidth: 10,
+              boxHeight: 10,
+              textAlign: 'center',
+            },
+          },
+          tooltip: Object.assign({
+            callbacks: {
+              label: function(ctx){
+                var v = ctx.parsed || 0;
+                return ctx.label + ': ' + v.toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+              }
+            }
+          }, spftChartTooltip)
+      }
+    }
+  });
+    spftDashboardCharts.push(spftChartUpiManual);
+  }
+
+  if (document.getElementById('heatmapChart') && meta.weekdayHeatmap && meta.weekdayHeatmap.data) {
+    var maxH = Math.max.apply(null, meta.weekdayHeatmap.data.concat([1]));
+    var bg = meta.weekdayHeatmap.data.map(function (v) {
+      var a = maxH > 0 ? v / maxH : 0;
+      return 'rgba(79, 70, 229, ' + (0.15 + a * 0.75) + ')';
+    });
+    var spftChartHeatmap = new Chart(document.getElementById('heatmapChart'), {
+      type: 'bar',
+      data: {
+        labels: meta.weekdayHeatmap.labels,
+        datasets: [{
+          label: 'Expense',
+          data: meta.weekdayHeatmap.data,
+          backgroundColor: bg,
+          borderRadius: 8,
+          borderSkipped: false,
+        }],
+      },
+      options: {
+        animation: spftAnim,
+        plugins: {
+          legend: { display: false },
+          tooltip: Object.assign({
+            callbacks: {
+              label: function (ctx) {
+                var v = ctx.parsed.y != null ? ctx.parsed.y : ctx.parsed;
+                return Number(v).toLocaleString('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+              },
+            },
+          }, spftChartTooltip),
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: spftTickColor } },
+          y: {
+            beginAtZero: true,
+            grid: { color: spftGridColor },
+            ticks: { color: spftTickColor },
+          },
+        },
+      },
+    });
+    spftDashboardCharts.push(spftChartHeatmap);
+  }
+
+  if (document.getElementById('weekCompareChart') && meta.weeklyCompare) {
+    var wc = meta.weeklyCompare;
+    var spftChartWeekCompare = new Chart(document.getElementById('weekCompareChart'), {
+      type: 'bar',
+      data: {
+        labels: ['This week', 'Last week'],
+        datasets: [{
+          label: 'Expenses',
+          data: [wc.this_week || 0, wc.last_week || 0],
+          backgroundColor: ['#4f46e5', '#5d6fb8'],
+          borderRadius: 10,
+        }],
+      },
+      options: {
+        animation: spftAnim,
+        plugins: {
+          legend: { display: false },
+          tooltip: Object.assign({
+            callbacks: {
+              label: function (ctx) {
+                var v = ctx.parsed.y != null ? ctx.parsed.y : ctx.parsed;
+                return Number(v).toLocaleString('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+              },
+            },
+          }, spftChartTooltip),
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: spftTickColor } },
+          y: {
+            beginAtZero: true,
+            grid: { color: spftGridColor },
+            ticks: { color: spftTickColor },
+          },
+        },
+      },
+    });
+    spftDashboardCharts.push(spftChartWeekCompare);
+  }
+
+  (function(){
+    var canvas = document.getElementById('lineChart');
+    if (!canvas || !canvas.getContext) return;
+    var ctx2 = canvas.getContext('2d');
+    var h = canvas.offsetHeight || 120;
+    var gInc = ctx2.createLinearGradient(0, 0, 0, h * 2);
+    gInc.addColorStop(0, 'rgba(34,197,94,0.35)');
+    gInc.addColorStop(1, 'rgba(34,197,94,0.02)');
+    var gExp = ctx2.createLinearGradient(0, 0, 0, h * 2);
+    gExp.addColorStop(0, 'rgba(239,68,68,0.28)');
+    gExp.addColorStop(1, 'rgba(239,68,68,0.02)');
+    var spftChartTimeseries = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: meta.timeseries.labels,
+      datasets: [
+          { label: 'Income', data: meta.timeseries.income, borderColor: '#22c55e', backgroundColor: gInc, tension: 0.38, fill: true, borderWidth: 2, pointRadius: 3, pointHoverRadius: 6 },
+          { label: 'Expense', data: meta.timeseries.expense, borderColor: '#ef4444', backgroundColor: gExp, tension: 0.38, fill: true, borderWidth: 2, pointRadius: 3, pointHoverRadius: 6 }
+        ]
+      },
+      options: {
+        animation: spftAnim,
+        interaction: { intersect: false, mode: 'index' },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: spftTickColor, maxRotation: 45, autoSkip: true },
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: spftGridColor },
+            ticks: { color: spftTickColor },
+          },
+        },
+        plugins: {
+          legend: {
+            display: true,
+            labels: {
+              usePointStyle: true,
+              padding: 20,
+              color: spftLegendColor,
+              font: {
+                size: spftLegendFontPx,
+                weight: '500',
+                family: "'Plus Jakarta Sans', system-ui, sans-serif",
+              },
+            },
+          },
+          tooltip: Object.assign({
+            callbacks: {
+              label: function(ctx){
+                var v = ctx.parsed.y != null ? ctx.parsed.y : ctx.parsed;
+                return ctx.dataset.label + ': ' + Number(v).toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+              }
+            }
+          }, spftChartTooltip)
+        }
+      }
+    });
+    spftDashboardCharts.push(spftChartTimeseries);
+  })();
+
+  // --- Hover tooltips for stat cards (INR amounts only — skip transaction count tile) ---
+  (function(){
+    function parseInrNumericDisplay(text){
+      const raw = (text || '').replace(/[^0-9.\-]/g, '');
+      if (raw === '' || raw === '-' || raw === '.') return null;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    const statCards = document.querySelectorAll('.stat-card:not(.stat-tile--activity)');
+    statCards.forEach(card => {
+      const h3 = card.querySelector('h3');
+      if(!h3) return;
+
+      const tip = document.createElement('div');
+      tip.className = 'stat-tooltip';
+      tip.innerHTML = '<span class="label">Exact value</span><span class="amount"></span>';
+      card.appendChild(tip);
+
+      let hideTimeout = null;
+
+      function show(){
+        if(hideTimeout) { clearTimeout(hideTimeout); hideTimeout = null; }
+        const amount = parseInrNumericDisplay(h3.textContent);
+        if (amount === null) return;
+        // animate count up
+        function animateCount(elem, start, end, duration){
+          const startTime = performance.now();
+          function tick(now){
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = start + (end - start) * eased;
+            elem.textContent = Number(val).toLocaleString('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2});
+            if(t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+
+        animateCount(tip.querySelector('.amount'), 0, amount, 800);
+        tip.classList.add('visible');
+      }
+      function hide(){
+        // small delay to make hover feel smooth
+        hideTimeout = setTimeout(()=> tip.classList.remove('visible'), 80);
+      }
+
+      card.addEventListener('mouseenter', show);
+      card.addEventListener('focusin', show);
+      card.addEventListener('mouseleave', hide);
+      card.addEventListener('focusout', hide);
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var wrap = document.getElementById("spft-txn-type-wrap");
+    var hidden = document.getElementById("spft-txn-type");
+    var labelEl = document.getElementById("spft-txn-type-label");
+    var toggleBtn = document.getElementById("spft-txn-type-btn");
+    var labels = { expense: "Expense", income: "Income" };
+    function applyUi(value) {
+      var v = value == null ? "" : String(value);
+      if (labelEl) labelEl.textContent = labels[v] || labels.expense;
+      if (!wrap) return;
+      wrap.querySelectorAll(".spft-custom-select-option").forEach(function (b) {
+        var on = b.getAttribute("data-value") === v;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    function setValue(value) {
+      if (!hidden) return;
+      var v = value == null || value === "" ? "expense" : String(value);
+      if (v !== "expense" && v !== "income") v = "expense";
+      hidden.value = v;
+      applyUi(v);
+      if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+        var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+        if (inst) inst.hide();
+      }
+    }
+    if (wrap) {
+      wrap
+        .querySelectorAll(".spft-custom-select-option")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setValue(this.getAttribute("data-value"));
+          });
+        });
+    }
+    if (hidden) applyUi(hidden.value);
+  })();
+  (function () {
+    var wrap = document.getElementById("spft-txn-cat-wrap");
+    var hidden = document.getElementById("spft-txn-category-id");
+    var labelEl = document.getElementById("spft-txn-cat-label");
+    var toggleBtn = document.getElementById("spft-txn-cat-btn");
+    var placeholder = "-- Select Category --";
+    function applyUi(value, displayLabel) {
+      var v = value == null ? "" : String(value);
+      if (labelEl) labelEl.textContent = v ? displayLabel : placeholder;
+      if (!wrap) return;
+      wrap.querySelectorAll(".spft-custom-select-option").forEach(function (b) {
+        var dv = b.getAttribute("data-value");
+        var on = dv != null && String(dv) === v && v !== "";
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    function setValue(value, displayLabel) {
+      if (!hidden) return;
+      var v = value == null ? "" : String(value);
+      hidden.value = v;
+      applyUi(v, displayLabel || "");
+      if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+        var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+        if (inst) inst.hide();
+      }
+    }
+    if (wrap && hidden) {
+      wrap
+        .querySelectorAll(".spft-custom-select-option")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var raw = this.getAttribute("data-value");
+            var text = (this.textContent || "").trim();
+            setValue(raw, text);
+          });
+        });
+      applyUi(hidden.value, "");
+    }
+  })();
+  (function () {
+    var wrap = document.getElementById("spft-cat-type-wrap");
+    var hidden = document.getElementById("spft-cat-type");
+    var labelEl = document.getElementById("spft-cat-type-label");
+    var toggleBtn = document.getElementById("spft-cat-type-btn");
+    var labels = { expense: "Expense", income: "Income" };
+    function applyUi(value) {
+      var v = value == null ? "" : String(value);
+      if (labelEl) labelEl.textContent = labels[v] || labels.expense;
+      if (!wrap) return;
+      wrap.querySelectorAll(".spft-custom-select-option").forEach(function (b) {
+        var on = b.getAttribute("data-value") === v;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    function setValue(value) {
+      if (!hidden) return;
+      var v = value == null || value === "" ? "expense" : String(value);
+      if (v !== "expense" && v !== "income") v = "expense";
+      hidden.value = v;
+      applyUi(v);
+      if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+        var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+        if (inst) inst.hide();
+      }
+    }
+    if (wrap) {
+      wrap
+        .querySelectorAll(".spft-custom-select-option")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setValue(this.getAttribute("data-value"));
+          });
+        });
+    }
+    if (hidden) applyUi(hidden.value);
+  })();
+  (function () {
+    function bindSimple(wrapId, hiddenId, labelId) {
+      var wrap = document.getElementById(wrapId);
+      var hidden = document.getElementById(hiddenId);
+      var labelEl = document.getElementById(labelId);
+      var toggleBtn = document.getElementById(wrapId.replace("-wrap", "-btn"));
+      if (!wrap || !hidden || !labelEl) return;
+      function applyUi(val) {
+        var v = val == null ? "" : String(val);
+        var done = false;
+        wrap
+          .querySelectorAll(".spft-custom-select-option")
+          .forEach(function (b) {
+            var dv = b.getAttribute("data-value");
+            var on = String(dv) === v;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+            if (on && !done) {
+              labelEl.textContent = (b.textContent || "").trim();
+              done = true;
+            }
+          });
+      }
+      function setValue(raw) {
+        hidden.value = raw == null ? "" : String(raw);
+        applyUi(hidden.value);
+        if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+          var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+          if (inst) inst.hide();
+        }
+      }
+      wrap
+        .querySelectorAll(".spft-custom-select-option")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setValue(this.getAttribute("data-value"));
+          });
+        });
+      applyUi(hidden.value);
+    }
+    bindSimple(
+      "spft-dash-fcat-wrap",
+      "spft-dash-fcat-value",
+      "spft-dash-fcat-label",
+    );
+    bindSimple(
+      "spft-dash-fpay-wrap",
+      "spft-dash-fpay-value",
+      "spft-dash-fpay-label",
+    );
+  })();
+</script>
+{% endblock %}

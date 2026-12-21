@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Download App - FinWise_AI{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="/static/css/public-pages.css" />
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-start g-4">
+  <div
+    class="col-12 col-lg-7 order-2 order-lg-1 spft-public-page spft-public-page--download"
+  >
+    {% set intro_eyebrow = "Mobile" %}
+    {% set intro_title = "Download FinWise_AI" %}
+    {% set intro_lead = "Take budgets, UPI sandbox, and family tools on the go. Store listings are almost ready — leave feedback and we'll ping you at launch." %}
+    {% include 'partials/spft_page_intro.html' %}
+
+    <div class="d-flex flex-column flex-sm-row flex-wrap gap-3 mb-4" data-rise>
+      <button
+        type="button"
+        class="btn btn-gradient px-4 py-2 disabled opacity-75"
+        disabled
+        aria-disabled="true"
+        title="Coming soon on Google Play"
+      >
+        📥 Download for Android
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-primary px-4 py-2 disabled"
+        disabled
+        aria-disabled="true"
+        title="Coming soon on the App Store"
+      >
+        📥 Download for iOS
+      </button>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm" style="background: color-mix(in srgb, var(--bg-panel) 88%, #0ea5e9 12%); color: var(--text-heading)" data-rise role="status">
+      <strong>Coming soon</strong> on Google Play &amp; App Store. The web app remains the full experience today —
+      install as PWA from your browser where supported.
+    </div>
+
+    <div class="card border-0 shadow-sm mt-4 p-4" style="background: var(--bg-panel); border: 1px solid var(--border-strong) !important" data-rise>
+      <h2 class="h6 fw-bold mb-3" style="color: var(--text-heading)">Scan to download</h2>
+      <p class="small text-muted mb-3">QR will point to store pages when we publish. For now, bookmark this site on your phone.</p>
+      <div class="spft-qr-placeholder" aria-hidden="true">QR<br />coming soon</div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-5 order-1 order-lg-2 text-center" data-rise>
+    <div class="spft-download-mockup mx-auto">
+      <div class="spft-download-mockup__notch" aria-hidden="true"></div>
+      <div class="spft-download-mockup__screen">
+        <span class="spft-download-mockup__logo" aria-hidden="true">📱</span>
+        <div class="spft-download-mockup__title">FinWise_AI</div>
+        <div class="spft-download-mockup__tag">Preview</div>
+        <p class="small text-muted mb-0 mt-2 px-2">
+          Dashboard · UPI demo · Family
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

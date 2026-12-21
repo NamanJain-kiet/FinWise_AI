@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% block title %}Feedback - FinWise_AI{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="/static/css/public-pages.css" />
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 spft-public-page spft-public-page--feedback">
+    {% set intro_eyebrow = "We're listening" %}
+    {% set intro_title = "Feedback" %}
+    {% set intro_lead = "Tell us what works, what to polish, or what you'd love next — every note helps FinWise_AI get better for students, families, and builders in India." %}
+    {% include 'partials/spft_page_intro.html' %}
+
+    {% set fb_topic = (form.get('topic') if form else '') or '' %}
+    {% set fb_topic_labels = {
+      '': 'General / mixed',
+      'bug': 'Bug or error',
+      'feature': 'Feature idea',
+      'ux': 'UX & clarity',
+      'content': 'Content & copy',
+      'praise': 'Praise / thanks',
+      'other': 'Other',
+    } %}
+
+    <ul class="list-unstyled spft-feedback-hints mb-3 mb-lg-4" aria-label="Quick ways to help us">
+      <li class="spft-feedback-hints__item" style="--hint-i: 0">
+        <span class="spft-feedback-hints__ico" aria-hidden="true">🎯</span>
+        <span><strong>Be specific</strong> — which page or screen, and what you expected.</span>
+      </li>
+      <li class="spft-feedback-hints__item" style="--hint-i: 1">
+        <span class="spft-feedback-hints__ico" aria-hidden="true">📎</span>
+        <span>Mention your <strong>browser</strong> if something only breaks in one place.</span>
+      </li>
+      <li class="spft-feedback-hints__item" style="--hint-i: 2">
+        <span class="spft-feedback-hints__ico" aria-hidden="true">⚡</span>
+        <span><strong>Severity</strong> — blocker vs nice-to-have helps us triage.</span>
+      </li>
+      <li class="spft-feedback-hints__item" style="--hint-i: 3">
+        <span class="spft-feedback-hints__ico" aria-hidden="true">💡</span>
+        <span><strong>Ideas welcome</strong> — classroom scenarios you wish FinWise_AI supported.</span>
+      </li>
+    </ul>
+
+    <div class="card shine form-card border-0 shadow-sm spft-feedback-card" data-rise>
+      <div class="card-body p-4 p-lg-4">
+        <form
+          method="post"
+          class="spft-feedback-form row g-3"
+          id="spft-feedback-form"
+          action="{{ url_for('feedback') }}"
+          novalidate
+        >
+          <div class="col-md-6">
+            <label class="form-label spft-feedback-label" for="fb-name">Name</label>
+            <input
+              type="text"
+              id="fb-name"
+              name="name"
+              class="form-control glow spft-feedback-control"
+              placeholder="Your name"
+              value="{{ (form.get('name') if form else '') or '' }}"
+              maxlength="120"
+              autocomplete="name"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label spft-feedback-label" for="fb-email">Email <span class="text-danger">*</span></label>
+            <input
+              type="email"
+              id="fb-email"
+              name="email"
+              class="form-control glow spft-feedback-control"
+              placeholder="you@example.com"
+              required
+              value="{{ (form.get('email') if form else '') or '' }}"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label spft-feedback-label" id="fb-topic-lbl" for="fb-topic-btn"
+              >Topic <span class="text-muted fw-normal">(optional)</span></label
+            >
+            <div class="dropdown spft-custom-select-field w-100" id="spft-feedback-topic-wrap">
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="fb-topic-btn"
+                data-bs-toggle="dropdown"
+                data-bs-popper-config='{"placement":"bottom-start","modifiers":[{"name":"flip","enabled":false},{"name":"offset","options":{"offset":[0,8]}}]}'
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="fb-topic-lbl"
+              >
+                <span id="fb-topic-label" class="text-truncate text-start flex-grow-1">{{
+                  fb_topic_labels.get(fb_topic) or fb_topic_labels['']
+                }}</span>
+              </button>
+              <ul class="dropdown-menu spft-custom-select-menu w-100" role="listbox" aria-labelledby="fb-topic-btn">
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if fb_topic == '' %} active{% endif %}"
+                    role="option"
+                    data-value=""
+                    aria-selected="{{ 'true' if fb_topic == '' else 'false' }}"
+                  >
+                    General / mixed
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if fb_topic == 'bug' %} active{% endif %}"
+                    role="option"
+                    data-value="bug"
+                    aria-selected="{{ 'true' if fb_topic == 'bug' else 'false' }}"
+                  >
+                    Bug or error
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if fb_topic == 'feature' %} active{% endif %}"
+                    role="option"
+                    data-value="feature"
+                    aria-selected="{{ 'true' if fb_topic == 'feature' else 'false' }}"
+                  >
+                    Feature idea
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if fb_topic == 'ux' %} active{% endif %}"
+                    role="option"
+                    data-value="ux"
+                    aria-selected="{{ 'true' if fb_topic == 'ux' else 'false' }}"
+                  >
+                    UX &amp; clarity
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if fb_topic == 'content' %} active{% endif %}"
+                    role="option"
+                    data-value="content"
+                    aria-selected="{{ 'true' if fb_topic == 'content' else 'false' }}"
+                  >
+                    Content &amp; copy
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if fb_topic == 'praise' %} active{% endif %}"
+                    role="option"
+                    data-value="praise"
+                    aria-selected="{{ 'true' if fb_topic == 'praise' else 'false' }}"
+                  >
+                    Praise / thanks
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if fb_topic == 'other' %} active{% endif %}"
+                    role="option"
+                    data-value="other"
+                    aria-selected="{{ 'true' if fb_topic == 'other' else 'false' }}"
+                  >
+                    Other
+                  </button>
+                </li>
+              </ul>
+              <input type="hidden" name="topic" id="fb-topic" value="{{ fb_topic }}" />
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 d-flex align-items-end">
+            <div class="form-check spft-feedback-check w-100 mb-md-2">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="contact_ok"
+                value="1"
+                id="fb-contact-ok"
+                {% if form and form.get('contact_ok') %}checked{% endif %}
+              />
+              <label class="form-check-label small text-muted" for="fb-contact-ok">
+                It’s OK to email me about this note if the team needs a detail (no spam).
+              </label>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <span class="form-label spft-feedback-label d-block mb-2" id="fb-rating-lbl"
+              >Rating <span class="text-danger">*</span>
+              <span class="text-muted fw-normal">(tap stars)</span></span
+            >
+            <div
+              class="spft-feedback-stars"
+              id="spft-feedback-stars"
+              role="radiogroup"
+              aria-labelledby="fb-rating-lbl"
+            >
+              {% for n in range(1, 6) %}
+              <span class="spft-feedback-star-wrap">
+                <input
+                  type="radio"
+                  class="spft-feedback-star-input visually-hidden"
+                  name="rating"
+                  id="fb-r-{{ n }}"
+                  value="{{ n }}"
+                  {% if form and form.get('rating') == (n|string) %}checked{% endif %}
+                  {% if n == 1 %}required{% endif %}
+                />
+                <label class="spft-feedback-star-lbl" for="fb-r-{{ n }}" title="{{ n }} of 5">
+                  <span class="spft-feedback-star-char" aria-hidden="true">★</span>
+                  <span class="visually-hidden">{{ n }} star{% if n != 1 %}s{% endif %}</span>
+                </label>
+              </span>
+              {% endfor %}
+            </div>
+            <p class="small text-muted mb-0 mt-1 spft-feedback-rating-hint" id="fb-rating-hint" aria-live="polite">
+              {% if form and form.get('rating') %}
+              Selected: {{ form.get('rating') }} of 5
+              {% else %}
+              Choose 1–5 stars to continue.
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="col-12">
+            <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2">
+              <label class="form-label spft-feedback-label mb-0" for="fb-msg">Message <span class="text-danger">*</span></label>
+              <span class="small spft-feedback-count" id="fb-msg-count" aria-live="polite"><span id="fb-msg-used">0</span> / 4000</span>
+            </div>
+            <textarea
+              id="fb-msg"
+              name="message"
+              class="form-control glow spft-feedback-control spft-feedback-textarea"
+              rows="5"
+              required
+              minlength="4"
+              maxlength="4000"
+              placeholder="What should we know? Bugs, ideas, or a quick thank-you — all welcome."
+            >{{ (form.get('message') if form else '') or '' }}</textarea>
+          </div>
+
+          <div class="col-12 d-flex flex-wrap gap-2 align-items-center pt-1">
+            <button type="submit" class="btn btn-gradient spft-feedback-submit" id="fb-submit">
+              <span class="spft-feedback-submit__label">Submit Feedback</span>
+              <span class="spft-feedback-submit__busy" aria-hidden="true">Sending…</span>
+            </button>
+            <span class="small text-muted">We store submissions securely on the server for the FinWise_AI team.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/feedback-form.js" defer></script>
+{% endblock %}

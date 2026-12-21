@@ -1,0 +1,357 @@
+{% extends 'base.html' %}
+{% block title %}Saving goals - FinWise_AI{% endblock %}
+{% block content %}
+<div class="spft-goals-page">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+    <div class="flex-grow-1" style="min-width: min(100%, 260px)">
+      <p class="eyebrow mb-1">Insights</p>
+      <h1 class="h3 mb-1">Monthly saving goal</h1>
+      <p class="text-muted small mb-0">
+        Progress is your <strong>net saved</strong> in the goal period: income minus
+        expenses (completed transactions only). UPI follows the same rules as your
+        dashboard.
+      </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <button
+        class="btn btn-gradient btn-sm"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#spftNewGoalCollapse"
+        aria-expanded="{{ 'false' if saving_goal_widget else 'true' }}"
+        aria-controls="spftNewGoalCollapse"
+        id="spft-btn-add-goal"
+      >
+        <span aria-hidden="true">➕</span> Add new goal
+      </button>
+      <a
+        href="{{ url_for(spft_home_endpoint|default('dashboard')) }}"
+        class="btn btn-outline-secondary btn-sm"
+        >← Dashboard</a
+      >
+    </div>
+  </div>
+
+  <p class="small text-muted mb-4 spft-goals-hint">
+    Use <strong>Add new goal</strong> to create a target (any current active goal is
+    cancelled automatically). Use <strong>Delete</strong> on a row or the active card
+    to remove that goal from your history.
+  </p>
+
+  <div class="d-flex flex-column spft-goals-swap-stack" id="spftGoalsSwapStack">
+  {% if saving_goal_widget %}
+  <div
+    class="card border-0 shadow-sm mb-4 spft-saving-goal-card spft-saving-goal-card--pace-{{ saving_goal_widget.pace }}"
+    style="background: var(--bg-panel); border: 1px solid var(--border) !important"
+    data-rise
+    id="spftActiveGoalCard"
+  >
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <h2 class="h5 mb-2 d-flex align-items-center gap-2 flex-wrap">
+            <span aria-hidden="true">🎯</span> Active goal
+            {% if saving_goal_widget.status == 'completed' or saving_goal_widget.completed %}
+            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle"
+              >🏆 Completed</span
+            >
+            {% endif %}
+          </h2>
+          <p class="small text-muted mb-0">
+            {{ saving_goal_widget.start.strftime('%d %b %Y') }} → {{
+            saving_goal_widget.end.strftime('%d %b %Y') }}
+          </p>
+        </div>
+        <div class="d-flex flex-wrap align-items-start gap-2">
+          <div class="text-end">
+            <div class="small text-muted">Target</div>
+            <div class="fs-4 fw-bold tabular-nums">
+              ₹{{ '%.2f'|format(saving_goal_widget.target) }}
+            </div>
+          </div>
+          <form
+            method="post"
+            action="{{ url_for('delete_goal', goal_id=saving_goal_widget.goal_id) }}"
+            class="d-inline"
+            onsubmit="return confirm('Delete this goal? It will be removed from your list.');"
+          >
+            <button
+              type="submit"
+              class="btn btn-outline-danger btn-sm spft-goal-delete-btn"
+              title="Delete this goal"
+              aria-label="Delete active goal"
+            >
+              <span aria-hidden="true">🗑️</span>
+              <span class="d-none d-sm-inline ms-1">Delete</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="row g-3 align-items-center mt-1">
+        <div class="col-12 col-md-7">
+          <div class="d-flex justify-content-between small mb-1">
+            <span
+              >Saved
+              <strong class="tabular-nums"
+                >₹{{ '%.2f'|format(saving_goal_widget.saved) }}</strong
+              ></span
+            >
+            <span class="tabular-nums"
+              ><strong>{{ saving_goal_widget.pct|round(1) }}%</strong></span
+            >
+          </div>
+          <div
+            class="spft-goal-progress rounded-pill"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="{{ saving_goal_widget.pct|round(1) }}"
+          >
+            <span
+              class="spft-goal-progress-fill"
+              style="width: {{ saving_goal_widget.pct if saving_goal_widget.pct <= 100 else 100 }}%"
+            ></span>
+          </div>
+        </div>
+        <div class="col-12 col-md-5 d-flex justify-content-center">
+          <div
+            class="spft-goal-ring spft-goal-ring--{{ saving_goal_widget.pace }}"
+            style="--pct: {{ saving_goal_widget.pct }}"
+            aria-hidden="true"
+          >
+            <span class="spft-goal-ring__label"
+              >{{ saving_goal_widget.pct|round(0) }}%</span
+            >
+          </div>
+        </div>
+      </div>
+
+      {% if saving_goal_widget.suggestion %}
+      <p class="small mt-3 mb-0 spft-goal-tip">
+        <span aria-hidden="true">💡</span>
+        Try saving about <strong>₹{{ saving_goal_widget.suggestion }}</strong> per day
+        to reach your goal on time.
+      </p>
+      {% endif %} {% if saving_goal_widget.reminder %}
+      <div
+        class="alert alert-warning border-0 shadow-sm mt-3 mb-0 py-2 small spft-goal-inline-remind"
+        role="status"
+      >
+        <span aria-hidden="true">⏰</span>
+        <strong class="ms-1">Deadline soon:</strong> about ₹{{
+        '%.0f'|format(saving_goal_widget.reminder.remaining) }} left · {{
+        saving_goal_widget.reminder.days_left }} day(s) left.
+      </div>
+      {% endif %}
+
+      <details class="mt-4 spft-goal-adjust">
+        <summary class="small fw-semibold text-muted user-select-none">
+          Adjust goal
+        </summary>
+        <form
+          method="post"
+          action="{{ url_for('update_goal', goal_id=saving_goal_widget.goal_id) }}"
+          class="row g-2 mt-3 align-items-end"
+        >
+          <div class="col-12 col-sm-6 col-md-3">
+            <label class="form-label small mb-0">Target (₹)</label>
+            <input
+              type="number"
+              step="0.01"
+              min="1"
+              name="target_amount"
+              class="form-control form-control-sm"
+              value="{{ saving_goal_widget.target }}"
+              required
+            />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label small mb-0">Start</label>
+            <input
+              type="date"
+              name="start_date"
+              class="form-control form-control-sm"
+              value="{{ saving_goal_widget.start.isoformat() }}"
+              required
+            />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label small mb-0">End</label>
+            <input
+              type="date"
+              name="end_date"
+              class="form-control form-control-sm"
+              value="{{ saving_goal_widget.end.isoformat() }}"
+              required
+            />
+          </div>
+          <div class="col-12 col-md-3 d-grid">
+            <button type="submit" class="btn btn-outline-primary btn-sm">
+              Update
+            </button>
+          </div>
+        </form>
+      </details>
+    </div>
+  </div>
+  {% endif %}
+
+  <div
+    class="collapse {% if not saving_goal_widget %}show{% endif %}"
+    id="spftNewGoalCollapse"
+  >
+    <div
+      class="card border-0 shadow-sm mb-4 spft-goals-new-card"
+      style="background: var(--bg-panel); border: 1px solid var(--border) !important"
+    >
+      <div class="card-body">
+        <h2 class="h6 mb-2 d-flex align-items-center gap-2">
+          <span aria-hidden="true">✨</span>
+          {% if saving_goal_widget %}Create another goal{% else %}Set your first goal{% endif %}
+        </h2>
+        <p class="small text-muted mb-3">
+          {% if saving_goal_widget %}
+          Saving this will cancel your current <strong>active</strong> goal and move it
+          to history as <span class="text-secondary">cancelled</span>.
+          {% else %}
+          Choose an amount and date range. You can delete or adjust goals anytime below.
+          {% endif %}
+        </p>
+        <form method="post" action="{{ url_for('set_goal') }}" class="row g-3">
+          <div class="col-12 col-md-4">
+            <label class="form-label small">Target amount (₹)</label>
+            <input
+              type="number"
+              name="target_amount"
+              class="form-control"
+              min="1"
+              step="0.01"
+              placeholder="e.g. 10000"
+              required
+            />
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label small">Start date</label>
+            <input
+              type="date"
+              name="start_date"
+              class="form-control"
+              value="{{ default_start.isoformat() }}"
+              required
+            />
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label small">End date</label>
+            <input
+              type="date"
+              name="end_date"
+              class="form-control"
+              value="{{ default_end.isoformat() }}"
+              required
+            />
+          </div>
+          <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
+            <button type="submit" class="btn btn-gradient">Set goal</button>
+            {% if saving_goal_widget %}
+            <button
+              class="btn btn-link btn-sm text-muted px-0"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#spftNewGoalCollapse"
+            >
+              Cancel
+            </button>
+            {% endif %}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  {% if goal_history_table and goal_history_table|length > 0 %}
+  <div
+    class="card border-0 shadow-sm"
+    style="background: var(--bg-panel); border: 1px solid var(--border) !important"
+  >
+    <div
+      class="card-body"
+    >
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h6 mb-0">Recent goals</h2>
+        <span class="small text-muted">{{ goal_history_table|length }} entr{% if goal_history_table|length == 1 %}y{% else %}ies{% endif %}</span>
+      </div>
+      <div class="table-responsive spft-goals-table-wrap">
+        <table class="table table-sm align-middle mb-0 spft-goals-table">
+          <thead class="small text-muted">
+            <tr>
+              <th scope="col">Period</th>
+              <th scope="col" class="text-end">Target</th>
+              <th scope="col" class="text-end">Saved</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-end" style="width: 5rem">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for g in goal_history_table %}
+            <tr class="spft-goals-table__row">
+              <td class="small">
+                {{ g.start_date.strftime('%d %b') }} – {{ g.end_date.strftime('%d %b %Y') }}
+              </td>
+              <td class="text-end tabular-nums">₹{{ '%.0f'|format(g.target_amount) }}</td>
+              <td class="text-end tabular-nums">₹{{ '%.0f'|format(g.saved_amount or 0) }}</td>
+              <td>
+                <span class="badge rounded-pill bg-secondary-subtle text-secondary text-capitalize">{{ g.status }}</span>
+              </td>
+              <td class="text-end">
+                <form
+                  method="post"
+                  action="{{ url_for('delete_goal', goal_id=g.id) }}"
+                  class="d-inline"
+                  onsubmit="return confirm('Delete this goal from history?');"
+                >
+                  <button
+                    type="submit"
+                    class="btn btn-link btn-sm text-danger p-1 spft-goal-row-delete"
+                    title="Delete goal"
+                    aria-label="Delete goal for period {{ g.start_date.isoformat() }} to {{ g.end_date.isoformat() }}"
+                  >
+                    <span aria-hidden="true">🗑️</span>
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var collapseEl = document.getElementById('spftNewGoalCollapse');
+    var stackEl = document.getElementById('spftGoalsSwapStack');
+    if (!collapseEl || !stackEl || !window.bootstrap || !bootstrap.Collapse) return;
+
+    function syncSwapState() {
+      var isOpen = collapseEl.classList.contains('show');
+      stackEl.classList.toggle('spft-goals-swap-stack--swapped', isOpen);
+    }
+
+    // Swap order before collapse animation starts to prevent visual jump.
+    collapseEl.addEventListener('show.bs.collapse', function () {
+      stackEl.classList.add('spft-goals-swap-stack--swapped');
+    });
+    collapseEl.addEventListener('hidden.bs.collapse', function () {
+      stackEl.classList.remove('spft-goals-swap-stack--swapped');
+    });
+    syncSwapState();
+  })();
+</script>
+{% endblock %}

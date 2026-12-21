@@ -1,0 +1,930 @@
+{% extends 'base.html' %} {% block title %}About - FinWise_AI{% endblock %} {% block
+head_extra %}
+<link rel="stylesheet" href="/static/css/public-pages.css" />
+{% endblock %} {% block content %}
+<div class="spft-about-page">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <div
+        class="spft-about-hero-band mb-4 mb-lg-5"
+        role="region"
+        aria-label="FinWise_AI highlight"
+      >
+        <div class="spft-about-hero-band__mesh" aria-hidden="true"></div>
+        <div
+          class="spft-about-hero-band__orb spft-about-hero-band__orb--a"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="spft-about-hero-band__orb spft-about-hero-band__orb--b"
+          aria-hidden="true"
+        ></div>
+        <div class="spft-about-hero-band__chars" aria-hidden="true">
+          <span class="spft-about-hero-char spft-about-hero-char--1">📊</span>
+          <span class="spft-about-hero-char spft-about-hero-char--2">👨‍👩‍👧</span>
+          <span class="spft-about-hero-char spft-about-hero-char--3">💳</span>
+          <span class="spft-about-hero-char spft-about-hero-char--4">💸</span>
+          <span class="spft-about-hero-char spft-about-hero-char--5">🏦</span>
+          <span class="spft-about-hero-char spft-about-hero-char--6">📱</span>
+        </div>
+        <div class="spft-about-hero-band__content">
+          <div
+            class="spft-about-hero-logo"
+            role="img"
+            aria-label="FinWise_AI — FinWise_AI"
+          >
+            <svg
+              class="spft-about-hero-logo__svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 280 56"
+              width="280"
+              height="56"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="spftHeroLogoGrad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#fffcef">
+                    <animate
+                      attributeName="stop-color"
+                      values="#fffcef;#ffffff;#e0f2fe;#fffcef"
+                      dur="10s"
+                      repeatCount="indefinite"
+                    />
+                  </stop>
+                  <stop offset="55%" stop-color="#ffffff">
+                    <animate
+                      attributeName="stop-color"
+                      values="#ffffff;#f5f3ff;#ffffff;#fefce8;#ffffff"
+                      dur="10s"
+                      repeatCount="indefinite"
+                    />
+                  </stop>
+                  <stop offset="100%" stop-color="#e0e7ff">
+                    <animate
+                      attributeName="stop-color"
+                      values="#e0e7ff;#cffafe;#fef3c7;#e0e7ff"
+                      dur="10s"
+                      repeatCount="indefinite"
+                    />
+                  </stop>
+                </linearGradient>
+                <linearGradient
+                  id="spftHeroLogoShine"
+                  x1="0%"
+                  y1="50%"
+                  x2="100%"
+                  y2="50%"
+                >
+                  <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                  <stop offset="50%" stop-color="rgba(255,255,255,0.28)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
+                <clipPath
+                  id="spftHeroLogoPillClip"
+                  clipPathUnits="userSpaceOnUse"
+                >
+                  <rect x="10" y="6" width="260" height="44" rx="15" ry="15" />
+                </clipPath>
+              </defs>
+              <!-- Glass pill -->
+              <rect
+                class="spft-about-hero-logo__pill"
+                x="10"
+                y="6"
+                width="260"
+                height="44"
+                rx="15"
+                ry="15"
+              />
+              <g
+                class="spft-about-hero-logo__shine-wrap"
+                clip-path="url(#spftHeroLogoPillClip)"
+              >
+                <rect
+                  class="spft-about-hero-logo__shine"
+                  x="10"
+                  y="6"
+                  width="260"
+                  height="44"
+                  rx="15"
+                  ry="15"
+                  fill="url(#spftHeroLogoShine)"
+                />
+              </g>
+              <!-- Ledger spark -->
+              <path
+                class="spft-about-hero-logo__spark"
+                d="M 32 40 L 44 32 L 54 36 L 70 28"
+                fill="none"
+                stroke="rgba(255,255,255,0.5)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                class="spft-about-hero-logo__dot"
+                cx="70"
+                cy="28"
+                r="2.75"
+                fill="#fef08a"
+              />
+              <!-- Wordmark -->
+              <text
+                class="spft-about-hero-logo__word"
+                x="166"
+                y="38.5"
+                text-anchor="middle"
+                font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
+                font-size="28"
+                font-weight="800"
+                letter-spacing="0.015em"
+                fill="url(#spftHeroLogoGrad)"
+              ><tspan class="spft-about-hero-logo__letter spft-about-hero-logo__letter--1">Fin</tspan><tspan class="spft-about-hero-logo__letter spft-about-hero-logo__letter--2">Wise</tspan><tspan class="spft-about-hero-logo__letter spft-about-hero-logo__letter--3">_</tspan><tspan class="spft-about-hero-logo__letter spft-about-hero-logo__letter--4">AI</tspan></text>
+            </svg>
+          </div>
+          <p class="spft-about-hero-band__sub">
+            Your banks, UPI &amp; reports — one workspace for every Indian
+            household.
+          </p>
+          {% if not session.get('user_id') %}
+          <div
+            class="spft-about-hero-band__actions"
+            aria-label="Quick next steps"
+          >
+            <a
+              class="spft-about-hero-band__cta"
+              href="{{ url_for('index') }}#features"
+              >Explore features</a
+            >
+            <a
+              class="spft-about-hero-band__cta spft-about-hero-band__cta--solid"
+              href="{{ url_for('register') }}"
+              >Get started</a
+            >
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% set intro_eyebrow = "FinWise_AI" %} {% set
+      intro_title = "About FinWise_AI" %} {% set intro_lead = "FinWise_AI helps you and your
+      household see where money goes, plan the month ahead, and use UPI-style
+      pay and receive with the Indian bank details you already use—several
+      accounts in one view, a clear primary account for everyday UPI, and
+      controls that respect parents and minors. Sensitive information stays
+      encrypted and masked where you glance at lists, and you can turn on email
+      OTP so signing in feels like other finance apps you already trust." %} {%
+      set intro_bullets = [ "See every account in one place — add multiple
+      Indian banks from a familiar catalog, capture IFSC and holder name,
+      optionally keep the UPI-linked mobile on file per bank, pick a primary
+      account for defaults, and get a clear in-app address for pay and receive
+      so household money is easier to follow.", "Pay and get paid the way you
+      already do on your phone — link and verify your profile VPA and mobile,
+      confirm with PIN or OTP, send from the linked account you choose, collect
+      with QR or links, and keep UPI history next to cash and card-style entries
+      so the month always reconciles.", "Support real family life — parents and
+      children share a clear workflow (approvals for larger child spends,
+      wording suited to younger users), while adults on their own get full
+      personal finance without the family screens.", "Keep children on safer
+      rails — optional location checks before child UPI, activity parents can
+      review, and child spend routed through the parent’s primary bank so limits
+      match how many families already run pocket money.", "Stay ahead of the
+      month — set a monthly budget, get gentle nudges as you approach your cap,
+      follow categories and goals, and use charts plus Report download: pick a
+      calendar month, a full year, or a custom book-date range, then open a
+      self-contained HTML sheet (sort, filter, themes, frozen columns, detail
+      view) and copy visible rows as TSV when you need numbers for yourself,
+      your partner, or your CA.", "Stay in the loop — bell notifications when
+      money or approvals change, optional map notes on spends, light or dark
+      themes, and extra tools on screen when your login includes admin
+      permissions.", ] %} {% set intro_title_id = 'spft-about-intro-h' %} {% set
+      intro_bullets_heading = "At a glance" %}
+      <section
+        class="spft-about-intro"
+        data-spft-reveal
+        aria-labelledby="spft-about-intro-h"
+      >
+        {% include 'partials/spft_page_intro.html' %}
+      </section>
+
+      <div class="row g-4 mb-4 mb-lg-5">
+        <div class="col-md-6">
+          <div
+            class="card h-100 border-0 shadow-sm p-4 spft-about-card spft-about-card--rise"
+            data-spft-reveal
+            style="
+              --reveal-delay: 0ms;
+              background: var(--bg-panel);
+              border: 1px solid var(--border-strong) !important;
+            "
+          >
+            <h2 class="h5 fw-bold mb-3 spft-about-card__title">Purpose</h2>
+            <p class="text-muted small mb-0" style="line-height: 1.65">
+              FinWise_AI exists so
+              <strong>individuals, parents, and young adults</strong> can build
+              steadier money habits in one place: clear balances per linked
+              bank, UPI-style pay and receive, and guardrails that match how
+              people already think about consent, visibility, and “which account
+              should this use?”—so what you read on the dashboard after each
+              payment is the same story your dated HTML reports and
+              notifications tell at month-end.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div
+            class="card h-100 border-0 shadow-sm p-4 spft-about-card spft-about-card--rise"
+            data-spft-reveal
+            style="
+              --reveal-delay: 80ms;
+              background: var(--bg-panel);
+              border: 1px solid var(--border-strong) !important;
+            "
+          >
+            <h2 class="h5 fw-bold mb-3 spft-about-card__title">
+              Problem it solves
+            </h2>
+            <p class="text-muted small mb-0" style="line-height: 1.65">
+              People drop finance tools when
+              <strong>UPI, bank details, and who can pay from where</strong>
+              feel bolted on or unsafe. FinWise_AI keeps
+              <strong
+                >requests, approvals, alerts, maps, and dated HTML
+                reports</strong
+              >
+              on the same activity you already logged—so the first week of the
+              month and your closing balance always describe the same spends,
+              transfers, and goals.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <section class="mb-4 mb-lg-5">
+        <h2
+          class="h5 fw-bold mb-3"
+          style="color: var(--text-heading)"
+          data-spft-reveal
+        >
+          Capabilities &amp; product surface
+        </h2>
+        <div class="row g-3">
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 0ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">📊</div>
+              <h3 class="spft-about-feature__h">Dashboards &amp; insights</h3>
+              <p class="spft-about-feature__p">
+                See spending at a glance with month filters, gentle budget
+                nudges near 60% / 80% / 95% of your cap, category hints that
+                reflect what you already entered, and goal reminders tied to the
+                same numbers you can pull into Report download when you need a
+                paper trail (month, year, or custom range).
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 70ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">👨‍👩‍👧</div>
+              <h3 class="spft-about-feature__h">Family &amp; roles</h3>
+              <p class="spft-about-feature__p">
+                Choose parent, child, or 18+ individual profiles; route larger
+                child spends through a simple approval queue (threshold around
+                <strong>{{ child_spending_limit_inr }}&nbsp;INR</strong>);
+                children reuse the parent’s linked UPI identity while spend and
+                receive stay on the parent’s <strong>primary</strong> bank so
+                limits stay predictable.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 140ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">💳</div>
+              <h3 class="spft-about-feature__h">UPI &amp; payments</h3>
+              <p class="spft-about-feature__p">
+                Link a profile VPA and confirm your mobile with an OTP when the
+                app asks, pay with PIN or OTP from a bank you already linked,
+                send money instantly to friends on
+                <strong>@spft</strong> addresses, and follow clear status
+                updates when you pay other UPI IDs—the same rhythm you already
+                expect from your everyday UPI apps.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 0ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">🏦</div>
+              <h3 class="spft-about-feature__h">
+                Banks &amp; identity on file
+              </h3>
+              <p class="spft-about-feature__p">
+                Pick banks from an Indian catalog with IFSC checks, store
+                account details with encryption and masked lists in the UI,
+                optionally attach the mobile registered on UPI per bank, get a
+                dedicated in-app
+                <strong>@spft</strong> address per linked account, set which
+                bank is primary, and let children see linked banks read-only
+                where that makes sense for your household policy.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 70ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">📲</div>
+              <h3 class="spft-about-feature__h">Receive &amp; collect</h3>
+              <p class="spft-about-feature__p">
+                Share a variable-amount collect QR or link built from your
+                linked address, watch incoming money land on the same bank
+                balance you already trust, and skim history with masked
+                counterparties so casual glances at the phone stay private.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 140ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">🔔</div>
+              <h3 class="spft-about-feature__h">Realtime &amp; audit</h3>
+              <p class="spft-about-feature__p">
+                Bell alerts when payments, approvals, or family activity change
+                so no one has to guess whether something went through; extra
+                review screens when your login includes admin access; and
+                parent-friendly child activity views when you need the full
+                story behind a spend.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 0ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">✨</div>
+              <h3 class="spft-about-feature__h">
+                Assistant, maps &amp; reports
+              </h3>
+              <p class="spft-about-feature__p">
+                Ask the in-app assistant for plain-language help, dictate quick
+                notes where the browser allows it, drop a map pin on spends when
+                you enable location context, then use Report download to choose
+                a calendar month, a full IST year, or inclusive from/to dates
+                and open a branded HTML transaction sheet (sort, filter, zoom,
+                row spacing, copy visible as TSV). The floating + menu still
+                shortcuts you there between UPI hops.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 70ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">🌓</div>
+              <h3 class="spft-about-feature__h">Themes &amp; polish</h3>
+              <p class="spft-about-feature__p">
+                Light and dark themes that remember your choice, optional
+                interface styles where we expose them, layouts that stay usable
+                on phones during bank and UPI steps, and dashboard wording that
+                respects time of day and whether you are browsing as a parent,
+                child, or on your own.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div
+              class="spft-about-feature h-100"
+              data-tilt-card
+              data-spft-reveal
+              style="--reveal-delay: 140ms"
+            >
+              <div class="spft-about-feature__icon" aria-hidden="true">🛡️</div>
+              <h3 class="spft-about-feature__h">Security baseline</h3>
+              <p class="spft-about-feature__p">
+                Strong password handling, optional <strong>email OTP</strong> on
+                sign-in when you enable it, encrypted storage for sensitive UPI
+                and bank fields, masked strings on lists and receipts, and
+                navigation that respects who is logged in when one device serves
+                a whole household.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="card border-0 shadow-sm mb-4 mb-lg-5 overflow-hidden"
+        data-spft-reveal
+        style="
+          background: var(--bg-panel);
+          border: 1px solid var(--border-strong) !important;
+        "
+      >
+        <div class="card-body p-4 p-lg-5">
+          <h2 class="h5 fw-bold mb-3" style="color: var(--text-heading)">
+            Payments &amp; integrations — how FinWise_AI behaves
+          </h2>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <h3
+                class="h6 text-uppercase text-muted fw-bold mb-2"
+                style="letter-spacing: 0.06em"
+              >
+                Bank + UPI model
+              </h3>
+              <p class="text-muted small mb-3" style="line-height: 1.65">
+                Every linked account shows a clear running balance, masked
+                account digits where lists should stay discreet, IFSC on file,
+                and an in-app
+                <strong>@spft</strong> address for pay and receive. Friends
+                already on FinWise_AI see balances update right after you confirm;
+                payments to other UPI IDs move through the pending and success
+                states you are used to seeing on your phone, while FinWise_AI keeps
+                the linked bank balance here in step with what you just did.
+              </p>
+              <p class="text-muted small mb-0" style="line-height: 1.65">
+                Parents can link several banks and pick a
+                <strong>primary</strong> for everyday UPI. Children keep the
+                same linked identity for fewer “which PIN is this?” moments,
+                while spend and receive stay on that
+                <strong>primary</strong> bank—similar to how many households
+                prefer one main account for kids’ digital money while parents
+                still see the wider picture on their own profile.
+              </p>
+            </div>
+            <div class="col-lg-6">
+              <h3
+                class="h6 text-uppercase text-muted fw-bold mb-2"
+                style="letter-spacing: 0.06em"
+              >
+                Verification &amp; channels
+              </h3>
+              <p class="text-muted small mb-3" style="line-height: 1.65">
+                Verifying a personal VPA or mobile uses the OTP checks you
+                already know from bank and wallet apps. Codes can arrive by SMS
+                when that channel is available for your account, or you can rely
+                on email OTP for sign-in when that option is turned on in
+                Settings—either way you always see what step the app is waiting
+                on before money moves.
+              </p>
+              <p class="text-muted small mb-0" style="line-height: 1.65">
+                For minors, optional browser
+                <strong>location permission</strong> can be required before UPI
+                so parents know the spend matches where the child actually is;
+                family screens pull activity and live status into one view so
+                approvals and questions get answered without switching apps.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-4 mb-lg-5" data-spft-reveal>
+        <h2 class="h5 fw-bold mb-3" style="color: var(--text-heading)">
+          Questions people ask
+        </h2>
+        <p class="text-muted small mb-3" style="max-width: 40rem">
+          Straight answers to what families and individuals notice first inside
+          the app.
+        </p>
+        <div class="accordion accordion-flush spft-about-faq" id="spftAboutFaq">
+          <div
+            class="accordion-item border rounded-3 mb-2 overflow-hidden"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+            "
+          >
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqWhy"
+                aria-expanded="true"
+                aria-controls="faqWhy"
+              >
+                Why use FinWise_AI instead of juggling chats and spreadsheets?
+              </button>
+            </h3>
+            <div
+              id="faqWhy"
+              class="accordion-collapse collapse show"
+              data-bs-parent="#spftAboutFaq"
+            >
+              <div
+                class="accordion-body text-muted small"
+                style="line-height: 1.65"
+              >
+                Because people trust money apps when screens match real life:
+                add a bank, confirm UPI, hit a limit, ask a parent, download the
+                period you need. FinWise_AI keeps those journeys in one product—clear
+                balances, notifications, and household roles—so limits,
+                approvals, primary bank choice, and masked details behave the
+                way you already expect on your phone.
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item border rounded-3 mb-2 overflow-hidden"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+            "
+          >
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqReal"
+                aria-expanded="false"
+                aria-controls="faqReal"
+              >
+                Does paying in FinWise_AI use my real bank and UPI the same way my
+                bank app does?
+              </button>
+            </h3>
+            <div
+              id="faqReal"
+              class="accordion-collapse collapse"
+              data-bs-parent="#spftAboutFaq"
+            >
+              <div
+                class="accordion-body text-muted small"
+                style="line-height: 1.65"
+              >
+                Your balances and payment history inside FinWise_AI update whenever
+                you confirm a pay, receive, or collect action. Transfers to
+                other FinWise_AI users appear instantly on both sides; sends to any
+                UPI ID follow the pending and success states shown in the app,
+                the same rhythm your everyday UPI wallet uses before your
+                statement closes. Keep your bank’s official app handy for
+                anything your bank still requires on their side.
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item border rounded-3 mb-2 overflow-hidden"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+            "
+          >
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqBank"
+                aria-expanded="false"
+                aria-controls="faqBank"
+              >
+                How serious is the bank linking experience?
+              </button>
+            </h3>
+            <div
+              id="faqBank"
+              class="accordion-collapse collapse"
+              data-bs-parent="#spftAboutFaq"
+            >
+              <div
+                class="accordion-body text-muted small"
+                style="line-height: 1.65"
+              >
+                You pick a bank you recognise, enter IFSC and holder details,
+                optionally add the mobile tied to UPI for that account, and see
+                masked values in everyday lists after you save. Sensitive fields
+                stay encrypted while the interface defaults to “show less”—the
+                same habit you expect from consumer banking apps.
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item border rounded-3 mb-2 overflow-hidden"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+            "
+          >
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqChild"
+                aria-expanded="false"
+                aria-controls="faqChild"
+              >
+                What do child accounts actually get access to?
+              </button>
+            </h3>
+            <div
+              id="faqChild"
+              class="accordion-collapse collapse"
+              data-bs-parent="#spftAboutFaq"
+            >
+              <div
+                class="accordion-body text-muted small"
+                style="line-height: 1.65"
+              >
+                Children reuse the parent’s linked UPI identity (VPA, mobile,
+                PIN-style steps) so the experience feels familiar, while pay and
+                receive stay on the parent’s
+                <strong>primary linked bank only</strong>. That reduces surprise
+                charges on secondary accounts while parents still see the full
+                household picture on their own dashboard.
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item border rounded-3 mb-2 overflow-hidden"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+            "
+          >
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqUpi"
+                aria-expanded="false"
+                aria-controls="faqUpi"
+              >
+                What is an @spft VPA and why does every bank get one?
+              </button>
+            </h3>
+            <div
+              id="faqUpi"
+              class="accordion-collapse collapse"
+              data-bs-parent="#spftAboutFaq"
+            >
+              <div
+                class="accordion-body text-muted small"
+                style="line-height: 1.65"
+              >
+                It is an <strong>in-network</strong> virtual address for FinWise_AI so
+                two people using the product can pay each other right away. Each
+                bank you link gets its own address so rent, salary splits, and
+                pocket money sit on the correct account without mixing balances
+                in one bucket.
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item border rounded-3 mb-2 overflow-hidden"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+            "
+          >
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq2fa"
+                aria-expanded="false"
+                aria-controls="faq2fa"
+              >
+                How does sign-in security work?
+              </button>
+            </h3>
+            <div
+              id="faq2fa"
+              class="accordion-collapse collapse"
+              data-bs-parent="#spftAboutFaq"
+            >
+              <div
+                class="accordion-body text-muted small"
+                style="line-height: 1.65"
+              >
+                Passwords are never stored in plain text. Turn on
+                <strong>email OTP</strong>
+                to receive a sign-in code in your inbox when you want that extra
+                check, and add an authenticator app from Settings when your
+                profile offers it. Together these options match what major
+                consumer finance apps recommend for everyday accounts.
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item border rounded-3 mb-2 overflow-hidden"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+            "
+          >
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqData"
+                aria-expanded="false"
+                aria-controls="faqData"
+              >
+                Where does my data live and can I export it?
+              </button>
+            </h3>
+            <div
+              id="faqData"
+              class="accordion-collapse collapse"
+              data-bs-parent="#spftAboutFaq"
+            >
+              <div
+                class="accordion-body text-muted small"
+                style="line-height: 1.65"
+              >
+                Your transactions, categories, goals, and payment history stay
+                with your account so dashboards, charts, and goal bars stay in
+                sync. When you need a file for month-close or your CA, open
+                Report download, pick a calendar month, a full year, or a custom
+                book-date range (up to the app’s span limit), download the HTML
+                sheet, and use Copy visible (TSV) inside it—the totals match
+                what you already scrolled through inside FinWise_AI.
+              </div>
+            </div>
+          </div>
+          <div
+            class="accordion-item border rounded-3 mb-2 overflow-hidden"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+            "
+          >
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqProd"
+                aria-expanded="false"
+                aria-controls="faqProd"
+              >
+                Do I still need my bank’s mobile app if I use FinWise_AI every day?
+              </button>
+            </h3>
+            <div
+              id="faqProd"
+              class="accordion-collapse collapse"
+              data-bs-parent="#spftAboutFaq"
+            >
+              <div
+                class="accordion-body text-muted small"
+                style="line-height: 1.65"
+              >
+                FinWise_AI focuses on what you use every day—linked banks, UPI-style
+                pay and receive, family approvals, notifications, and month-end
+                views—so the screens you tap stay fast, readable, and
+                consistent. Anything your own bank must still confirm on their
+                side continues to happen in the bank app you already keep on
+                your phone.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="spft-about-flow mb-4 mb-lg-5" data-spft-reveal>
+        <h2 class="h5 fw-bold mb-4" style="color: var(--text-heading)">
+          How people use it
+        </h2>
+        <ol class="spft-about-flow__list">
+          <li class="spft-about-flow__step">
+            <span class="spft-about-flow__num" aria-hidden="true">1</span>
+            <div>
+              <strong class="d-block text-body"
+                >Sign in &amp; set context</strong
+              >
+              <span class="small text-muted"
+                >Create a parent, child, or individual profile; pick a
+                comfortable theme; set a monthly budget if you want early
+                warnings; turn on email OTP or an authenticator app from
+                Settings when you want extra protection.</span
+              >
+            </div>
+          </li>
+          <li class="spft-about-flow__step">
+            <span class="spft-about-flow__num" aria-hidden="true">2</span>
+            <div>
+              <strong class="d-block text-body"
+                >Link banks &amp; UPI, then pay &amp; receive</strong
+              >
+              <span class="small text-muted"
+                >Add the banks you use (IFSC, holder name, masked numbers in
+                lists, optional UPI mobile on file), confirm your profile VPA
+                and mobile, then pay with PIN or OTP and use QR or collect links
+                when someone owes you—the same rhythm as your everyday UPI
+                apps.</span
+              >
+            </div>
+          </li>
+          <li class="spft-about-flow__step">
+            <span class="spft-about-flow__num" aria-hidden="true">3</span>
+            <div>
+              <strong class="d-block text-body"
+                >Coordinate, review &amp; report</strong
+              >
+              <span class="small text-muted"
+                >Parents approve larger child spends; alerts confirm when money
+                or permissions move; charts, optional map notes, and the dated
+                HTML transaction report all read from the same ledger so family
+                conversations and month-end reviews line up.</span
+              >
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <div class="row g-4 mb-4 mb-lg-5">
+        <div class="col-md-6">
+          <div
+            class="spft-about-mvv h-100"
+            data-spft-reveal
+            style="--reveal-delay: 0ms; --mvv-accent: var(--primary)"
+          >
+            <h2 class="h6 text-uppercase fw-bold mb-2 spft-about-mvv__eyebrow">
+              Mission
+            </h2>
+            <p class="mb-0 fw-semibold spft-about-mvv__text">
+              To make financial management simple, smart, and accessible for
+              every Indian user.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div
+            class="spft-about-mvv h-100"
+            data-spft-reveal
+            style="--reveal-delay: 90ms; --mvv-accent: #7c3aed"
+          >
+            <h2 class="h6 text-uppercase fw-bold mb-2 spft-about-mvv__eyebrow">
+              Vision
+            </h2>
+            <p class="mb-0 fw-semibold spft-about-mvv__text">
+              To become a trusted digital finance companion.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <figure
+        class="mb-0 p-4 rounded-4 spft-about-quote-wrap"
+        data-spft-reveal
+        style="
+          background: var(--bg-secondary);
+          border: 1px solid var(--border-strong);
+        "
+      >
+        <blockquote
+          class="spft-about-quote fst-normal mb-2 spft-about-quote--animated"
+        >
+          Paise ka control, ab aapke haath mein 💸
+        </blockquote>
+        <figcaption class="small text-muted mb-0">— Team FinWise_AI</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script src="/static/js/about-page.js" defer></script>
+{% endblock %}

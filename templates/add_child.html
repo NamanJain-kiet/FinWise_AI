@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Add Child - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center" data-rise>
+  <div class="col-lg-6">
+    <div class="card shine form-card">
+      <div class="card-body">
+        <div class="mb-3">
+          <p class="eyebrow">Add Child Account</p>
+          <h3 class="mb-0">Create Child Account</h3>
+          <small class="text-muted d-block"
+            >Children under 18 have spending limits and require approval for transactions over ₹2000. Their account will
+            <strong>use your linked bank accounts and UPI</strong> automatically — they do not add banks separately.</small
+          >
+        </div>
+        <form method="post" class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              name="full_name"
+              class="form-control glow"
+              placeholder="e.g. Rohan Sharma"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Email Address</label>
+            <input
+              type="email"
+              name="email"
+              class="form-control glow"
+              placeholder="child@example.com"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control glow"
+              placeholder="At least 8 characters"
+              required
+              minlength="8"
+            />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Age</label>
+            <input
+              type="number"
+              name="age"
+              class="form-control glow"
+              placeholder="e.g. 16"
+              required
+              min="1"
+              max="17"
+            />
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <a href="/children" class="btn btn-outline-light flex-grow-1">Cancel</a>
+            <button type="submit" class="btn btn-gradient flex-grow-1">Create Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+

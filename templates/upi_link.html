@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block title %}Link UPI - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-xl-11">
+    <div class="card chart-card">
+      <div class="card-body">
+        <p class="eyebrow mb-1">UPI</p>
+        <h4 class="mb-2">Link your UPI</h4>
+        <div class="alert alert-secondary small mb-3">
+          <strong>What we can verify:</strong> FinWise_AI sends a real OTP to your <em>mobile</em> using an SMS gateway (Twilio,
+          MSG91, or dev console). That proves you control the handset—<strong>not</strong> automatic NPCI bank OTP or
+          UIDAI Aadhaar / NSDL PAN checks (those need licensed partners and regulated APIs).
+        </div>
+
+        <ul class="nav nav-tabs mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link {% if (tab or 'vpa') == 'vpa' %}active{% endif %}"
+              id="tab-vpa-btn"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-vpa"
+              type="button"
+              role="tab"
+            >
+              UPI ID (VPA)
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link {% if tab == 'mobile' %}active{% endif %}"
+              id="tab-mobile-btn"
+              data-bs-toggle="tab"
+              data-bs-target="#tab-mobile"
+              type="button"
+              role="tab"
+            >
+              Mobile (UPI number)
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade {% if (tab or 'vpa') == 'vpa' %}show active{% endif %}" id="tab-vpa" role="tabpanel">
+            <p class="text-muted small">
+              Virtual Payment Address — encrypted at rest; masked in UI (e.g. <code>na***@paytm</code>). OTP by
+              <strong>email</strong>.
+            </p>
+            <form method="post" action="{{ url_for('add_upi') }}" class="row g-3">
+              <div class="col-12">
+                <label class="form-label">UPI ID</label>
+                <input
+                  type="text"
+                  name="upi_id"
+                  class="form-control"
+                  placeholder="name@upi"
+                  required
+                  autocomplete="off"
+                />
+              </div>
+              <div class="col-12 d-flex gap-2 flex-wrap">
+                <button type="submit" class="btn btn-gradient">Save &amp; email OTP</button>
+                <a href="{{ url_for('upi_payment_page') }}" class="btn btn-outline-light">Skip to Pay</a>
+              </div>
+            </form>
+            {% if user.upi_id_masked %}
+            <hr />
+            <p class="small mb-0">
+              VPA (masked): <strong>{{ user.upi_id_masked }}</strong><br />
+              Verified: {% if user.upi_verified %}<span class="text-success">Yes</span>{% else %}<span class="text-warning">Pending</span>{% endif %}
+            </p>
+            {% if not user.upi_verified %}
+            <a href="{{ url_for('verify_upi') }}" class="btn btn-sm btn-outline-info mt-2">Verify VPA (email code)</a>
+            {% endif %}
+            <form
+              method="post"
+              action="{{ url_for('remove_upi_vpa') }}"
+              class="d-inline"
+              onsubmit="return confirm('Remove this linked UPI ID from your account?');"
+            >
+              <button type="submit" class="btn btn-sm btn-outline-danger mt-2">Remove UPI ID</button>
+            </form>
+            {% endif %}
+          </div>
+
+          <div class="tab-pane fade {% if tab == 'mobile' %}show active{% endif %}" id="tab-mobile" role="tabpanel">
+            <p class="text-muted small">
+              10-digit Indian mobile on UPI. The <strong>same OTP</strong> is sent by <strong>SMS</strong> (Twilio/MSG91)
+              and by <strong>email</strong> to your login address (configure both in <code>.env</code> for live delivery).
+            </p>
+            <form method="post" action="{{ url_for('add_upi_mobile') }}" class="row g-3">
+              <div class="col-12 col-md-8">
+                <label class="form-label">Mobile number</label>
+                <input
+                  type="tel"
+                  name="mobile"
+                  class="form-control"
+                  placeholder="9876543210 or +91 9876543210"
+                  autocomplete="tel"
+                  required
+                />
+              </div>
+              <div class="col-12 d-flex gap-2 flex-wrap">
+                <button type="submit" class="btn btn-gradient">Save &amp; send SMS OTP</button>
+                <a href="{{ url_for('upi_payment_page') }}" class="btn btn-outline-light">Skip to Pay</a>
+              </div>
+            </form>
+            {% if user.upi_mobile_masked %}
+            <hr />
+            <p class="small mb-0">
+              Mobile (masked): <strong>{{ user.upi_mobile_masked }}</strong><br />
+              Verified: {% if user.upi_mobile_verified %}<span class="text-success">Yes</span>{% else %}<span class="text-warning">Pending</span>{% endif %}
+            </p>
+            {% if not user.upi_mobile_verified %}
+            <a href="{{ url_for('verify_upi_mobile') }}" class="btn btn-sm btn-outline-info mt-2">Verify SMS code</a>
+            {% endif %}
+            <form
+              method="post"
+              action="{{ url_for('remove_upi_mobile') }}"
+              class="d-inline"
+              onsubmit="return confirm('Remove this linked mobile number from your account?');"
+            >
+              <button type="submit" class="btn btn-sm btn-outline-danger mt-2">Remove mobile</button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  (function () {
+    var tab = {{ (tab or 'vpa')|tojson }};
+    if (tab === 'mobile') {
+      var el = document.getElementById('tab-mobile-btn');
+      if (el && window.bootstrap) new bootstrap.Tab(el).show();
+    }
+  })();
+</script>
+{% endblock %}

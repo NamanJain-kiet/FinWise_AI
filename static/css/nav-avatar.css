@@ -1,0 +1,72 @@
+/**
+ * SPFT — signed-in navbar profile chip (gradient ring + optional live dot).
+ * Scoped classes; does not alter existing navbar flex breakpoints.
+ */
+
+.spft-navbar-avatar-link {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  outline: none;
+}
+
+.spft-navbar-avatar-link:focus-visible .spft-navbar-avatar {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 4px rgba(99, 102, 241, 0.65);
+}
+
+.spft-navbar-avatar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #c4b5fd 0%, #6366f1 45%, #22d3ee 100%);
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.spft-navbar-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #1e1b4b;
+}
+
+.spft-navbar-avatar__inner--initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #f8fafc;
+  background: linear-gradient(160deg, #4338ca, #1e1b4b);
+}
+
+.spft-navbar-avatar__live {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e0e7ff, #a5b4fc);
+  border: 2px solid rgba(15, 23, 42, 0.95);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.spft-avatar-protected,
+.spft-avatar-protected img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}

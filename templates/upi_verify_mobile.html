@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% block title %}Verify mobile (UPI) - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-5">
+    <div class="card chart-card">
+      <div class="card-body">
+        <h4 class="mb-2">Verify mobile</h4>
+        {% if console_sms %}
+        <div class="alert alert-warning small mb-2">
+          <strong>Note:</strong> SMS may be in dev/console mode. The same code is also sent to your
+          <strong>account email</strong> when SMTP is set in <code>.env</code>. Check <strong>inbox, SMS, and spam</strong>,
+          plus the Flask terminal if nothing arrives.
+        </div>
+        {% endif %}
+        <p class="text-muted small mb-2">
+          One 6-digit code — use it here. It is sent to your <strong>mobile (SMS)</strong> and to your
+          <strong>login email</strong> when those channels are configured.
+        </p>
+        <p class="small mb-3">Number: <strong>{{ masked_phone }}</strong></p>
+
+        <div class="mb-3">
+          <label class="form-label" for="mobile-otp-input">SMS code</label>
+          <input
+            type="text"
+            id="mobile-otp-input"
+            class="form-control form-control-lg text-center"
+            maxlength="6"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="one-time-code"
+            placeholder="000000"
+            style="letter-spacing: 0.4em; font-variant-numeric: tabular-nums;"
+          />
+          <div id="mobile-verify-status" class="small mt-2" role="status"></div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="mobile-verify-btn" class="btn btn-gradient">Verify now</button>
+          <button type="button" id="mobile-resend-btn" class="btn btn-outline-light btn-sm">Resend SMS</button>
+          <a href="{{ url_for('add_upi', tab='mobile') }}" class="btn btn-outline-secondary btn-sm">Back</a>
+        </div>
+        <p class="text-muted small mt-3 mb-0">Codes expire in 5 minutes. Resend limited to once per 60 seconds.</p>
+        {% if otp_expires_iso %}
+        <p id="mob-otp-timer" class="small text-info mt-2 mb-0" data-expires="{{ otp_expires_iso }}"></p>
+        {% endif %}
+
+        <noscript>
+          <hr />
+          <form method="post" action="{{ url_for('verify_upi_mobile') }}" class="row g-2">
+            <div class="col-12"><input type="text" name="otp" class="form-control" maxlength="6" required /></div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-gradient">Verify (no JavaScript)</button>
+            </div>
+          </form>
+        </noscript>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var input = document.getElementById('mobile-otp-input');
+  var statusEl = document.getElementById('mobile-verify-status');
+  var verifyBtn = document.getElementById('mobile-verify-btn');
+  var resendBtn = document.getElementById('mobile-resend-btn');
+  var debounceTimer = null;
+  var busy = false;
+
+  function setStatus(html, cls) {
+    statusEl.className = 'small mt-2 ' + (cls || '');
+    statusEl.innerHTML = html;
+  }
+
+  function verify(otp) {
+    if (busy) return;
+    otp = (otp || '').replace(/\D/g, '');
+    if (otp.length !== 6) {
+      setStatus('Enter all 6 digits.', 'text-warning');
+      return;
+    }
+    busy = true;
+    setStatus('<span class="spinner-border spinner-border-sm me-1"></span> Verifying…', 'text-info');
+    fetch('{{ url_for("api_verify_upi_mobile_otp") }}', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ otp: otp })
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.j && res.j.ok) {
+          setStatus('Verified! Redirecting…', 'text-success');
+          setTimeout(function () {
+            window.location.href = res.j.redirect || '{{ url_for("upi_payment_page") }}';
+          }, 450);
+        } else {
+          setStatus((res.j && res.j.error) ? res.j.error : 'Verification failed.', 'text-danger');
+        }
+      })
+      .catch(function () { setStatus('Network error.', 'text-danger'); })
+      .finally(function () { busy = false; });
+  }
+
+  input.addEventListener('input', function () {
+    var v = input.value.replace(/\D/g, '');
+    if (v !== input.value) input.value = v;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    if (v.length === 6) {
+      debounceTimer = setTimeout(function () { verify(v); }, 200);
+    } else {
+      setStatus('', '');
+    }
+  });
+
+  verifyBtn.addEventListener('click', function () { verify(input.value); });
+
+  resendBtn.addEventListener('click', function () {
+    resendBtn.disabled = true;
+    setStatus('Sending SMS…', 'text-info');
+    fetch('{{ url_for("api_resend_upi_mobile_otp") }}', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      credentials: 'same-origin'
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.j && res.j.ok) {
+          var m = res.j.message || 'New code issued.';
+          if (res.j.otp) {
+            m += ' OTP: ' + res.j.otp;
+          }
+          setStatus(m, 'text-success');
+          input.value = '';
+          input.focus();
+        } else {
+          setStatus((res.j && res.j.error) ? res.j.error : 'Could not resend.', 'text-warning');
+        }
+      })
+      .catch(function () { setStatus('Network error.', 'text-danger'); })
+      .finally(function () {
+        setTimeout(function () { resendBtn.disabled = false; }, 1500);
+      });
+  });
+
+  input.focus();
+
+  var mt = document.getElementById('mob-otp-timer');
+  if (mt && mt.dataset.expires) {
+    var mend = Date.parse(mt.dataset.expires);
+    function runMt() {
+      if (isNaN(mend)) return;
+      var s = Math.max(0, Math.floor((mend - Date.now()) / 1000));
+      if (s <= 0) {
+        mt.textContent = 'Code may have expired — use Resend.';
+        return;
+      }
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      mt.textContent = 'Expires in ' + m + ':' + (r < 10 ? '0' : '') + r;
+      setTimeout(runMt, 1000);
+    }
+    runMt();
+  }
+})();
+</script>
+{% endblock %}

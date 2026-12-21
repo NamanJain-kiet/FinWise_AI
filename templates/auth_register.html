@@ -1,0 +1,535 @@
+{% extends 'base.html' %}
+{% block title %}Register - FinWise_AI{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth-showcase.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth-pages.css') }}" />
+{% endblock %}
+{% block content %}
+<div class="spft-auth-shell">
+  <div class="py-3 py-lg-4 spft-auth-shell__inner w-100">
+    <a href="{{ url_for('index') }}" class="spft-auth-back">← Back to home</a>
+    <div
+      class="row justify-content-center align-items-start register-hero spft-auth-layout spft-auth-layout--register g-4 position-relative"
+      data-rise
+    >
+      <div
+        class="col-lg-6 col-xl-6 mb-4 mb-lg-0 order-2 order-lg-1 spft-auth-copy-col position-relative"
+      >
+        <div class="spft-auth-ambient" aria-hidden="true">
+          <span class="spft-auth-ambient__blob spft-auth-ambient__blob--a"></span>
+          <span class="spft-auth-ambient__blob spft-auth-ambient__blob--b"></span>
+          <span class="spft-auth-ambient__blob spft-auth-ambient__blob--c"></span>
+        </div>
+        <div class="spft-auth-hero-panel" data-tilt-card>
+          <div class="hero-copy spft-auth-hero">
+            <p class="badge-soft">Registration</p>
+            <h1 class="hero-title">Create your account</h1>
+            <p class="hero-subtitle">
+              One form creates your FinWise_AI profile. Choose Parent, Child, or Individual (18+), then sign
+              in to link banks, use UPI-style payments, download IST reports, and manage household
+              approvals from one dashboard.
+            </p>
+            <ul class="hero-list">
+              <li>
+                Pick account type at registration; Individual accounts skip parent-only screens
+              </li>
+              <li>
+                Set a monthly budget early — Smart insight cards appear as you approach your cap
+              </li>
+              <li>
+                Same sidebar everywhere: Bank accounts, UPI history, Report download, Profile &amp;
+                2FA
+              </li>
+            </ul>
+            <div
+              class="alert alert-light border small py-2 mt-3 mb-0"
+              role="note"
+              style="
+                border-color: var(--border-strong) !important;
+                background: color-mix(
+                  in srgb,
+                  var(--bg-panel) 94%,
+                  var(--primary) 6%
+                );
+              "
+            >
+              <strong class="text-body d-block mb-1">Before you finish</strong>
+              <span class="text-muted small"
+                >You can enable optional email OTP later under Profile → Security &amp; 2FA. Parents
+                add children from the sidebar after sign-in.</span
+              >
+            </div>
+          </div>
+        </div>
+        {% include 'partials/auth_showcase.html' %}
+      </div>
+      <div
+        class="col-lg-6 order-1 order-lg-2 mb-4 mb-lg-0 spft-auth-form-col position-relative"
+      >
+        <div class="card shine form-card spft-auth-form-3d">
+          <div class="card-body">
+            <div class="spft-auth-register-head">
+              <div>
+                <h3 class="mb-1">Profile, sign-in &amp; account type</h3>
+                <p class="text-muted small mb-0">
+                  Enter your name and email, choose a password (8+ characters), pick Parent / Child /
+                  Individual, then submit. Optional budget and profile fields are labeled below.
+                </p>
+              </div>
+            </div>
+            <form method="post" class="row g-3 mt-1">
+              <div class="col-12">
+                <p class="spft-auth-form-section-label text-uppercase mb-2">Profile</p>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  name="full_name"
+                  class="form-control glow"
+                  placeholder="e.g. Rajesh Sharma"
+                  required
+                />
+              </div>
+              <div class="col-12">
+                <label class="form-label"
+                  >Nickname
+                  <span class="text-muted fw-normal">(optional)</span></label
+                >
+                <input
+                  type="text"
+                  name="nickname"
+                  class="form-control glow"
+                  maxlength="64"
+                  autocomplete="nickname"
+                  placeholder="What should we call you?"
+                />
+                <small class="text-muted"
+                  >Used in greetings across the app. You can change this anytime in Profile.</small
+                >
+              </div>
+              <div class="col-12">
+                <p class="spft-auth-form-section-label text-uppercase mb-2 mt-1">Sign-in</p>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control glow"
+                  placeholder="you@example.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+              <div class="col-12 col-md-8">
+                <label class="form-label" for="spft-register-password">Password</label>
+                <div class="spft-password-wrap">
+                  <input
+                    id="spft-register-password"
+                    type="password"
+                    name="password"
+                    class="form-control glow"
+                    placeholder="At least 8 characters"
+                    required
+                    minlength="8"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="spft-password-toggle"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                    tabindex="0"
+                  >
+                    <span class="spft-password-toggle__icon spft-password-toggle__icon--show" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </span>
+                    <span class="spft-password-toggle__icon spft-password-toggle__icon--hide" aria-hidden="true" hidden>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="col-12">
+                <p class="spft-auth-form-section-label text-uppercase mb-2 mt-2">Budget (optional)</p>
+              </div>
+              <div class="col-12 col-md-8">
+                <label class="form-label">Monthly budget</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="budget"
+                  class="form-control glow"
+                  placeholder="e.g. 5000"
+                />
+                <small class="text-muted"
+                  >Used for dashboard insights. You can change this later in Profile.</small
+                >
+              </div>
+              <div class="col-12">
+                <p class="spft-auth-form-section-label text-uppercase mb-2 mt-2">Account type &amp; household</p>
+              </div>
+              <div class="col-12">
+                <label
+                  class="form-label"
+                  id="spft-account-type-lbl"
+                  for="spft-account-type-btn"
+                  >Account Type</label
+                >
+                <div
+                  class="dropdown spft-custom-select-field w-100"
+                  id="spft-account-type-wrap"
+                >
+                  <button
+                    type="button"
+                    class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                    id="spft-account-type-btn"
+                    data-bs-toggle="dropdown"
+                    data-bs-offset="0, 10"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-labelledby="spft-account-type-lbl"
+                  >
+                    <span
+                      id="spft-account-type-label"
+                      class="text-truncate text-start flex-grow-1"
+                      >Parent Account</span
+                    >
+                  </button>
+                  <ul
+                    class="dropdown-menu spft-custom-select-menu w-100"
+                    role="listbox"
+                    aria-labelledby="spft-account-type-btn"
+                  >
+                    <li role="none">
+                      <button
+                        type="button"
+                        class="dropdown-item spft-custom-select-option active"
+                        role="option"
+                        data-value="parent"
+                        aria-selected="true"
+                      >
+                        Parent Account
+                      </button>
+                    </li>
+                    <li role="none">
+                      <button
+                        type="button"
+                        class="dropdown-item spft-custom-select-option"
+                        role="option"
+                        data-value="child"
+                        aria-selected="false"
+                      >
+                        Child Account
+                      </button>
+                    </li>
+                    <li role="none">
+                      <button
+                        type="button"
+                        class="dropdown-item spft-custom-select-option"
+                        role="option"
+                        data-value="individual"
+                        aria-selected="false"
+                      >
+                        Individual (18+) — personal finance only
+                      </button>
+                    </li>
+                  </ul>
+                  <input
+                    type="hidden"
+                    name="account_type"
+                    id="spft-account-type"
+                    value="parent"
+                    required
+                  />
+                </div>
+                <small class="text-muted d-block mt-1"
+                  >Individual accounts are standalone adults: no parent–child approvals or spending
+                  caps.</small
+                >
+                <small class="text-muted d-block mt-1"
+                  ><strong>Heads up:</strong> Parents can also create a personal account with the
+                  same email ID and switch directly between linked accounts from the
+                  dashboard/profile switch option. Parent users can also open child view mode and
+                  safely return via <strong>Back to Parent</strong>.</small
+                >
+              </div>
+              <div class="col-12" id="parent-email-field" style="display: none">
+                <label class="form-label"
+                  >Parent Email (required for child accounts)</label
+                >
+                <input
+                  type="email"
+                  name="parent_email"
+                  class="form-control glow"
+                  placeholder="parent@example.com"
+                />
+              </div>
+              <div class="col-12">
+                <p class="spft-auth-form-section-label text-uppercase mb-1 mt-1">Age &amp; gender</p>
+                <p class="small text-muted mb-2">
+                  Age is required for Individual (18+). For Parent and Child, age is optional unless
+                  you choose to provide it.
+                </p>
+              </div>
+              <div class="col-12" id="spft-age-field">
+                <label class="form-label" id="spft-age-label">Age</label>
+                <input
+                  type="number"
+                  name="age"
+                  id="spft-age-input"
+                  class="form-control glow"
+                  placeholder="e.g. 16"
+                  min="1"
+                  max="120"
+                />
+                <small class="text-muted d-block mt-1" id="spft-age-hint"
+                  >Optional for parent accounts. Required for individual (18+).</small
+                >
+              </div>
+              <div class="col-12">
+                <label class="form-label" id="spft-gender-lbl" for="spft-gender-btn"
+                  >Gender (optional)</label
+                >
+                <div
+                  class="dropdown spft-custom-select-field w-100"
+                  id="spft-gender-wrap"
+                >
+                  <button
+                    type="button"
+                    class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                    id="spft-gender-btn"
+                    data-bs-toggle="dropdown"
+                    data-bs-offset="0, 10"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-labelledby="spft-gender-lbl"
+                  >
+                    <span
+                      id="spft-gender-label"
+                      class="text-truncate text-start flex-grow-1"
+                      >Prefer not to say</span
+                    >
+                  </button>
+                  <ul
+                    class="dropdown-menu spft-custom-select-menu w-100"
+                    role="listbox"
+                    aria-labelledby="spft-gender-btn"
+                  >
+                    <li role="none">
+                      <button
+                        type="button"
+                        class="dropdown-item spft-custom-select-option active"
+                        role="option"
+                        data-value=""
+                        aria-selected="true"
+                      >
+                        Prefer not to say
+                      </button>
+                    </li>
+                    <li role="none">
+                      <button
+                        type="button"
+                        class="dropdown-item spft-custom-select-option"
+                        role="option"
+                        data-value="female"
+                        aria-selected="false"
+                      >
+                        Female
+                      </button>
+                    </li>
+                    <li role="none">
+                      <button
+                        type="button"
+                        class="dropdown-item spft-custom-select-option"
+                        role="option"
+                        data-value="male"
+                        aria-selected="false"
+                      >
+                        Male
+                      </button>
+                    </li>
+                    <li role="none">
+                      <button
+                        type="button"
+                        class="dropdown-item spft-custom-select-option"
+                        role="option"
+                        data-value="other"
+                        aria-selected="false"
+                      >
+                        Other / non-binary
+                      </button>
+                    </li>
+                  </ul>
+                  <input type="hidden" name="gender" id="spft-gender" value="" />
+                </div>
+                <small class="text-muted">Personalizes your dashboard welcome message.</small>
+              </div>
+              <div class="col-12 d-flex gap-2 flex-wrap">
+                {% if not session.get('user_id') %}
+                <a href="{{ url_for('login') }}" class="btn btn-outline-light flex-grow-1"
+                  >Back to Login</a
+                >
+                {% endif %}
+                <button
+                  type="submit"
+                  class="btn btn-gradient {% if session.get('user_id') %}w-100{% else %}flex-grow-1{% endif %}"
+                >
+                  Create Account
+                </button>
+              </div>
+            </form>
+            <script>
+              (function () {
+                const form = document.querySelector('form');
+                if (!form) return;
+                form.addEventListener('submit', function () {
+                  const btn = form.querySelector('button[type="submit"]');
+                  if (!btn) return;
+                  btn.disabled = true;
+                  btn.textContent = 'Creating...';
+                });
+              })();
+            </script>
+            {% if not session.get('user_id') %}
+            <div class="mt-3 text-center text-muted">
+              Already registered?
+              <a href="{{ url_for('login') }}" class="spft-auth-inline-link">Sign in here</a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth-interactive.js') }}" defer></script>
+<script>
+  (function () {
+    var wrap = document.getElementById('spft-account-type-wrap');
+    var hidden = document.getElementById('spft-account-type');
+    var labelEl = document.getElementById('spft-account-type-label');
+    var toggleBtn = document.getElementById('spft-account-type-btn');
+    var labels = {
+      parent: 'Parent Account',
+      child: 'Child Account',
+      individual: 'Individual (18+) — personal finance only',
+    };
+    var parentField = document.getElementById('parent-email-field');
+    var ageInput = document.getElementById('spft-age-input');
+    var ageHint = document.getElementById('spft-age-hint');
+    var ageLabel = document.getElementById('spft-age-label');
+    function applyUi(value) {
+      if (labelEl) labelEl.textContent = labels[value] || value;
+      if (!wrap) return;
+      wrap.querySelectorAll('.spft-custom-select-option').forEach(function (b) {
+        var on = b.getAttribute('data-value') === value;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    function setValue(value) {
+      if (!hidden) return;
+      var v = value == null ? '' : String(value);
+      hidden.value = v;
+      applyUi(v);
+      sync();
+      if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+        var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+        if (inst) inst.hide();
+      }
+    }
+    function sync() {
+      var v = hidden && hidden.value;
+      if (parentField) {
+        if (v === 'child') {
+          parentField.style.display = 'block';
+          var inp = parentField.querySelector('input');
+          if (inp) inp.required = true;
+        } else {
+          parentField.style.display = 'none';
+          var inp2 = parentField.querySelector('input');
+          if (inp2) inp2.required = false;
+        }
+      }
+      if (ageInput && ageHint && ageLabel) {
+        if (v === 'individual') {
+          ageInput.required = true;
+          ageInput.min = '18';
+          ageLabel.textContent = 'Age (required — 18 or older)';
+          ageHint.textContent = 'You must be 18+ to register as an individual user.';
+        } else {
+          ageInput.required = false;
+          ageInput.min = '1';
+          ageLabel.textContent = 'Age';
+          ageHint.textContent =
+            v === 'child'
+              ? 'Optional for child; used for under-18 spending rules when set.'
+              : 'Optional for parent accounts.';
+        }
+      }
+    }
+    if (wrap) {
+      wrap.querySelectorAll('.spft-custom-select-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var raw = this.getAttribute('data-value');
+          setValue(raw === null ? '' : raw);
+        });
+      });
+    }
+    if (hidden) {
+      applyUi(hidden.value);
+      sync();
+    }
+  })();
+  (function () {
+    var wrap = document.getElementById('spft-gender-wrap');
+    var hidden = document.getElementById('spft-gender');
+    var labelEl = document.getElementById('spft-gender-label');
+    var toggleBtn = document.getElementById('spft-gender-btn');
+    var labels = {
+      '': 'Prefer not to say',
+      female: 'Female',
+      male: 'Male',
+      other: 'Other / non-binary',
+    };
+    function applyUi(value) {
+      var key = value === undefined || value === null ? '' : String(value);
+      if (labelEl)
+        labelEl.textContent = Object.prototype.hasOwnProperty.call(labels, key)
+          ? labels[key]
+          : labels[''];
+      if (!wrap) return;
+      wrap.querySelectorAll('.spft-custom-select-option').forEach(function (b) {
+        var v = b.getAttribute('data-value');
+        if (v === null) v = '';
+        var on = v === key;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    function setValue(value) {
+      var key = value === undefined || value === null ? '' : String(value);
+      if (!hidden) return;
+      hidden.value = key;
+      applyUi(key);
+      if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+        var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+        if (inst) inst.hide();
+      }
+    }
+    if (wrap && hidden) {
+      wrap.querySelectorAll('.spft-custom-select-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var raw = this.getAttribute('data-value');
+          setValue(raw === null ? '' : raw);
+        });
+      });
+      applyUi(hidden.value);
+    }
+  })();
+</script>
+{% endblock %}

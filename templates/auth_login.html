@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block title %}Login - FinWise_AI{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth-showcase.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth-pages.css') }}" />
+{% endblock %}
+{% block content %}
+<div class="spft-auth-shell spft-auth-shell--login">
+  <div class="py-3 py-lg-4 spft-auth-shell__inner w-100">
+    <a href="{{ url_for('index') }}" class="spft-auth-back">← Back to home</a>
+    <div
+      class="row justify-content-center align-items-start register-hero spft-auth-layout spft-auth-layout--login g-4 position-relative"
+      data-rise
+    >
+      <div
+        class="col-lg-6 col-xl-6 mb-4 mb-lg-0 order-2 order-lg-1 spft-auth-copy-col position-relative"
+      >
+        <div class="spft-auth-ambient" aria-hidden="true">
+          <span class="spft-auth-ambient__blob spft-auth-ambient__blob--a"></span>
+          <span class="spft-auth-ambient__blob spft-auth-ambient__blob--b"></span>
+          <span class="spft-auth-ambient__blob spft-auth-ambient__blob--c"></span>
+        </div>
+        <div class="spft-auth-hero-panel" data-tilt-card>
+          <div class="hero-copy spft-auth-hero">
+            <p class="badge-soft">Welcome back</p>
+            <h1 class="hero-title">Sign in to FinWise_AI</h1>
+            <p class="hero-subtitle">
+              Continue where you left off: multi-bank balances, UPI-style pay and receive, Report
+              download by IST month or custom dates, budgets and saving goals, maps, and family
+              approvals — all from one sidebar.
+            </p>
+            <ul class="hero-list">
+              <li>
+                Switch between linked Parent and Individual profiles, plus child view with Back to
+                Parent
+              </li>
+              <li>
+                Optional email OTP on sign-in, bell alerts, and the + menu for pay, reports, and AI
+              </li>
+              <li>
+                Child flows with approvals, optional location context, and expense categories tuned
+                for younger users
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div
+        class="col-lg-6 col-xl-6 order-1 order-lg-2 mb-4 mb-lg-0 spft-auth-form-col position-relative"
+      >
+        <div class="card shine form-card spft-auth-form-3d">
+          <div class="card-body">
+            <p class="eyebrow">Secure access</p>
+            <h3 class="mb-3">Login</h3>
+            <div class="alert alert-primary mb-3" role="status" aria-live="polite">
+              <p class="small mb-0 text-start">
+                <strong>Tip:</strong> One email can hold <strong>Parent</strong> +
+                <strong>Individual (18+)</strong> profiles — use the navbar switcher and
+                <strong>Back to Parent</strong> when viewing a child account.
+              </p>
+            </div>
+            <form method="post" class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control glow"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="spft-login-password">Password</label>
+                <div class="spft-password-wrap">
+                  <input
+                    id="spft-login-password"
+                    type="password"
+                    name="password"
+                    class="form-control glow"
+                    placeholder="••••••••"
+                    required
+                    minlength="6"
+                    autocomplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    class="spft-password-toggle"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                    tabindex="0"
+                  >
+                    <span class="spft-password-toggle__icon spft-password-toggle__icon--show" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </span>
+                    <span class="spft-password-toggle__icon spft-password-toggle__icon--hide" aria-hidden="true" hidden>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <input type="hidden" name="account_access" value="personal" />
+              <div class="col-12 d-grid">
+                <button type="submit" class="btn btn-gradient">Sign In</button>
+              </div>
+            </form>
+            <script>
+              (function () {
+                const form = document.querySelector('form');
+                if (!form) return;
+                form.addEventListener('submit', function () {
+                  const btn = form.querySelector('button[type="submit"]');
+                  if (!btn) return;
+                  btn.disabled = true;
+                  btn.textContent = 'Signing in...';
+                });
+              })();
+            </script>
+            {% if not session.get('user_id') %}
+            <div class="mt-3 text-center">
+              <p class="text-muted mb-2">New here?</p>
+              <a href="{{ url_for('register') }}" class="btn btn-outline-light w-100"
+                >Create an account</a
+              >
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth-interactive.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Admin Feedback - FinWise_AI{% endblock %}
+
+{% block content %}
+<div class="card hero-panel">
+  <div class="card-body">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle modern-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Rating</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in feedback_rows %}
+          <tr>
+            <td>{{ row.name or 'Anonymous' }}</td>
+            <td class="text-break">{{ row.email or 'N/A' }}</td>
+            <td style="max-width:360px">
+              <div class="text-break">{{ row.message }}</div>
+            </td>
+            <td>
+              <div class="d-inline-flex align-items-center gap-1 flex-wrap">
+                <span aria-label="{{ row.rating }} out of 5">
+                  {% for i in range(1, 6) %}
+                    <span class="{% if i <= (row.rating or 0) %}text-warning{% else %}text-secondary{% endif %}">★</span>
+                  {% endfor %}
+                </span>
+                <small class="text-muted">({{ row.rating }}/5)</small>
+              </div>
+            </td>
+            <td class="text-nowrap">{{ row.ts_display or row.ts }}</td>
+            <td>
+              {% if row.resolved %}
+                <span class="badge text-bg-success">Resolved</span>
+              {% else %}
+                <span class="badge text-bg-warning">Open</span>
+              {% endif %}
+              {% if row.replied %}
+                <div class="mt-1"><span class="badge text-bg-primary">Replied</span></div>
+              {% endif %}
+            </td>
+            <td>
+              {% if not row.resolved %}
+                <form method="post" action="{{ url_for('admin_feedback') }}" class="mb-2">
+                  <input type="hidden" name="action" value="resolve">
+                  <input type="hidden" name="feedback_id" value="{{ row.id }}">
+                  <button class="btn btn-sm btn-outline-primary w-100" type="submit">Mark resolved</button>
+                </form>
+              {% endif %}
+              <form method="post" action="{{ url_for('admin_feedback') }}" class="d-grid gap-1">
+                <input type="hidden" name="action" value="reply">
+                <input type="hidden" name="feedback_id" value="{{ row.id }}">
+                <textarea
+                  name="reply_message"
+                  class="form-control form-control-sm"
+                  rows="2"
+                  maxlength="1200"
+                  placeholder="Write email reply..."
+                  required
+                ></textarea>
+                <button class="btn btn-sm btn-outline-secondary w-100" type="submit">Send reply email</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-secondary">No feedback records available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+{% endblock %}

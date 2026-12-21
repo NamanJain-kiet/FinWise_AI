@@ -1,0 +1,173 @@
+{% extends 'base.html' %} {% block title %}Transaction Map - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row" data-rise>
+  <div class="col-12">
+    <div class="card hero-panel">
+      <div class="card-body">
+        <div class="mb-3">
+          <p class="eyebrow mb-1">Transaction Locations</p>
+          <h2 class="hero-heading">Where Your Money Goes</h2>
+          {% if transactions and not google_maps_api_key %}
+          <p class="small text-muted mb-0">
+            Map: OpenStreetMap (add <code>GOOGLE_MAPS_API_KEY</code> for Google
+            Maps tiles).
+          </p>
+          {% endif %}
+        </div>
+
+        {% if transactions %}
+        <div
+          id="map"
+          style="
+            height: 500px;
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            min-height: 320px;
+          "
+        ></div>
+
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle modern-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Merchant</th>
+                <th>Amount</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for t in transactions %}
+              <tr>
+                <td>{{ t.date }}</td>
+                <td>{{ t.merchant_name or 'N/A' }}</td>
+                <td class="text-end">₹{{ '%.2f'|format(t.amount) }}</td>
+                <td>{{ t.location_address or 'N/A' }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+          <p class="text-muted">No transactions with location data found.</p>
+          <p class="small text-muted mb-0">
+            {% if user and user.account_type and user.account_type.value == 'child' %}
+            Location is auto-captured for child account transactions and UPI entries. Add a transaction to see it on the map.
+            {% else %}
+            Enable “Attach current location” when adding a transaction or paying
+            via UPI, or use “Get location” on the dashboard.
+            {% endif %}
+          </p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %} {% if transactions %} {% if
+google_maps_api_key %}
+<script
+  src="https://maps.googleapis.com/maps/api/js?key={{ google_maps_api_key }}&callback=initMap"
+  async
+  defer
+></script>
+<script>
+  function initMap() {
+    const map = new google.maps.Map(document.getElementById('map'), {
+      zoom: 10,
+      center: { lat: 28.6139, lng: 77.2090 }
+    });
+
+    const transactions = [
+      {% for t in transactions %}
+      {
+        lat: {{ t.location_lat }},
+        lng: {{ t.location_lng }},
+        merchant: {{ (t.merchant_name or 'N/A')|tojson }},
+        amount: {{ t.amount }},
+        date: {{ t.date.isoformat()|tojson }}
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ];
+
+    if (transactions.length > 0) {
+      map.setCenter({ lat: transactions[0].lat, lng: transactions[0].lng });
+    }
+
+    transactions.forEach((t) => {
+      const marker = new google.maps.Marker({
+        position: { lat: t.lat, lng: t.lng },
+        map: map,
+        title: `${t.merchant}: ₹${t.amount}`
+      });
+
+      const infoWindow = new google.maps.InfoWindow({
+        content: `
+          <div>
+            <strong>${t.merchant}</strong><br>
+            Amount: ₹${t.amount}<br>
+            Date: ${t.date}
+          </div>
+        `
+      });
+
+      marker.addListener('click', () => {
+        infoWindow.open(map, marker);
+      });
+    });
+  }
+</script>
+{% else %}
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+  crossorigin=""
+/>
+<script
+  src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+  crossorigin=""
+></script>
+<script>
+  (function () {
+    const el = document.getElementById('map');
+    if (!el || typeof L === 'undefined') return;
+
+    const transactions = [
+      {% for t in transactions %}
+      {
+        lat: {{ t.location_lat }},
+        lng: {{ t.location_lng }},
+        merchant: {{ (t.merchant_name or 'N/A')|tojson }},
+        amount: {{ t.amount }},
+        date: {{ t.date.isoformat()|tojson }}
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ];
+
+    const map = L.map(el).setView([28.6139, 77.209], 10);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    if (transactions.length > 0) {
+      map.setView([transactions[0].lat, transactions[0].lng], 12);
+    }
+
+    transactions.forEach(function (t) {
+      L.marker([t.lat, t.lng])
+        .addTo(map)
+        .bindPopup(
+          '<strong>' +
+            String(t.merchant).replace(/</g, '&lt;') +
+            '</strong><br>Amount: ₹' +
+            t.amount +
+            '<br>Date: ' +
+            String(t.date).replace(/</g, '&lt;')
+        );
+    });
+  })();
+</script>
+{% endif %} {% endif %} {% endblock %}

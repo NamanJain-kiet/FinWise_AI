@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block title %}Admin Users - FinWise_AI{% endblock %}
+
+{% block content %}
+<div class="card hero-panel mb-3 spft-admin-filters">
+  <div class="card-body">
+  <form method="get" class="row g-2">
+    <div class="col-lg-4">
+      <input class="form-control" type="text" name="q" placeholder="Search name/email" value="{{ q }}">
+    </div>
+    <div class="col-lg-3">
+      {% set ns = namespace(type_label='All types') %}
+      {% if account_type_filter == 'parent' %}{% set ns.type_label = 'Parent' %}{% endif %}
+      {% if account_type_filter == 'child' %}{% set ns.type_label = 'Child' %}{% endif %}
+      {% if account_type_filter == 'individual' %}{% set ns.type_label = 'Personal' %}{% endif %}
+      {% if account_type_filter == 'admin' %}{% set ns.type_label = 'Admin' %}{% endif %}
+      <div class="dropdown spft-custom-select-field w-100" id="admin-users-type-wrap">
+        <button
+          type="button"
+          class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+          id="admin-users-type-btn"
+          data-bs-toggle="dropdown"
+          data-bs-offset="0, 10"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+        >
+          <span id="admin-users-type-label" class="text-truncate text-start flex-grow-1">{{ ns.type_label }}</span>
+        </button>
+        <ul class="dropdown-menu spft-custom-select-menu w-100" role="listbox" aria-labelledby="admin-users-type-btn">
+          <li role="none"><button type="button" class="dropdown-item spft-custom-select-option {% if account_type_filter == 'all' %}active{% endif %}" role="option" data-value="all" data-label="All types" aria-selected="{% if account_type_filter == 'all' %}true{% else %}false{% endif %}">All types</button></li>
+          <li role="none"><button type="button" class="dropdown-item spft-custom-select-option {% if account_type_filter == 'parent' %}active{% endif %}" role="option" data-value="parent" data-label="Parent" aria-selected="{% if account_type_filter == 'parent' %}true{% else %}false{% endif %}">Parent</button></li>
+          <li role="none"><button type="button" class="dropdown-item spft-custom-select-option {% if account_type_filter == 'child' %}active{% endif %}" role="option" data-value="child" data-label="Child" aria-selected="{% if account_type_filter == 'child' %}true{% else %}false{% endif %}">Child</button></li>
+          <li role="none"><button type="button" class="dropdown-item spft-custom-select-option {% if account_type_filter == 'individual' %}active{% endif %}" role="option" data-value="individual" data-label="Personal" aria-selected="{% if account_type_filter == 'individual' %}true{% else %}false{% endif %}">Personal</button></li>
+          <li role="none"><button type="button" class="dropdown-item spft-custom-select-option {% if account_type_filter == 'admin' %}active{% endif %}" role="option" data-value="admin" data-label="Admin" aria-selected="{% if account_type_filter == 'admin' %}true{% else %}false{% endif %}">Admin</button></li>
+        </ul>
+        <input type="hidden" name="type" id="admin-users-type" value="{{ account_type_filter or 'all' }}">
+      </div>
+    </div>
+    <div class="col-lg-3">
+      {% set ns2 = namespace(status_label='All status') %}
+      {% if status_filter == 'active' %}{% set ns2.status_label = 'Active now' %}{% endif %}
+      {% if status_filter == 'inactive' %}{% set ns2.status_label = 'Inactive' %}{% endif %}
+      <div class="dropdown spft-custom-select-field w-100" id="admin-users-status-wrap">
+        <button
+          type="button"
+          class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+          id="admin-users-status-btn"
+          data-bs-toggle="dropdown"
+          data-bs-offset="0, 10"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+        >
+          <span id="admin-users-status-label" class="text-truncate text-start flex-grow-1">{{ ns2.status_label }}</span>
+        </button>
+        <ul class="dropdown-menu spft-custom-select-menu w-100" role="listbox" aria-labelledby="admin-users-status-btn">
+          <li role="none"><button type="button" class="dropdown-item spft-custom-select-option {% if status_filter == 'all' %}active{% endif %}" role="option" data-value="all" data-label="All status" aria-selected="{% if status_filter == 'all' %}true{% else %}false{% endif %}">All status</button></li>
+          <li role="none"><button type="button" class="dropdown-item spft-custom-select-option {% if status_filter == 'active' %}active{% endif %}" role="option" data-value="active" data-label="Active now" aria-selected="{% if status_filter == 'active' %}true{% else %}false{% endif %}">Active now</button></li>
+          <li role="none"><button type="button" class="dropdown-item spft-custom-select-option {% if status_filter == 'inactive' %}active{% endif %}" role="option" data-value="inactive" data-label="Inactive" aria-selected="{% if status_filter == 'inactive' %}true{% else %}false{% endif %}">Inactive</button></li>
+        </ul>
+        <input type="hidden" name="status" id="admin-users-status" value="{{ status_filter or 'all' }}">
+      </div>
+    </div>
+    <div class="col-lg-2 d-grid">
+      <button class="btn btn-primary" type="submit">Apply</button>
+    </div>
+  </form>
+</div>
+</div>
+
+<div class="card hero-panel">
+  <div class="card-body">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle modern-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Account Type</th>
+          <th>Last Active</th>
+          <th>Last Transaction</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in users %}
+          <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.email }}</td>
+            <td>{{ row.role }}</td>
+            <td>{{ row.account_type }}</td>
+            <td>
+              {% if row.last_active_at_display %}
+              <div>{{ row.last_active_at_display }}</div>
+              <small class="text-muted">{{ row.last_active_at_ago or '' }}</small>
+              {% else %}
+              N/A
+              {% endif %}
+            </td>
+            <td>{{ row.last_transaction_at.strftime('%Y-%m-%d %H:%M') if row.last_transaction_at and row.last_transaction_at.strftime else (row.last_transaction_at or 'N/A') }}</td>
+            <td>
+              {% if row.status == 'active' %}
+                <span class="badge text-bg-success">Active Now</span>
+              {% else %}
+                <span class="badge text-bg-secondary">Inactive</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-secondary">No users match current filters.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    function initCustomSelect(wrapId, hiddenId, labelId, btnId) {
+      const wrap = document.getElementById(wrapId);
+      const hidden = document.getElementById(hiddenId);
+      const label = document.getElementById(labelId);
+      const btn = document.getElementById(btnId);
+      if (!wrap || !hidden || !label) return;
+
+      function apply(value) {
+        let nextLabel = null;
+        wrap.querySelectorAll('.spft-custom-select-option').forEach(function (opt) {
+          const on = String(opt.getAttribute('data-value')) === String(value);
+          opt.classList.toggle('active', on);
+          opt.setAttribute('aria-selected', on ? 'true' : 'false');
+          if (on) nextLabel = opt.getAttribute('data-label') || opt.textContent.trim();
+        });
+        label.textContent = nextLabel || label.textContent;
+      }
+
+      wrap.querySelectorAll('.spft-custom-select-option').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          const v = opt.getAttribute('data-value') || '';
+          hidden.value = v;
+          apply(v);
+          if (btn && window.bootstrap && bootstrap.Dropdown) {
+            const inst = bootstrap.Dropdown.getInstance(btn);
+            if (inst) inst.hide();
+          }
+        });
+      });
+
+      apply(hidden.value || '');
+    }
+
+    initCustomSelect('admin-users-type-wrap', 'admin-users-type', 'admin-users-type-label', 'admin-users-type-btn');
+    initCustomSelect('admin-users-status-wrap', 'admin-users-status', 'admin-users-status-label', 'admin-users-status-btn');
+  })();
+</script>
+{% endblock %}

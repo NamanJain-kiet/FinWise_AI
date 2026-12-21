@@ -1,0 +1,111 @@
+/* Profile settings — preview circle (matches navbar language) */
+
+.spft-profile-photo-preview-wrap {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #c4b5fd 0%, #6366f1 50%, #22d3ee 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.spft-profile-photo-preview__img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: var(--bg-secondary, #1e293b);
+}
+
+.spft-profile-photo-preview--empty {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #f8fafc;
+  background: linear-gradient(160deg, #4338ca, #1e1b4b);
+}
+
+.spft-avatar-protected,
+.spft-avatar-protected img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Dark mode: native file input "Browse" was white button + white label (invisible) */
+.dark-theme .spft-profile-file-input.form-control {
+  color: #e2e8f0;
+  background-color: color-mix(in srgb, var(--bg-panel, #0f172a) 92%, transparent);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.dark-theme .spft-profile-file-input::file-selector-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-right: 0.85rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: #f8fafc !important;
+  background: linear-gradient(180deg, #4f46e5 0%, #3730a3 100%);
+  border: 1px solid rgba(165, 180, 252, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark-theme .spft-profile-file-input::file-selector-button:hover {
+  background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%);
+  border-color: rgba(196, 181, 253, 0.65);
+  color: #fff !important;
+}
+
+.dark-theme .spft-profile-file-input::-webkit-file-upload-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-right: 0.85rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: #f8fafc !important;
+  background: linear-gradient(180deg, #4f46e5 0%, #3730a3 100%);
+  border: 1px solid rgba(165, 180, 252, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Profile photo crop modal (Cropper.js) */
+.spft-profile-crop-stage {
+  min-height: 240px;
+  max-height: min(70vh, 520px);
+  background: var(--bg-secondary, #0f172a);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.spft-profile-crop-stage img {
+  display: block;
+  max-width: 100%;
+}
+
+#spftProfileCropModal .cropper-view-box,
+#spftProfileCropModal .cropper-face {
+  border-radius: 50%;
+}
+
+#spftProfileCropModal .cropper-line,
+#spftProfileCropModal .cropper-point {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.dark-theme #spftProfileCropModal .modal-content {
+  background: var(--bg-panel, #1e293b);
+  border-color: var(--border, #334155);
+}

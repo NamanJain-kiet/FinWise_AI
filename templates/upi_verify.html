@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% block title %}Verify UPI - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-5">
+    <div class="card chart-card">
+      <div class="card-body">
+        <h4 class="mb-2">Verify UPI</h4>
+        <p class="text-muted small mb-2">
+          Enter the <strong>6-digit code</strong> sent to <strong>{{ user.email }}</strong>.
+          {% if user.upi_mobile_masked %}
+          The <strong>same code</strong> is sent by SMS to <strong>{{ user.upi_mobile_masked }}</strong> when
+          <code>SMS_PROVIDER</code> (Twilio/MSG91) is set in <code>.env</code>.
+          {% endif %}
+        </p>
+        <p class="small mb-3">Masked UPI: <strong>{{ masked }}</strong></p>
+
+        <div class="mb-3">
+          <label class="form-label" for="upi-otp-input">Verification code</label>
+          <input
+            type="text"
+            id="upi-otp-input"
+            class="form-control form-control-lg text-center tracking-wider"
+            maxlength="6"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="one-time-code"
+            placeholder="000000"
+            style="letter-spacing: 0.4em; font-variant-numeric: tabular-nums;"
+            aria-describedby="verify-status resend-hint"
+          />
+          <div id="verify-status" class="small mt-2" role="status"></div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <button type="button" id="verify-btn" class="btn btn-gradient">Verify now</button>
+          <button type="button" id="resend-btn" class="btn btn-outline-light btn-sm">Resend code</button>
+          <a href="{{ url_for('add_upi') }}" class="btn btn-outline-secondary btn-sm">Back</a>
+        </div>
+        <p id="resend-hint" class="text-muted small mt-3 mb-0">
+          Codes expire in 5 minutes. Resend is limited to once per 60 seconds.
+        </p>
+        {% if otp_expires_iso %}
+        <p id="upi-otp-timer" class="small text-info mt-2 mb-0" data-expires="{{ otp_expires_iso }}"></p>
+        {% endif %}
+
+        <noscript>
+          <hr />
+          <form method="post" action="{{ url_for('verify_upi') }}" class="row g-2">
+            <div class="col-12">
+              <input type="text" name="otp" class="form-control" maxlength="6" required />
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-gradient">Verify (no JavaScript)</button>
+            </div>
+          </form>
+        </noscript>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var input = document.getElementById('upi-otp-input');
+  var statusEl = document.getElementById('verify-status');
+  var verifyBtn = document.getElementById('verify-btn');
+  var resendBtn = document.getElementById('resend-btn');
+  var debounceTimer = null;
+  var busy = false;
+
+  function setStatus(html, cls) {
+    statusEl.className = 'small mt-2 ' + (cls || '');
+    statusEl.innerHTML = html;
+  }
+
+  function verify(otp) {
+    if (busy) return;
+    otp = (otp || '').replace(/\D/g, '');
+    if (otp.length !== 6) {
+      setStatus('Enter all 6 digits.', 'text-warning');
+      return;
+    }
+    busy = true;
+    setStatus('<span class="spinner-border spinner-border-sm me-1"></span> Verifying…', 'text-info');
+    fetch('{{ url_for("api_verify_upi_link_otp") }}', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ otp: otp })
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.j && res.j.ok) {
+          setStatus('Verified! Redirecting…', 'text-success');
+          setTimeout(function () {
+            window.location.href = res.j.redirect || '{{ url_for("upi_payment_page") }}';
+          }, 450);
+        } else {
+          setStatus((res.j && res.j.error) ? res.j.error : 'Verification failed.', 'text-danger');
+        }
+      })
+      .catch(function () {
+        setStatus('Network error. Try again.', 'text-danger');
+      })
+      .finally(function () {
+        busy = false;
+      });
+  }
+
+  input.addEventListener('input', function () {
+    var v = input.value.replace(/\D/g, '');
+    if (v !== input.value) input.value = v;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    if (v.length === 6) {
+      debounceTimer = setTimeout(function () { verify(v); }, 200);
+    } else {
+      setStatus('', '');
+    }
+  });
+
+  verifyBtn.addEventListener('click', function () { verify(input.value); });
+
+  resendBtn.addEventListener('click', function () {
+    resendBtn.disabled = true;
+    setStatus('Sending…', 'text-info');
+    fetch('{{ url_for("api_resend_upi_link_otp") }}', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      credentials: 'same-origin'
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.j && res.j.ok) {
+          setStatus(res.j.message || 'New code sent.', 'text-success');
+          input.value = '';
+          input.focus();
+        } else {
+          var msg = (res.j && res.j.error) ? res.j.error : 'Could not resend.';
+          setStatus(msg, 'text-warning');
+        }
+      })
+      .catch(function () { setStatus('Network error.', 'text-danger'); })
+      .finally(function () {
+        setTimeout(function () { resendBtn.disabled = false; }, 1500);
+      });
+  });
+
+  input.focus();
+
+  var timerP = document.getElementById('upi-otp-timer');
+  if (timerP && timerP.dataset.expires) {
+    var end = Date.parse(timerP.dataset.expires);
+    function runT() {
+      if (isNaN(end)) return;
+      var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      if (s <= 0) {
+        timerP.textContent = 'Code may have expired — use Resend or save UPI again.';
+        return;
+      }
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      timerP.textContent = 'Expires in ' + m + ':' + (r < 10 ? '0' : '') + r;
+      setTimeout(runT, 1000);
+    }
+    runT();
+  }
+})();
+</script>
+{% endblock %}

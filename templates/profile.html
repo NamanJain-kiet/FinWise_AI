@@ -1,0 +1,1045 @@
+{% extends 'base.html' %} {% block title %}Profile - FinWise_AI{% endblock %} {% block
+head_extra %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/profile-avatar.css') }}"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css"
+  crossorigin="anonymous"
+/>
+{% endblock %} {% block
+content %}
+<div class="row justify-content-center" data-rise>
+  <div class="col-12 col-xl-11">
+    <div class="card hero-panel">
+      <div class="card-body">
+        <div class="mb-4">
+          <p class="eyebrow mb-1">User Profile</p>
+          <h2 class="hero-heading">Manage Your Profile</h2>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Profile photo</label>
+            <div
+              class="d-flex flex-column flex-sm-row align-items-start gap-3 mt-1"
+            >
+              <div
+                class="spft-profile-photo-preview-wrap spft-avatar-protected flex-shrink-0"
+                id="spft-profile-photo-wrap"
+                data-server-photo="{% if user.profile_picture %}1{% else %}0{% endif %}"
+              >
+                <img
+                  id="spft-profile-photo-img"
+                  class="spft-profile-photo-preview__img {% if not user.profile_picture %}d-none{% endif %}"
+                  {% if user.profile_picture %}src="{{ url_for('account_avatar') }}"{% endif %}
+                  alt=""
+                  width="96"
+                  height="96"
+                  draggable="false"
+                  loading="lazy"
+                />
+                <div
+                  id="spft-profile-photo-fallback"
+                  class="spft-profile-photo-preview--empty {% if user.profile_picture %}d-none{% endif %}"
+                  aria-hidden="true"
+                >
+                  {{ avatar_initials or '?' }}
+                </div>
+              </div>
+              <div class="flex-grow-1 min-w-0">
+                <input
+                  type="file"
+                  name="profile_picture"
+                  id="spft-profile-file-input"
+                  class="form-control glow spft-profile-file-input visually-hidden"
+                  accept="image/jpeg,image/jpg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                  aria-describedby="profile-photo-hint"
+                />
+                <div class="d-flex flex-wrap gap-2 align-items-center mt-1">
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    id="spft-profile-photo-choose-btn"
+                    aria-label="Choose profile photo"
+                  >
+                    Choose photo
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm"
+                    id="spft-profile-photo-remove-btn"
+                    aria-label="Remove profile photo"
+                  >
+                    Remove photo
+                  </button>
+                  <input
+                    type="checkbox"
+                    class="visually-hidden"
+                    name="remove_profile_picture"
+                    value="1"
+                    id="spft-remove-profile-picture"
+                  />
+                </div>
+                <p id="profile-photo-hint" class="small text-muted mb-0 mt-2">
+                  JPG, PNG, or WebP — up to 2&nbsp;MB. After choosing, you can
+                  <strong>crop and zoom</strong> in the editor, then click
+                  <strong>Save changes</strong> below to apply. Shown only to you
+                  in the app navbar. Direct downloads are disabled; screenshots
+                  cannot be blocked by websites — keep photos you are comfortable
+                  displaying on screen.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              name="full_name"
+              class="form-control glow"
+              value="{{ user.full_name or '' }}"
+              placeholder="Your full name"
+            />
+            <label class="form-label mt-3"
+              >Nickname
+              <span class="text-muted fw-normal">(optional)</span></label
+            >
+            <input
+              type="text"
+              name="nickname"
+              class="form-control glow"
+              value="{{ user.nickname or '' }}"
+              maxlength="64"
+              autocomplete="nickname"
+              placeholder="What should we call you?"
+              aria-describedby="nickname-hint"
+            />
+            <small id="nickname-hint" class="text-muted"
+              >Shown in dashboard and sign-in greetings. Leave blank to use your
+              first name.</small
+            >
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              value="{{ user.email }}"
+              disabled
+            />
+            <small class="text-muted">Email cannot be changed</small>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Age</label>
+            <input
+              type="number"
+              name="age"
+              class="form-control glow"
+              value="{{ user.age or '' }}"
+              placeholder="Your age"
+              min="1"
+              max="120"
+            />
+          </div>
+          <div class="col-md-6">
+            <label
+              class="form-label"
+              id="spft-profile-gender-lbl"
+              for="spft-profile-gender-btn"
+              >Gender (optional)</label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-profile-gender-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-profile-gender-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-profile-gender-lbl"
+                aria-describedby="gender-hint"
+              >
+                <span
+                  id="spft-profile-gender-label"
+                  class="text-truncate text-start flex-grow-1"
+                >
+                  {% if user.gender == 'female' %}Female{% elif user.gender ==
+                  'male' %}Male{% elif user.gender == 'other' %}Other /
+                  non-binary{% else %}Prefer not to say{% endif %}
+                </span>
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-profile-gender-btn"
+              >
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if not user.gender %} active{% endif %}"
+                    role="option"
+                    data-value=""
+                    aria-selected="{{ 'true' if not user.gender else 'false' }}"
+                  >
+                    Prefer not to say
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.gender == 'female' %} active{% endif %}"
+                    role="option"
+                    data-value="female"
+                    aria-selected="{{ 'true' if user.gender == 'female' else 'false' }}"
+                  >
+                    Female
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.gender == 'male' %} active{% endif %}"
+                    role="option"
+                    data-value="male"
+                    aria-selected="{{ 'true' if user.gender == 'male' else 'false' }}"
+                  >
+                    Male
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.gender == 'other' %} active{% endif %}"
+                    role="option"
+                    data-value="other"
+                    aria-selected="{{ 'true' if user.gender == 'other' else 'false' }}"
+                  >
+                    Other / non-binary
+                  </button>
+                </li>
+              </ul>
+              <input
+                type="hidden"
+                name="gender"
+                id="spft-profile-gender"
+                value="{{ user.gender or '' }}"
+              />
+            </div>
+            <small id="gender-hint" class="text-muted"
+              >Used with your nickname to personalize dashboard copy.</small
+            >
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Account Type</label>
+            <input
+              type="text"
+              class="form-control"
+              value="{{ user.account_type.value|title }}"
+              disabled
+            />
+          </div>
+          <div class="col-md-4">
+            <label
+              class="form-label"
+              id="spft-profile-curr-lbl"
+              for="spft-profile-curr-btn"
+              >Preferred Currency</label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-profile-curr-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-profile-curr-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-profile-curr-lbl"
+              >
+                <span
+                  id="spft-profile-curr-label"
+                  class="text-truncate text-start flex-grow-1"
+                >
+                  {% if user.preferred_currency == 'USD' %}USD ($){% elif
+                  user.preferred_currency == 'EUR' %}EUR (€){% elif
+                  user.preferred_currency == 'GBP' %}GBP (£){% else %}INR (₹){%
+                  endif %}
+                </span>
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-profile-curr-btn"
+              >
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if (user.preferred_currency or 'INR') == 'INR' %} active{% endif %}"
+                    role="option"
+                    data-value="INR"
+                    aria-selected="{{ 'true' if (user.preferred_currency or 'INR') == 'INR' else 'false' }}"
+                  >
+                    INR (₹)
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.preferred_currency == 'USD' %} active{% endif %}"
+                    role="option"
+                    data-value="USD"
+                    aria-selected="{{ 'true' if user.preferred_currency == 'USD' else 'false' }}"
+                  >
+                    USD ($)
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.preferred_currency == 'EUR' %} active{% endif %}"
+                    role="option"
+                    data-value="EUR"
+                    aria-selected="{{ 'true' if user.preferred_currency == 'EUR' else 'false' }}"
+                  >
+                    EUR (€)
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.preferred_currency == 'GBP' %} active{% endif %}"
+                    role="option"
+                    data-value="GBP"
+                    aria-selected="{{ 'true' if user.preferred_currency == 'GBP' else 'false' }}"
+                  >
+                    GBP (£)
+                  </button>
+                </li>
+              </ul>
+              <input
+                type="hidden"
+                name="preferred_currency"
+                id="spft-profile-curr"
+                value="{{ user.preferred_currency or 'INR' }}"
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label
+              class="form-label"
+              id="spft-profile-theme-lbl"
+              for="spft-profile-theme-btn"
+              >Theme Mode</label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-profile-theme-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-profile-theme-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-profile-theme-lbl"
+              >
+                <span
+                  id="spft-profile-theme-label"
+                  class="text-truncate text-start flex-grow-1"
+                  >{{ 'Dark' if user.theme_mode == 'dark' else 'Light' }}</span
+                >
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-profile-theme-btn"
+              >
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if (user.theme_mode or 'light') != 'dark' %} active{% endif %}"
+                    role="option"
+                    data-value="light"
+                    aria-selected="{{ 'true' if (user.theme_mode or 'light') != 'dark' else 'false' }}"
+                  >
+                    Light
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.theme_mode == 'dark' %} active{% endif %}"
+                    role="option"
+                    data-value="dark"
+                    aria-selected="{{ 'true' if user.theme_mode == 'dark' else 'false' }}"
+                  >
+                    Dark
+                  </button>
+                </li>
+              </ul>
+              <input
+                type="hidden"
+                name="theme_mode"
+                id="spft-profile-theme"
+                value="{{ user.theme_mode or 'light' }}"
+              />
+            </div>
+            <small class="text-muted"
+              >Saved to your account. The navbar toggle syncs with this.</small
+            >
+          </div>
+          <div class="col-md-4">
+            <label
+              class="form-label"
+              id="spft-profile-lang-lbl"
+              for="spft-profile-lang-btn"
+              >Language</label
+            >
+            <div
+              class="dropdown spft-custom-select-field w-100"
+              id="spft-profile-lang-wrap"
+            >
+              <button
+                type="button"
+                class="spft-custom-select-toggle dropdown-toggle glow w-100 d-flex align-items-center justify-content-between gap-2"
+                id="spft-profile-lang-btn"
+                data-bs-toggle="dropdown"
+                data-bs-offset="0, 10"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-labelledby="spft-profile-lang-lbl"
+              >
+                <span
+                  id="spft-profile-lang-label"
+                  class="text-truncate text-start flex-grow-1"
+                >
+                  {% if user.language == 'hi' %}Hindi{% elif user.language ==
+                  'es' %}Spanish{% else %}English{% endif %}
+                </span>
+              </button>
+              <ul
+                class="dropdown-menu spft-custom-select-menu w-100"
+                role="listbox"
+                aria-labelledby="spft-profile-lang-btn"
+              >
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if (user.language or 'en') == 'en' %} active{% endif %}"
+                    role="option"
+                    data-value="en"
+                    aria-selected="{{ 'true' if (user.language or 'en') == 'en' else 'false' }}"
+                  >
+                    English
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.language == 'hi' %} active{% endif %}"
+                    role="option"
+                    data-value="hi"
+                    aria-selected="{{ 'true' if user.language == 'hi' else 'false' }}"
+                  >
+                    Hindi
+                  </button>
+                </li>
+                <li role="none">
+                  <button
+                    type="button"
+                    class="dropdown-item spft-custom-select-option{% if user.language == 'es' %} active{% endif %}"
+                    role="option"
+                    data-value="es"
+                    aria-selected="{{ 'true' if user.language == 'es' else 'false' }}"
+                  >
+                    Spanish
+                  </button>
+                </li>
+              </ul>
+              <input
+                type="hidden"
+                name="language"
+                id="spft-profile-lang"
+                value="{{ user.language or 'en' }}"
+              />
+            </div>
+          </div>
+          <div class="col-12">
+            <div
+              class="card mt-1"
+              style="
+                background: var(--bg-secondary);
+                border: 1px solid var(--border);
+              "
+            >
+              <div class="card-body">
+                <h5 class="mb-2">Interface style</h5>
+                <p class="small text-muted mb-3">
+                  Extra palettes (stored on this device). Pair with light or
+                  dark above.
+                </p>
+                <div
+                  class="row g-2"
+                  id="spft-ui-variant-panel"
+                  role="radiogroup"
+                  aria-label="Interface color palette"
+                >
+                  <div class="col-6 col-md-3">
+                    <label class="spft-variant-tile w-100 mb-0">
+                      <input
+                        type="radio"
+                        name="spft_ui_variant"
+                        value="fintech"
+                        class="visually-hidden"
+                      />
+                      <span class="spft-variant-tile-inner">FinTech</span>
+                    </label>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="spft-variant-tile w-100 mb-0">
+                      <input
+                        type="radio"
+                        name="spft_ui_variant"
+                        value="pastel"
+                        class="visually-hidden"
+                      />
+                      <span class="spft-variant-tile-inner">Soft pastel</span>
+                    </label>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="spft-variant-tile w-100 mb-0">
+                      <input
+                        type="radio"
+                        name="spft_ui_variant"
+                        value="high-contrast"
+                        class="visually-hidden"
+                      />
+                      <span class="spft-variant-tile-inner">High contrast</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div
+              class="card mt-3"
+              style="
+                background: var(--bg-secondary);
+                border: 1px solid var(--border);
+              "
+            >
+              <div class="card-body">
+                <h5 class="mb-2">Security</h5>
+                <p class="small text-muted mb-3">
+                  Two-factor login uses
+                  <strong>Google Authenticator</strong> (TOTP) with optional
+                  <strong>email OTP</strong> backup. {% if
+                  user.two_factor_enabled %}
+                  <span class="text-success d-block mt-1"
+                    >Status: <strong>enabled</strong></span
+                  >
+                  {% else %}
+                  <span class="text-warning d-block mt-1"
+                    >Status: <strong>not enabled</strong></span
+                  >
+                  {% endif %}
+                </p>
+                <a
+                  href="{{ url_for('security_2fa') }}"
+                  class="btn btn-gradient btn-sm"
+                  >Manage two-factor authentication</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-gradient">
+                Save Changes
+              </button>
+              <a href="/dashboard" class="btn btn-outline-light">Cancel</a>
+            </div>
+          </div>
+        </form>
+        {% if switchable_profiles and switchable_profiles|length > 0 %}
+        <div
+          class="card mt-4"
+          style="
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+          "
+        >
+          <div class="card-body">
+            <h5 class="mb-2">Switch Account</h5>
+            <p class="small text-muted mb-3">
+              Linked profiles found for this email. Switch instantly between
+              your account types.
+            </p>
+            <div class="d-flex flex-column gap-2">
+              {% for p in switchable_profiles %}
+              <form
+                method="post"
+                action="{{ url_for('switch_linked_account', target_user_id=p.id) }}"
+                class="d-flex flex-wrap align-items-center justify-content-between gap-2"
+              >
+                <div>
+                  <div class="fw-semibold">{{ p.full_name or p.email }}</div>
+                  <div class="small text-muted">
+                    {{ p.account_type.value|title }} account · {{ p.email }}
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-outline-light btn-sm">
+                  Switch to {{ p.account_type.value|title }}
+                </button>
+              </form>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% endif %}
+        <div
+          class="card mt-4"
+          style="
+            background: color-mix(
+              in srgb,
+              var(--bg-secondary) 85%,
+              #b91c1c 15%
+            );
+            border: 1px solid
+              color-mix(in srgb, var(--danger, #ef4444) 40%, var(--border));
+          "
+        >
+          <div class="card-body">
+            <h5 class="mb-2 text-danger">Delete Account</h5>
+            <p class="small text-muted mb-3">
+              This permanently removes this specific account from FinWise_AI. This
+              action cannot be undone. You can register again later using the
+              same email.
+            </p>
+            <form
+              method="post"
+              action="{{ url_for('delete_account') }}"
+              class="row g-2"
+              onsubmit="
+                return confirm(
+                  'Delete this account permanently? This cannot be undone.',
+                );
+              "
+            >
+              <div class="col-md-8">
+                <input
+                  type="password"
+                  name="delete_account_password"
+                  class="form-control glow"
+                  placeholder="Enter your current password"
+                  required
+                />
+              </div>
+              <div class="col-md-4 d-grid">
+                <button type="submit" class="btn btn-danger">
+                  Delete Account
+                </button>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value="1"
+                    id="delete-account-confirm"
+                    name="delete_account_confirm"
+                    required
+                  />
+                  <label
+                    class="form-check-label small"
+                    for="delete-account-confirm"
+                  >
+                    I understand this account will be permanently deleted.
+                  </label>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="spftProfileCropModal"
+  tabindex="-1"
+  aria-labelledby="spftProfileCropModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5 mb-0" id="spftProfileCropModalLabel">
+          Adjust profile photo
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-muted mb-2">
+          Drag to move the photo, use the scroll wheel or pinch to zoom, then
+          apply.
+        </p>
+        <div class="spft-profile-crop-stage">
+          <img id="spft-profile-crop-img" src="" alt="" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          data-bs-dismiss="modal"
+        >
+          Cancel
+        </button>
+        <button type="button" class="btn btn-gradient" id="spft-profile-crop-apply">
+          Use this photo
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script
+  src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"
+  crossorigin="anonymous"
+></script>
+<script>
+  (function () {
+    var wrap = document.getElementById("spft-profile-gender-wrap");
+    var hidden = document.getElementById("spft-profile-gender");
+    var labelEl = document.getElementById("spft-profile-gender-label");
+    var toggleBtn = document.getElementById("spft-profile-gender-btn");
+    var labels = {
+      "": "Prefer not to say",
+      female: "Female",
+      male: "Male",
+      other: "Other / non-binary",
+    };
+    function applyUi(value) {
+      var key = value === undefined || value === null ? "" : String(value);
+      if (labelEl)
+        labelEl.textContent = Object.prototype.hasOwnProperty.call(labels, key)
+          ? labels[key]
+          : labels[""];
+      if (!wrap) return;
+      wrap.querySelectorAll(".spft-custom-select-option").forEach(function (b) {
+        var v = b.getAttribute("data-value");
+        if (v === null) v = "";
+        var on = v === key;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    function setValue(value) {
+      var key = value === undefined || value === null ? "" : String(value);
+      if (!hidden) return;
+      hidden.value = key;
+      applyUi(key);
+      if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+        var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+        if (inst) inst.hide();
+      }
+    }
+    if (wrap && hidden) {
+      wrap
+        .querySelectorAll(".spft-custom-select-option")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var raw = this.getAttribute("data-value");
+            setValue(raw === null ? "" : raw);
+          });
+        });
+      applyUi(hidden.value);
+    }
+  })();
+  (function () {
+    function bindPrefs(wrapId, hiddenId, labelId, toggleId, valid, fallback) {
+      var wrap = document.getElementById(wrapId);
+      var hidden = document.getElementById(hiddenId);
+      var labelEl = document.getElementById(labelId);
+      var toggleBtn = document.getElementById(toggleId);
+      function applyUi(val) {
+        var v = val == null ? "" : String(val);
+        if (!wrap || !labelEl) return;
+        var done = false;
+        wrap
+          .querySelectorAll(".spft-custom-select-option")
+          .forEach(function (b) {
+            var dv = b.getAttribute("data-value");
+            var on = String(dv) === v;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+            if (on && !done) {
+              labelEl.textContent = (b.textContent || "").trim();
+              done = true;
+            }
+          });
+        if (!done) {
+          hidden.value = fallback;
+          applyUi(fallback);
+        }
+      }
+      function setValue(raw) {
+        if (!hidden) return;
+        var v = raw == null ? "" : String(raw);
+        if (valid.indexOf(v) === -1) v = fallback;
+        hidden.value = v;
+        applyUi(v);
+        if (toggleBtn && window.bootstrap && bootstrap.Dropdown) {
+          var inst = bootstrap.Dropdown.getInstance(toggleBtn);
+          if (inst) inst.hide();
+        }
+      }
+      if (!wrap || !hidden) return;
+      wrap
+        .querySelectorAll(".spft-custom-select-option")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setValue(this.getAttribute("data-value"));
+          });
+        });
+      applyUi(hidden.value);
+    }
+    bindPrefs(
+      "spft-profile-curr-wrap",
+      "spft-profile-curr",
+      "spft-profile-curr-label",
+      "spft-profile-curr-btn",
+      ["INR", "USD", "EUR", "GBP"],
+      "INR",
+    );
+    bindPrefs(
+      "spft-profile-theme-wrap",
+      "spft-profile-theme",
+      "spft-profile-theme-label",
+      "spft-profile-theme-btn",
+      ["light", "dark"],
+      "light",
+    );
+    bindPrefs(
+      "spft-profile-lang-wrap",
+      "spft-profile-lang",
+      "spft-profile-lang-label",
+      "spft-profile-lang-btn",
+      ["en", "hi", "es"],
+      "en",
+    );
+  })();
+  (function () {
+    var input = document.getElementById("spft-profile-file-input");
+    var img = document.getElementById("spft-profile-photo-img");
+    var fallback = document.getElementById("spft-profile-photo-fallback");
+    var wrap = document.getElementById("spft-profile-photo-wrap");
+    var removeCb = document.getElementById("spft-remove-profile-picture");
+    var chooseBtn = document.getElementById("spft-profile-photo-choose-btn");
+    var removeBtn = document.getElementById("spft-profile-photo-remove-btn");
+    var cropImg = document.getElementById("spft-profile-crop-img");
+    var cropModalEl = document.getElementById("spftProfileCropModal");
+    var cropApplyBtn = document.getElementById("spft-profile-crop-apply");
+    var previewUrl = null;
+    var cropObjectUrl = null;
+    var cropperInstance = null;
+
+    function revokePreview() {
+      if (previewUrl) {
+        try {
+          URL.revokeObjectURL(previewUrl);
+        } catch (e) {}
+        previewUrl = null;
+      }
+    }
+
+    function destroyCropper() {
+      if (cropperInstance) {
+        try {
+          cropperInstance.destroy();
+        } catch (e) {}
+        cropperInstance = null;
+      }
+    }
+
+    function revokeCropSource() {
+      if (cropObjectUrl) {
+        try {
+          URL.revokeObjectURL(cropObjectUrl);
+        } catch (e) {}
+        cropObjectUrl = null;
+      }
+      if (cropImg) cropImg.removeAttribute("src");
+    }
+
+    function showFallback() {
+      if (img) {
+        img.classList.add("d-none");
+        img.removeAttribute("src");
+      }
+      if (fallback) fallback.classList.remove("d-none");
+    }
+
+    function showBlobPreview(url) {
+      if (!img) return;
+      revokePreview();
+      previewUrl = url;
+      img.src = url;
+      img.classList.remove("d-none");
+      if (fallback) fallback.classList.add("d-none");
+    }
+
+    function restoreServerPhotoIfAny() {
+      if (!wrap || wrap.getAttribute("data-server-photo") !== "1" || !img) return;
+      var orig = img.dataset.origSrc;
+      if (orig) {
+        img.src = orig;
+        img.classList.remove("d-none");
+        if (fallback) fallback.classList.add("d-none");
+      }
+    }
+
+    function setFileInputFromBlob(blob) {
+      if (!input || !blob) return;
+      try {
+        var dt = new DataTransfer();
+        dt.items.add(new File([blob], "profile.jpg", { type: "image/jpeg" }));
+        input.files = dt.files;
+      } catch (e) {}
+    }
+
+    function openCropModal(file) {
+      if (!cropImg || !cropModalEl || !file) return;
+      if (typeof Cropper === "undefined") {
+        try {
+          var dt0 = new DataTransfer();
+          dt0.items.add(file);
+          input.files = dt0.files;
+          showBlobPreview(URL.createObjectURL(file));
+        } catch (e) {}
+        return;
+      }
+      revokeCropSource();
+      cropObjectUrl = URL.createObjectURL(file);
+      cropImg.src = cropObjectUrl;
+      if (window.bootstrap && bootstrap.Modal) {
+        bootstrap.Modal.getOrCreateInstance(cropModalEl).show();
+      }
+    }
+
+    if (img && img.getAttribute("src")) {
+      img.dataset.origSrc = img.getAttribute("src");
+    }
+
+    if (cropModalEl) {
+      cropModalEl.addEventListener("shown.bs.modal", function () {
+        destroyCropper();
+        if (!cropImg || !cropImg.getAttribute("src")) return;
+        if (typeof Cropper === "undefined") return;
+        cropperInstance = new Cropper(cropImg, {
+          aspectRatio: 1,
+          viewMode: 1,
+          dragMode: "move",
+          autoCropArea: 0.88,
+          responsive: true,
+          background: false,
+          movable: true,
+          zoomable: true,
+          zoomOnTouch: true,
+          zoomOnWheel: true,
+          wheelZoomRatio: 0.12,
+        });
+      });
+      cropModalEl.addEventListener("hidden.bs.modal", function () {
+        destroyCropper();
+        revokeCropSource();
+      });
+    }
+
+    if (cropApplyBtn && cropModalEl) {
+      cropApplyBtn.addEventListener("click", function () {
+        if (!cropperInstance) return;
+        var canvas = cropperInstance.getCroppedCanvas({
+          width: 512,
+          height: 512,
+          imageSmoothingEnabled: true,
+          imageSmoothingQuality: "high",
+        });
+        if (!canvas) return;
+        canvas.toBlob(
+          function (blob) {
+            if (!blob) return;
+            if (removeCb) removeCb.checked = false;
+            setFileInputFromBlob(blob);
+            try {
+              showBlobPreview(URL.createObjectURL(blob));
+            } catch (e) {}
+            if (window.bootstrap && bootstrap.Modal) {
+              var m = bootstrap.Modal.getInstance(cropModalEl);
+              if (m) m.hide();
+            }
+          },
+          "image/jpeg",
+          0.92,
+        );
+      });
+    }
+
+    if (input) {
+      input.addEventListener("change", function () {
+        var f = input.files && input.files[0];
+        if (removeCb) removeCb.checked = false;
+        if (!f) {
+          revokePreview();
+          if (wrap && wrap.getAttribute("data-server-photo") === "1") {
+            restoreServerPhotoIfAny();
+          } else {
+            showFallback();
+          }
+          return;
+        }
+        input.value = "";
+        openCropModal(f);
+      });
+    }
+
+    if (chooseBtn && input) {
+      chooseBtn.addEventListener("click", function () {
+        input.click();
+      });
+    }
+
+    if (removeBtn) {
+      removeBtn.addEventListener("click", function () {
+        if (removeCb) removeCb.checked = true;
+        if (input) input.value = "";
+        revokePreview();
+        showFallback();
+        destroyCropper();
+        revokeCropSource();
+      });
+    }
+  })();
+</script>
+{% endblock %}

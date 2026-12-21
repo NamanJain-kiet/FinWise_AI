@@ -1,0 +1,670 @@
+{% extends 'base.html' %} {% block title %}Customer Support - FinWise_AI{% endblock %}
+{% block head_extra %}
+<link rel="stylesheet" href="/static/css/public-pages.css" />
+{% endblock %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 spft-support-page">
+    {% set intro_eyebrow = "We're here to help" %}
+    {% set intro_title = "Customer Support" %}
+    {% set intro_lead = "This page mirrors what FinWise_AI does in the product: personal finance, multi-bank accounts, UPI-style pay and receive, parent–child approvals, budgets and goals, Report download (flexible HTML transaction reports by month, year, or custom dates, with Copy visible as TSV), and in-app help. Use the shortcuts below while you are signed in, and send product ideas or bugs through Feedback so the team can track every submission." %}
+    {% include 'partials/spft_page_intro.html' %}
+
+    <div class="row g-4 mb-4">
+      <div class="col-lg-5" data-rise>
+        <div
+          class="card h-100 border-0 shadow-sm"
+          style="
+            background: var(--bg-panel);
+            border: 1px solid var(--border-strong) !important;
+          "
+        >
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-3" style="color: var(--text-heading)">
+              Contact the team
+            </h2>
+            <ul class="list-unstyled mb-4 d-flex flex-column gap-3">
+              <li class="d-flex gap-2 align-items-start">
+                <span aria-hidden="true">📧</span>
+                <div>
+                  <div class="small text-muted text-uppercase fw-bold">
+                    Email
+                  </div>
+                  <a href="mailto:support@spft.in" class="spft-auth-inline-link"
+                    >support@spft.in</a
+                  >
+                  <div class="small text-muted mt-1">
+                    Best for account access, billing questions, and anything you
+                    cannot resolve in the app.
+                  </div>
+                </div>
+              </li>
+              <li class="d-flex gap-2 align-items-start">
+                <span aria-hidden="true">📞</span>
+                <div>
+                  <div class="small text-muted text-uppercase fw-bold">
+                    Phone
+                  </div>
+                  <a href="tel:+919000000000" class="spft-auth-inline-link"
+                    >+91-90000-00000</a
+                  >
+                  <div class="small text-muted mt-1">
+                    Mon–Sat, 10:00–18:00 IST.
+                  </div>
+                </div>
+              </li>
+              <li class="d-flex gap-2 align-items-start">
+                <span aria-hidden="true">✍️</span>
+                <div>
+                  <div class="small text-muted text-uppercase fw-bold">
+                    Product feedback
+                  </div>
+                  <a
+                    href="{{ url_for('feedback') }}"
+                    class="spft-auth-inline-link"
+                    >Open Feedback form</a
+                  >
+                  <div class="small text-muted mt-1">
+                    Star rating plus a short message; goes straight to the product
+                    team.
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <p
+              class="small text-muted mb-0 border-top pt-3"
+              style="border-color: var(--border) !important"
+            >
+              <strong>Security-sensitive issues</strong> (e.g. suspected account
+              compromise): email with subject “Security” and mention whether 2FA
+              is enabled — we’ll point you to {% if session.get('user_id') %}
+              <a
+                href="{{ url_for('security_2fa') }}"
+                class="spft-auth-inline-link"
+                >Security &amp; 2FA</a
+              >. {% else %} <strong>Profile → Security &amp; 2FA</strong> after
+              you sign in. {% endif %}
+            </p>
+
+            <div
+              class="spft-support-contact-extra border-top mt-3 pt-3"
+              style="border-color: var(--border) !important"
+            >
+              <h3 class="h6 fw-bold mb-2" style="color: var(--text-heading)">
+                How we handle support
+              </h3>
+              <ul
+                class="small text-muted mb-3 mb-lg-4 ps-3"
+                style="line-height: 1.55"
+              >
+                <li class="mb-2">
+                  <strong class="text-body">Reproducible bug reports</strong> — In
+                  email or Feedback, include the screen you were on, what you
+                  tried, what happened instead, and your browser. Screenshots
+                  shorten the loop when layout or errors look wrong.
+                </li>
+                <li class="mb-2">
+                  <strong class="text-body">Households &amp; teams</strong> —
+                  Ask about parent/child access, approvals, or multiple users on
+                  one device. We answer account and policy questions here so the
+                  in-app screens stay focused on day-to-day money tasks.
+                </li>
+                <li class="mb-2">
+                  <strong class="text-body">Priority routing</strong> — General
+                  questions use the addresses above; possible account compromise
+                  follows the Security line in the note above so it reaches the
+                  right checklist first.
+                </li>
+                <li class="mb-0">
+                  <strong class="text-body">Browser &amp; extensions</strong> —
+                  FinWise_AI expects a current Chromium, Firefox, or Safari build.
+                  Strict blockers or privacy extensions sometimes interfere with
+                  notifications or maps—mention them if behaviour differs between
+                  machines.
+                </li>
+              </ul>
+
+              <div class="spft-support-contact-sla p-3 rounded-3 small">
+                <p class="fw-semibold mb-1" style="color: var(--text-heading)">
+                  Response times
+                </p>
+                <p class="text-muted mb-2 mb-md-3">
+                  Email usually gets a first reply within
+                  <strong>1–2 business days</strong> during the listed hours. If
+                  several people share one household on FinWise_AI, say so in the subject
+                  line—we route those threads with the right context.
+                </p>
+                <p class="text-muted mb-0">
+                  <strong class="text-body">Quick fix:</strong> if something looks
+                  wrong after an update, hard-refresh the page (Ctrl+F5 on Windows /
+                  Linux, Cmd+Shift+R on Mac). Clear site data only when you understand
+                  it will sign you out and remove locally stored preferences.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-rise>
+        <div class="card h-100 border-0 shadow-sm spft-support-services-card">
+          <div class="card-body p-4">
+            <h2 class="h5 fw-bold mb-2" style="color: var(--text-heading)">
+              Services built into FinWise_AI
+            </h2>
+            <p class="small text-muted mb-4">
+              These are the same tools described on About FinWise_AI—available in your
+              browser once you sign in, without a separate support portal.
+            </p>
+            <ul class="list-unstyled mb-0 spft-support-service-list">
+              <li class="spft-support-service-item">
+                <span class="spft-support-service-item__ico" aria-hidden="true"
+                  >🔔</span
+                >
+                <div>
+                  <strong class="d-block text-body small"
+                    >Activity &amp; notifications</strong
+                  >
+                  <span class="small text-muted"
+                    >The bell menu lists payments, approvals, and family events as
+                    they change so you are not guessing whether a transfer
+                    completed.</span
+                  >
+                </div>
+              </li>
+              <li class="spft-support-service-item">
+                <span class="spft-support-service-item__ico" aria-hidden="true"
+                  >✨</span
+                >
+                <div>
+                  <strong class="d-block text-body small"
+                    >FinWise_AI Assistant</strong
+                  >
+                  <span class="small text-muted"
+                    >From the <strong>+</strong> menu: open the assistant to ask about
+                    spending, budgets, Report download, or UPI history in plain language.</span
+                  >
+                </div>
+              </li>
+              <li class="spft-support-service-item">
+                <span class="spft-support-service-item__ico" aria-hidden="true"
+                  >🎤</span
+                >
+                <div>
+                  <strong class="d-block text-body small"
+                    >Voice shortcuts</strong
+                  >
+                  <span class="small text-muted"
+                    >On the dashboard, the voice control uses your browser’s
+                    speech recognition (where supported) and routes into the
+                    same assistant flow.</span
+                  >
+                </div>
+              </li>
+              <li class="spft-support-service-item">
+                <span class="spft-support-service-item__ico" aria-hidden="true"
+                  >📥</span
+                >
+                <div>
+                  <strong class="d-block text-body small"
+                    >Data portability</strong
+                  >
+                  <span class="small text-muted"
+                    ><strong>Report download</strong> (same book-date rules as the dashboard) lets you choose a
+                    calendar month, a full IST calendar year, or inclusive custom dates, then download a self-contained HTML sheet with summaries, sortable headers, smart filter, theme and zoom controls, frozen # / Date / Amount columns, row detail, and <strong>Copy visible (TSV)</strong> for spreadsheets.
+                    <strong>Map</strong> plots geo-tagged spends when you saved a
+                    location on an entry.</span
+                  >
+                </div>
+              </li>
+              <li class="spft-support-service-item">
+                <span class="spft-support-service-item__ico" aria-hidden="true"
+                  >💳</span
+                >
+                <div>
+                  <strong class="d-block text-body small"
+                    >UPI &amp; banks</strong
+                  >
+                  <span class="small text-muted"
+                    ><strong>Link UPI</strong> to verify your profile VPA and mobile;
+                    <strong>Pay via UPI</strong> for PIN- or OTP-style checkout from a
+                    linked account; <strong>Bank accounts</strong> for IFSC, balances,
+                    and per-account <strong>@spft</strong> addresses;
+                    <strong>UPI history</strong> lists what you sent and received inside
+                    FinWise_AI. Keep your bank’s official app for anything the bank still
+                    needs to confirm on their side.</span
+                  >
+                </div>
+              </li>
+              <li class="spft-support-service-item">
+                <span class="spft-support-service-item__ico" aria-hidden="true"
+                  >✅</span
+                >
+                <div>
+                  <strong class="d-block text-body small"
+                    >Family governance</strong
+                  >
+                  <span class="small text-muted"
+                    >Parents review child requests on <strong>Approvals</strong>; child
+                    spend stays on the parent’s <strong>primary</strong> linked bank so
+                    limits stay predictable, with the same UPI identity the family
+                    already linked. <strong>Individual (18+)</strong> accounts skip that workflow and keep a full personal ledger, charts, and Report download for their own data only.</span
+                  >
+                </div>
+              </li>
+              <li class="spft-support-service-item">
+                <span class="spft-support-service-item__ico" aria-hidden="true"
+                  >📈</span
+                >
+                <div>
+                  <strong class="d-block text-body small"
+                    >Budget-aware insights</strong
+                  >
+                  <span class="small text-muted"
+                    >Set a <strong>monthly budget</strong> from your profile or when you
+                    register. The dashboard surfaces <strong>Smart insight</strong>
+                    cards as you pass 60%, 80%, and 95% of that cap, nudges your top spend
+                    category, and works alongside <strong>Saving goals</strong> reminders
+                    so the month stays on track.</span
+                  >
+                </div>
+              </li>
+              <li class="spft-support-service-item">
+                <span class="spft-support-service-item__ico" aria-hidden="true"
+                  >📉</span
+                >
+                <div>
+                  <strong class="d-block text-body small"
+                    >Ledger-backed charts</strong
+                  >
+                  <span class="small text-muted"
+                    >Expense totals roll up into <strong>category</strong> and
+                    <strong>daily</strong> charts on the dashboard—the same
+                    transactions that feed Report download and month filters, so what you
+                    see on the chart is what you already entered.</span
+                  >
+                </div>
+              </li>
+            </ul>
+            <div class="mt-4 p-3 rounded-3 spft-support-chat-teaser border-0">
+              <p
+                class="small mb-2 fw-semibold"
+                style="color: var(--text-heading)"
+              >
+                Human live chat
+              </p>
+              <p class="small text-muted mb-2">
+                One-to-one chat with agents is <strong>planned</strong>. Until
+                then, email, phone, or the Feedback form above are the right
+                channels.
+              </p>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary disabled w-100"
+                disabled
+                aria-disabled="true"
+              >
+                Chat with Support (coming soon)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mb-4" data-rise aria-label="Self-service shortcuts">
+      <h2 class="h5 fw-bold mb-3" style="color: var(--text-heading)">
+        Self-service shortcuts
+      </h2>
+      <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3">
+          <a
+            href="{{ url_for('feedback') }}"
+            class="text-decoration-none spft-support-shortcut h-100 d-block p-3 rounded-3 border"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+              color: inherit;
+            "
+          >
+            <span class="d-block fs-4 mb-1" aria-hidden="true">📝</span>
+            <span
+              class="small fw-bold d-block"
+              style="color: var(--text-heading)"
+              >Feedback</span
+            >
+            <span class="small text-muted">Ideas &amp; bugs</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <a
+            href="{{ url_for('about') }}"
+            class="text-decoration-none spft-support-shortcut h-100 d-block p-3 rounded-3 border"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+              color: inherit;
+            "
+          >
+            <span class="d-block fs-4 mb-1" aria-hidden="true">ℹ️</span>
+            <span
+              class="small fw-bold d-block"
+              style="color: var(--text-heading)"
+              >About FinWise_AI</span
+            >
+            <span class="small text-muted">Product overview</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <a
+            href="{{ url_for('download') }}"
+            class="text-decoration-none spft-support-shortcut h-100 d-block p-3 rounded-3 border"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+              color: inherit;
+            "
+          >
+            <span class="d-block fs-4 mb-1" aria-hidden="true">📲</span>
+            <span
+              class="small fw-bold d-block"
+              style="color: var(--text-heading)"
+              >Download</span
+            >
+            <span class="small text-muted">Mobile preview</span>
+          </a>
+        </div>
+        {% if session.get('user_id') %}
+        <div class="col-6 col-md-4 col-lg-3">
+          <a
+            href="{{ url_for('profile') }}"
+            class="text-decoration-none spft-support-shortcut h-100 d-block p-3 rounded-3 border"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+              color: inherit;
+            "
+          >
+            <span class="d-block fs-4 mb-1" aria-hidden="true">👤</span>
+            <span
+              class="small fw-bold d-block"
+              style="color: var(--text-heading)"
+              >Profile</span
+            >
+            <span class="small text-muted">Password, 2FA &amp; theme</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <a
+            href="{{ url_for('approvals') }}"
+            class="text-decoration-none spft-support-shortcut h-100 d-block p-3 rounded-3 border"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+              color: inherit;
+            "
+          >
+            <span class="d-block fs-4 mb-1" aria-hidden="true">📋</span>
+            <span
+              class="small fw-bold d-block"
+              style="color: var(--text-heading)"
+              >Approvals</span
+            >
+            <span class="small text-muted">Parent / child</span>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <a
+            href="{{ url_for('transaction_report_options') }}"
+            class="text-decoration-none spft-support-shortcut h-100 d-block p-3 rounded-3 border"
+            style="
+              border-color: var(--border-strong) !important;
+              background: var(--bg-panel);
+              color: inherit;
+            "
+          >
+            <span class="d-block fs-4 mb-1" aria-hidden="true">📊</span>
+            <span
+              class="small fw-bold d-block"
+              style="color: var(--text-heading)"
+              >Report download</span
+            >
+            <span class="small text-muted">Month, year, or custom dates · HTML + TSV copy</span>
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <div class="col-12 spft-public-section px-0 mb-2" id="faq" data-rise>
+      <div
+        class="card border-0 shadow-sm"
+        style="
+          background: var(--bg-panel);
+          border: 1px solid var(--border-strong) !important;
+        "
+      >
+        <div class="card-body p-4">
+          <h2 class="h5 fw-bold mb-3" style="color: var(--text-heading)">
+            FAQ
+          </h2>
+          <div class="accordion accordion-flush spft-about-faq" id="supportFaq">
+            <div
+              class="accordion-item border rounded-3 mb-2 overflow-hidden"
+              style="border-color: var(--border-strong) !important; background: var(--bg-panel)"
+            >
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq1"
+                  aria-expanded="false"
+                  aria-controls="faq1"
+                >
+                  How do I add a transaction?
+                </button>
+              </h3>
+              <div
+                id="faq1"
+                class="accordion-collapse collapse"
+                data-bs-parent="#supportFaq"
+              >
+                <div class="accordion-body text-muted small" style="line-height: 1.65">
+                  Sign in → <strong>Dashboard</strong> → use the
+                  add-income/expense card, or the floating
+                  <strong>+</strong> button on mobile →
+                  <strong>Add expense</strong>. Pick category, amount, currency,
+                  and date, then submit. Parents can log household spends;
+                  children may need approval for large items depending on your
+                  rules. <strong>Individual (18+)</strong> accounts use the personal dashboard without child limits or the family approvals queue.
+                </div>
+              </div>
+            </div>
+            <div
+              class="accordion-item border rounded-3 mb-2 overflow-hidden"
+              style="border-color: var(--border-strong) !important; background: var(--bg-panel)"
+            >
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq2"
+                  aria-expanded="false"
+                  aria-controls="faq2"
+                >
+                  How do I link a bank account?
+                </button>
+              </h3>
+              <div
+                id="faq2"
+                class="accordion-collapse collapse"
+                data-bs-parent="#supportFaq"
+              >
+                <div class="accordion-body text-muted small" style="line-height: 1.65">
+                  Go to <strong>Bank accounts</strong> →
+                  <strong>Add account</strong>. Pick a bank from the Indian catalog,
+                  complete IFSC and holder details, optionally add the UPI-linked mobile
+                  for that account, and save. Sensitive fields stay encrypted; masked
+                  values show in lists so everyday scrolling stays discreet.
+                </div>
+              </div>
+            </div>
+            <div
+              class="accordion-item border rounded-3 mb-2 overflow-hidden"
+              style="border-color: var(--border-strong) !important; background: var(--bg-panel)"
+            >
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq3"
+                  aria-expanded="false"
+                  aria-controls="faq3"
+                >
+                  How do I turn on 2FA or change my password?
+                </button>
+              </h3>
+              <div
+                id="faq3"
+                class="accordion-collapse collapse"
+                data-bs-parent="#supportFaq"
+              >
+                <div class="accordion-body text-muted small" style="line-height: 1.65">
+                  Open <strong>Profile</strong> to change your password. For email OTP
+                  or an authenticator app, open <strong>Security &amp; 2FA</strong>
+                  (linked from Profile). If you are locked out before a second factor is
+                  set up, use the recovery path your organisation configured, or contact
+                  support from the email on this page.
+                </div>
+              </div>
+            </div>
+            <div
+              class="accordion-item border rounded-3 mb-2 overflow-hidden"
+              style="border-color: var(--border-strong) !important; background: var(--bg-panel)"
+            >
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq4"
+                  aria-expanded="false"
+                  aria-controls="faq4"
+                >
+                  Does paying in FinWise_AI change my balance the same way my bank app does?
+                </button>
+              </h3>
+              <div
+                id="faq4"
+                class="accordion-collapse collapse"
+                data-bs-parent="#supportFaq"
+              >
+                <div class="accordion-body text-muted small" style="line-height: 1.65">
+                  Your FinWise_AI balances and <strong>UPI history</strong> update whenever
+                  you complete pay, receive, or collect steps inside the product. Money
+                  between two people on FinWise_AI can clear immediately on both sides;
+                  other UPI IDs follow the pending and success states shown in the app.
+                  Keep your bank’s mobile app for anything your bank still needs to
+                  confirm on their side.
+                </div>
+              </div>
+            </div>
+            <div
+              class="accordion-item border rounded-3 mb-2 overflow-hidden"
+              style="border-color: var(--border-strong) !important; background: var(--bg-panel)"
+            >
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq5"
+                  aria-expanded="false"
+                  aria-controls="faq5"
+                >
+                  How do child accounts and approvals work?
+                </button>
+              </h3>
+              <div
+                id="faq5"
+                class="accordion-collapse collapse"
+                data-bs-parent="#supportFaq"
+              >
+                <div class="accordion-body text-muted small" style="line-height: 1.65">
+                  A <strong>parent</strong> can add
+                  <strong>children</strong> from the sidebar. Certain spends
+                  create <strong>approval requests</strong> the parent accepts
+                  or denies on the Approvals page; notifications keep both sides
+                  in sync. <strong>Individual (18+)</strong> accounts skip the
+                  parent/child workflow. On <strong>Report download</strong>, a parent’s HTML export can include linked children for the dates you choose; individuals export only their own transactions.
+                </div>
+              </div>
+            </div>
+            <div
+              class="accordion-item border rounded-3 mb-2 overflow-hidden"
+              style="border-color: var(--border-strong) !important; background: var(--bg-panel)"
+            >
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq6"
+                  aria-expanded="false"
+                  aria-controls="faq6"
+                >
+                  Where do I export my data or see spending on a map?
+                </button>
+              </h3>
+              <div
+                id="faq6"
+                class="accordion-collapse collapse"
+                data-bs-parent="#supportFaq"
+              >
+                <div class="accordion-body text-muted small" style="line-height: 1.65">
+                  Use <strong>Report download</strong> (sidebar, dashboard quick action, or + menu) to pick a
+                  calendar month, a full IST calendar year, or inclusive custom book dates (within the app’s span limit), then download a styled HTML sheet. Inside the file you can sort, filter, change theme or zoom, open row details, and use <strong>Copy visible (TSV)</strong> to paste into a spreadsheet.
+                  Parents see linked children in the same export; individuals see only their own ledger.
+                  Open <strong>Transaction map</strong> when you saved a
+                  location on entries and maps are enabled—pins reflect only your own
+                  activity.
+                </div>
+              </div>
+            </div>
+            <div
+              class="accordion-item border rounded-3 mb-2 overflow-hidden"
+              style="border-color: var(--border-strong) !important; background: var(--bg-panel)"
+            >
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faq7"
+                  aria-expanded="false"
+                  aria-controls="faq7"
+                >
+                  How do multi-currency / exchange rates work?
+                </button>
+              </h3>
+              <div
+                id="faq7"
+                class="accordion-collapse collapse"
+                data-bs-parent="#supportFaq"
+              >
+                <div class="accordion-body text-muted small" style="line-height: 1.65">
+                  The app can show <strong>INR-centred FX</strong> from a public rates
+                  service for display and conversion helpers (availability depends on how
+                  FinWise_AI is set up for your account). Treat displayed rates as indicative
+                  for personal planning, not live trading quotes.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

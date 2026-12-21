@@ -1,0 +1,126 @@
+{% extends 'base.html' %} {% block title %}Child Activity - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row" data-rise>
+  <div class="col-12">
+    <div class="card hero-panel">
+      <div class="card-body">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"
+        >
+          <div>
+            <p class="eyebrow mb-1">Child Account Activity</p>
+            <h2 class="hero-heading mb-0">{{ child.full_name or 'Child' }}</h2>
+            <small class="text-muted">{{ child.email }}</small>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a
+              href="{{ url_for('view_child_account', child_id=child.id, view='dashboard') }}"
+              class="btn btn-gradient btn-sm"
+              >Open Child Account</a
+            >
+            <a
+              href="{{ url_for('children') }}"
+              class="btn btn-outline-secondary btn-sm"
+              >Back to Children</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="spft-child-live-loc-panel mb-4"
+          id="spft-child-live-loc-root"
+          data-child-id="{{ child.id }}"
+        >
+          <p class="spft-child-live-loc-panel__head mb-0">Live location</p>
+          <ul
+            class="list-group list-group-flush spft-child-live-loc-panel__list"
+            id="spft-child-loc-live-list"
+            aria-label="Child live location status"
+          >
+            <li
+              class="list-group-item spft-child-live-loc-panel__item border-0 border-bottom"
+              id="spft-child-loc-live-line"
+              role="status"
+              aria-live="polite"
+            >
+              Loading…
+            </li>
+          </ul>
+          <p class="small text-muted mb-0 px-3 py-2 spft-child-live-loc-panel__hint">
+            Shows your child’s current browser location permission in FinWise_AI. Refreshes
+            every few seconds while you keep this page open.
+          </p>
+        </div>
+
+        {% if activity_rows %}
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle modern-table">
+            <thead>
+              <tr>
+                <th>When (IST)</th>
+                <th>Action</th>
+                <th>Details</th>
+                <th>Resource</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in activity_rows %}
+              <tr>
+                <td>{{ row.when }}</td>
+                <td>{{ row.action }}</td>
+                <td>{{ row.details }}</td>
+                <td>{{ row.resource }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+          <p class="text-muted mb-0">
+            No activity available for this child account yet.
+          </p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+  (function () {
+    var root = document.getElementById("spft-child-live-loc-root");
+    var line = document.getElementById("spft-child-loc-live-line");
+    if (!root || !line) return;
+    var cid = root.getAttribute("data-child-id");
+    if (!cid) return;
+    function setStatus(text) {
+      line.textContent = text || "—";
+    }
+    function poll() {
+      fetch("/api/parent/child/" + encodeURIComponent(cid) + "/location_ping", {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+      })
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (d) {
+          if (!d || !d.ok) {
+            setStatus("Could not load live location.");
+            return;
+          }
+          setStatus(d.label || "—");
+        })
+        .catch(function () {
+          setStatus("Could not load live location.");
+        });
+    }
+    poll();
+    setInterval(poll, 5000);
+  })();
+</script>
+{% endblock %}

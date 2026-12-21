@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en" data-ui-variant="fintech">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    {% set _spft_first_login_ui = session.pop('spft_ui_first_login_variant', None) %}
+    <script>
+      (function () {
+        try {
+          var acct = "{{ session.get('user_id') or session.get('admin_user_id') or 'guest' }}";
+          var themeKey = "theme:" + acct;
+          var variantKey = "spftUiVariant:" + acct;
+          window.__spftThemeStorageKey = themeKey;
+          window.__spftVariantStorageKey = variantKey;
+          var forceFintechAuth = {% if request.endpoint in ['login', 'register'] %}true{% else %}false{% endif %};
+          window.__spftForceFintechVariant = forceFintechAuth;
+          {% if request.args.get('registered') %}
+          try {
+            localStorage.removeItem("spftUiVariant");
+          } catch (e0) {}
+          {% endif %}
+          var firstLoginUi = {% if _spft_first_login_ui %}true{% else %}false{% endif %};
+          var uiSeeded = null;
+          try {
+            uiSeeded = localStorage.getItem("spftUiVariantSeeded:" + acct);
+          } catch (e1) {}
+          var v;
+          /* First login after registration: lock UI to fintech (not guest high-contrast localStorage). */
+          if (acct !== "guest" && firstLoginUi && !uiSeeded) {
+            v = "fintech";
+            try {
+              localStorage.setItem(variantKey, "fintech");
+              localStorage.setItem("spftUiVariantSeeded:" + acct, "1");
+            } catch (e2) {}
+          } else {
+            v =
+              localStorage.getItem(variantKey) ||
+              (acct === "guest"
+                ? localStorage.getItem("spftUiVariant") || "fintech"
+                : "fintech");
+            if (v !== "fintech" && v !== "pastel" && v !== "high-contrast")
+              v = "fintech";
+            if (forceFintechAuth) v = "fintech";
+            try {
+              if (!localStorage.getItem(variantKey)) localStorage.setItem(variantKey, v);
+            } catch (e3) {}
+          }
+          document.documentElement.setAttribute("data-ui-variant", v);
+        } catch (e) {}
+      })();
+    </script>
+    <title>{% block title %}FinWise_AI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/css/footer-spft.css" />
+    <link rel="stylesheet" href="/static/css/nav-spft.css" />
+    <link rel="stylesheet" href="/static/css/nav-avatar.css" />
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body
+    class="theme-body {% if current_user_obj and current_user_obj.theme_mode == 'dark' %}dark-theme{% else %}light-theme{% endif %}{% if session.get('user_id') %} spft-session{% endif %}{% if session.get('is_admin') and request.path.startswith('/admin') %} spft-admin-panel{% endif %}{% if not session.get('user_id') and request.endpoint in ('login', 'register', 'login_two_factor') %} spft-auth-page{% endif %}"
+    {%
+    if
+    spft_child_location_guard
+    %}data-spft-child-loc-guard="1"
+    {%
+    endif
+    %}
+    {% if not session.get('user_id') and request.endpoint in ('index', 'login', 'register', 'login_two_factor') %}data-spft-ai-guest="1"{% endif %}
+    {% if session.get('user_id') and current_user_obj %}data-server-theme="{{ 'dark' if current_user_obj.theme_mode == 'dark' else 'light' }}"{% endif %}
+  >
+    <script>
+      (function () {
+        // Prevent light-mode flash during full-page navigation.
+        // Logged-in: DB (data-server-theme) is source of truth — sync localStorage.
+        // Guests: use localStorage only.
+        try {
+          var key = window.__spftThemeStorageKey || "theme";
+          var serverTheme = document.body.getAttribute("data-server-theme");
+          if (serverTheme === "dark" || serverTheme === "light") {
+            localStorage.setItem(key, serverTheme);
+            document.body.classList.remove("dark-theme", "light-theme");
+            document.body.classList.add(
+              serverTheme === "dark" ? "dark-theme" : "light-theme",
+            );
+            return;
+          }
+          var saved =
+            localStorage.getItem(key) || localStorage.getItem("theme");
+          var nextDark = saved === "dark";
+          if (saved === "dark" || saved === "light") {
+            document.body.classList.remove("dark-theme", "light-theme");
+            document.body.classList.add(
+              nextDark ? "dark-theme" : "light-theme",
+            );
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <nav
+      class="navbar navbar-expand-lg navbar-dark glassy-nav"
+      aria-label="Main navigation"
+    >
+      <div
+        class="container-fluid px-2 px-sm-3 d-flex align-items-center flex-nowrap gap-1"
+      >
+        {% if session.get('user_id') %}
+        <button
+          type="button"
+          class="spft-mobile-menu-btn spft-navbar-drawer-btn d-lg-none"
+          id="spft-mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="app-sidebar"
+        >
+          <svg
+            class="spft-drawer-chevron"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+        {% endif %}
+        <a
+          class="navbar-brand d-inline-flex align-items-center gap-1 me-1 me-sm-2 text-decoration-none"
+          href="/"
+          title="FinWise_AI"
+        >
+          <span class="spft-brand-mark" aria-hidden="true">FinWise_AI</span>
+          <span class="visually-hidden"
+            >FinWise_AI — Unified Personal &amp; Family Financial Platform</span
+          >
+        </a>
+        <div
+          class="collapse navbar-collapse min-w-0{% if not session.get('user_id') %} show{% endif %}{% if session.get('user_id') %} flex-grow-1{% endif %} flex-column flex-md-row align-items-md-center"
+          id="navbarNav"
+        >
+          {% set is_admin_panel = session.get('is_admin') and
+          request.path.startswith('/admin') %} {% if not is_admin_panel %} {%
+          include 'partials/nav_main_links.html' %} {% endif %}
+          <div
+            class="ms-md-auto d-flex align-items-center gap-1 gap-sm-2 gap-md-3 flex-wrap flex-md-nowrap justify-content-md-end justify-content-center"
+          >
+            {% if not session.get('user_id') and not is_admin_panel %}
+            <a
+              href="{{ url_for('register') }}"
+              class="btn spft-nav-auth-register flex-shrink-0 text-decoration-none"
+              >Register</a
+            >
+            <a
+              href="{{ url_for('login') }}"
+              class="btn btn-gradient spft-nav-auth-login flex-shrink-0 text-decoration-none"
+              >Login</a
+            >
+            {% endif %}
+            {% if current_user_obj and not is_admin_panel %}
+            <a
+              href="{{ url_for('saving_goals_page') }}"
+              class="btn btn-icon-nav position-relative{% if spft_goal_nav and spft_goal_nav.reminder %} spft-goal-nav--urgent{% endif %}"
+              id="spft-goal-nav-btn"
+              title="Saving goals"
+              aria-label="Saving goals{% if spft_goal_nav and spft_goal_nav.reminder %}, deadline nearby{% endif %}"
+            >
+              <span aria-hidden="true">🎯</span>
+              {% if spft_goal_nav and spft_goal_nav.reminder %}
+              <span class="spft-goal-nav-dot" aria-hidden="true"></span>
+              {% endif %}
+            </a>
+            <a
+              href="{{ url_for('notifications_page') }}"
+              class="btn btn-icon-nav position-relative"
+              id="spft-notif-bell"
+              title="Notifications"
+              aria-label="Notifications{% if unread_notifications_count %}, {{ unread_notifications_count }} unread{% endif %}"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span
+                class="notif-badge{% if not unread_notifications_count or unread_notifications_count < 1 %} d-none{% endif %}"
+                id="spft-notif-badge"
+                aria-hidden="true"
+                >{% if unread_notifications_count and
+                unread_notifications_count > 0 %}{% if
+                unread_notifications_count < 10 %}{{
+                unread_notifications_count }}{% else %}9+{% endif %}{% else
+                %}0{% endif %}</span
+              >
+            </a>
+            {% if spft_nav_switch_target %}
+            <a
+              href="{{ url_for('switch_linked_account', target_user_id=spft_nav_switch_target.id) }}"
+              class="btn btn-icon-nav spft-account-switch-btn"
+              title="{{ spft_nav_switch_target.label }}"
+              aria-label="{{ spft_nav_switch_target.label }}"
+            >
+              <span aria-hidden="true">🔄</span>
+              <span class="spft-account-switch-label d-none d-md-inline"
+                >Switch</span
+              >
+            </a>
+            {% endif %} {% if spft_parent_view_mode %}
+            <a
+              href="{{ url_for('exit_child_account_view') }}"
+              class="btn btn-icon-nav spft-account-switch-btn"
+              title="Back to parent account{% if spft_parent_view_child_name %} (currently viewing {{ spft_parent_view_child_name }}){% endif %}"
+              aria-label="Back to parent account"
+            >
+              <span aria-hidden="true">↩</span>
+              <span class="spft-account-switch-label d-none d-md-inline"
+                >Back to Parent</span
+              >
+            </a>
+            {% endif %} {% endif %}
+            {% include 'partials/nav_profile_avatar.html' %}
+            <div class="theme-switch-wrap">
+              <span
+                class="theme-switch-label-text d-none d-md-inline"
+                id="theme-label"
+                >Theme</span
+              >
+              <button
+                type="button"
+                class="theme-switch{% if current_user_obj and current_user_obj.theme_mode == 'dark' %} is-dark{% endif %}"
+                id="theme-switch"
+                title="Switch light or dark theme"
+                aria-label="Toggle light and dark theme"
+                role="switch"
+                aria-checked="{% if current_user_obj and current_user_obj.theme_mode == 'dark' %}true{% else %}false{% endif %}"
+                aria-labelledby="theme-label"
+              >
+                <span class="theme-switch-thumb" aria-hidden="true">
+                  <svg
+                    class="icon-sun"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="12"
+                    height="12"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <path
+                      d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                    />
+                  </svg>
+                  <svg
+                    class="icon-moon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    width="12"
+                    height="12"
+                  >
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                </span>
+              </button>
+              <script>
+                (function () {
+                  try {
+                    var key = window.__spftThemeStorageKey || "theme";
+                    var saved =
+                      localStorage.getItem(key) ||
+                      localStorage.getItem("theme");
+                    if (saved !== "dark" && saved !== "light") return;
+                    var sw = document.getElementById("theme-switch");
+                    if (!sw) return;
+                    var isDark = saved === "dark";
+                    sw.classList.toggle("is-dark", isDark);
+                    sw.setAttribute("aria-checked", isDark ? "true" : "false");
+                  } catch (e) {}
+                })();
+              </script>
+            </div>
+            {% if session.get('user_id') %}
+            <a
+              href="{% if is_admin_panel %}{{ url_for('admin_logout') }}{% else %}/logout{% endif %}"
+              class="btn btn-gradient btn-sm flex-shrink-0"
+              >Logout</a
+            >
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    {% if session.get('user_id') %}
+    <div
+      class="modal fade spft-goal-reminder-modal"
+      id="spftGoalReminderModal"
+      tabindex="-1"
+      aria-labelledby="spftGoalReminderTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered px-2">
+        <div
+          class="modal-content border-0 shadow-lg spft-goal-modal-card spft-goal-modal--remind"
+        >
+          <div class="modal-header border-0 pb-0">
+            <h5
+              class="modal-title d-flex align-items-center gap-2"
+              id="spftGoalReminderTitle"
+            >
+              <span aria-hidden="true">⏰</span> Reminder
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body pt-2" id="spftGoalReminderBody"></div>
+          <div
+            class="modal-footer border-0 pt-0 flex-wrap gap-2 justify-content-end"
+          >
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+              id="spftGoalReminderDismiss"
+            >
+              Dismiss for today
+            </button>
+            <a
+              href="{{ url_for('saving_goals_page') }}"
+              class="btn btn-gradient"
+              id="spftGoalReminderCta"
+              >View goal</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade spft-goal-nudge-modal"
+      id="spftGoalNudgeModal"
+      tabindex="-1"
+      aria-labelledby="spftGoalNudgeTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered px-2">
+        <div
+          class="modal-content border-0 shadow-lg spft-goal-modal-card spft-goal-modal--nudge"
+        >
+          <div class="modal-header border-0 pb-0">
+            <h5
+              class="modal-title d-flex align-items-center gap-2"
+              id="spftGoalNudgeTitle"
+            >
+              <span aria-hidden="true">📢</span> Saving goal
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body pt-2" id="spftGoalNudgeBody"></div>
+          <div
+            class="modal-footer border-0 pt-0 flex-wrap gap-2 justify-content-end"
+          >
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+              id="spftGoalNudgeDismiss"
+            >
+              Dismiss for today
+            </button>
+            <a
+              href="{{ url_for('saving_goals_page') }}"
+              class="btn btn-gradient"
+              id="spftGoalNudgeCta"
+              >Goals</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %} {% if spft_child_location_guard %}
+    <div
+      class="modal fade spft-child-loc-modal"
+      id="spftChildLocationRequiredModal"
+      tabindex="-1"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="spftChildLocationRequiredTitle"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+    >
+      <div class="modal-dialog modal-dialog-centered px-2">
+        <div class="modal-content border-0 shadow-lg spft-child-loc-modal-card">
+          <div class="modal-header border-0 pb-0">
+            <h5
+              class="modal-title d-flex align-items-center gap-2"
+              id="spftChildLocationRequiredTitle"
+            >
+              <span aria-hidden="true">📍</span> Turn on location
+            </h5>
+          </div>
+          <div class="modal-body pt-2">
+            <p class="mb-0 fw-medium" id="spftChildLocationModalLead">
+              You’re using a <strong>child account</strong>. To pay or send
+              money in FinWise_AI, your phone or tablet needs
+              <strong>Location</strong> switched <strong>on</strong> and set to
+              <strong>allow</strong> for this app. That’s a safety rule for
+              kids. Ask a parent if you’re not sure how.
+            </p>
+            <p
+              class="small text-muted mb-0 mt-2 d-none"
+              id="spftChildLocationModalBody"
+              aria-live="polite"
+            ></p>
+          </div>
+          <div
+            class="modal-footer border-0 pt-0 flex-wrap gap-2 justify-content-between"
+          >
+            <a
+              href="/logout"
+              class="btn btn-outline-secondary order-2 order-sm-1"
+              >Sign out</a
+            >
+            <button
+              type="button"
+              class="btn btn-gradient order-1 order-sm-2"
+              id="spftChildLocationRetryBtn"
+            >
+              I turned it on — try again
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+    {% if session.get('user_id') %}
+    <div class="sidebar-wrapper">
+      <aside class="sidebar" id="app-sidebar" data-sidebar>
+        <script>
+          (function () {
+            try {
+              if (localStorage.getItem("spftSidebarCollapsed") === "1") {
+                var sb = document.getElementById("app-sidebar");
+                if (sb) sb.classList.add("is-collapsed");
+              }
+            } catch (e) {}
+          })();
+        </script>
+        <div class="sidebar-header">
+          <h5 class="mb-0">Menu</h5>
+          <button
+            type="button"
+            class="sidebar-toggle d-none d-lg-inline-flex"
+            id="sidebar-collapse-btn"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+          >
+            <svg
+              class="spft-drawer-chevron"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+        </div>
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+          {% set is_admin_panel = session.get('is_admin') and
+          request.path.startswith('/admin') %} {% if is_admin_panel %}
+          <div class="sidebar-section-label">Admin</div>
+          <a
+            href="{{ url_for('admin_dashboard') }}"
+            class="sidebar-item {% if request.endpoint == 'admin_dashboard' %}active{% endif %}"
+          >
+            <span aria-hidden="true">🛡️</span>
+            <span class="si-label">Admin dashboard</span>
+          </a>
+          <a
+            href="{{ url_for('admin_users') }}"
+            class="sidebar-item {% if request.endpoint == 'admin_users' %}active{% endif %}"
+          >
+            <span aria-hidden="true">👥</span>
+            <span class="si-label">All users</span>
+          </a>
+          <a
+            href="{{ url_for('admin_transactions') }}"
+            class="sidebar-item {% if request.endpoint == 'admin_transactions' %}active{% endif %}"
+          >
+            <span aria-hidden="true">💳</span>
+            <span class="si-label">All transactions</span>
+          </a>
+          <a
+            href="{{ url_for('admin_feedback') }}"
+            class="sidebar-item {% if request.endpoint == 'admin_feedback' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📝</span>
+            <span class="si-label">Feedback</span>
+          </a>
+          <a
+            href="{{ url_for('admin_analytics') }}"
+            class="sidebar-item {% if request.endpoint == 'admin_analytics' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📊</span>
+            <span class="si-label">Analytics</span>
+          </a>
+          <a
+            href="{{ url_for('admin_activity_page') }}"
+            class="sidebar-item {% if request.endpoint == 'admin_activity_page' %}active{% endif %}"
+          >
+            <span aria-hidden="true">🟣</span>
+            <span class="si-label">Activity feed</span>
+          </a>
+          <div
+            class="mt-3 pt-2 border-top spft-admin-variant-wrap"
+            style="border-color: var(--border) !important"
+          >
+            <div class="sidebar-section-label mb-2">Interface style</div>
+            <div
+              class="row g-2 spft-admin-variant-panel"
+              id="spft-ui-variant-panel"
+              role="radiogroup"
+              aria-label="Admin interface color palette"
+            >
+              <div class="col-12">
+                <label class="spft-variant-tile w-100 mb-0" title="FinTech">
+                  <input
+                    type="radio"
+                    name="spft_ui_variant"
+                    value="fintech"
+                    class="visually-hidden"
+                  />
+                  <span class="spft-variant-tile-inner">
+                    <span class="spft-variant-label-full">FinTech</span>
+                    <span class="spft-variant-label-short" aria-hidden="true"
+                      >F</span
+                    >
+                  </span>
+                </label>
+              </div>
+              <div class="col-12">
+                <label class="spft-variant-tile w-100 mb-0" title="Soft pastel">
+                  <input
+                    type="radio"
+                    name="spft_ui_variant"
+                    value="pastel"
+                    class="visually-hidden"
+                  />
+                  <span class="spft-variant-tile-inner">
+                    <span class="spft-variant-label-full">Soft pastel</span>
+                    <span class="spft-variant-label-short" aria-hidden="true"
+                      >P</span
+                    >
+                  </span>
+                </label>
+              </div>
+              <div class="col-12">
+                <label
+                  class="spft-variant-tile w-100 mb-0"
+                  title="High contrast"
+                >
+                  <input
+                    type="radio"
+                    name="spft_ui_variant"
+                    value="high-contrast"
+                    class="visually-hidden"
+                  />
+                  <span class="spft-variant-tile-inner">
+                    <span class="spft-variant-label-full">High contrast</span>
+                    <span class="spft-variant-label-short" aria-hidden="true"
+                      >HC</span
+                    >
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          {% else %}
+          <div class="sidebar-section-label">Main</div>
+          <a
+            href="{{ url_for(spft_home_endpoint|default('dashboard')) }}"
+            id="spft-sidebar-dashboard"
+            class="sidebar-item {% if request.endpoint in ['dashboard', 'individual_dashboard'] and request.args.get('section') != 'transactions' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📊</span>
+            <span class="si-label"
+              >{% if current_user_obj and current_user_obj.account_type.value ==
+              'individual' %}Personal dashboard{% else %}Dashboard{% endif
+              %}</span
+            >
+          </a>
+          <a
+            href="{% if current_user_obj and current_user_obj.account_type.value == 'individual' %}{{ url_for('individual_dashboard', section='transactions') }}#recent-transactions{% else %}{{ url_for(spft_home_endpoint|default('dashboard'), section='transactions') }}#recent-transactions{% endif %}"
+            id="spft-sidebar-transactions"
+            class="sidebar-item {% if request.endpoint == 'individual_transactions_hub' or request.args.get('section') == 'transactions' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📑</span>
+            <span class="si-label">Transactions</span>
+          </a>
+          <a
+            href="{{ url_for('notifications_page') }}"
+            id="spft-sidebar-notifications"
+            class="sidebar-item {% if request.endpoint == 'notifications_page' %}active{% endif %}"
+          >
+            <span aria-hidden="true">🔔</span>
+            <span class="si-label">Notifications</span>
+          </a>
+
+          <div class="sidebar-section-label">UPI &amp; payments</div>
+          <a
+            href="{{ url_for('add_upi') }}"
+            class="sidebar-item {% if request.endpoint in ['add_upi', 'verify_upi', 'verify_upi_mobile'] %}active{% endif %}"
+          >
+            <span aria-hidden="true">🔗</span>
+            <span class="si-label">Link UPI</span>
+          </a>
+          <a
+            href="{{ url_for('upi_payment_page') }}"
+            class="sidebar-item {% if request.endpoint in ['upi_payment_page', 'process_payment', 'enter_upi_pin'] %}active{% endif %}"
+          >
+            <span aria-hidden="true">📲</span>
+            <span class="si-label">Pay via UPI</span>
+          </a>
+          <a
+            href="{{ url_for('upi_transactions') }}"
+            class="sidebar-item {% if request.endpoint == 'upi_transactions' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📃</span>
+            <span class="si-label">UPI history</span>
+          </a>
+          <a
+            href="/bank-accounts"
+            class="sidebar-item {% if request.endpoint in ['bank_accounts', 'add_bank_account'] %}active{% endif %}"
+          >
+            <span aria-hidden="true">🏦</span>
+            <span class="si-label">Bank accounts</span>
+          </a>
+
+          <div class="sidebar-section-label">Insights</div>
+          <a
+            href="{% if current_user_obj and current_user_obj.account_type.value == 'individual' %}{{ url_for('individual_budget_hub') }}{% else %}/dashboard#stat-budget{% endif %}"
+            class="sidebar-item {% if request.endpoint == 'individual_budget_hub' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📈</span>
+            <span class="si-label">Budget</span>
+          </a>
+          <a
+            href="{{ url_for('saving_goals_page') }}"
+            class="sidebar-item {% if request.endpoint == 'saving_goals_page' %}active{% endif %}"
+          >
+            <span aria-hidden="true">🎯</span>
+            <span class="si-label">Goals</span>
+          </a>
+          <a
+            href="{% if current_user_obj and current_user_obj.account_type.value == 'individual' %}{{ url_for('individual_reports_hub') }}{% else %}{{ url_for('transaction_report_options') }}{% endif %}"
+            class="sidebar-item {% if current_user_obj and current_user_obj.account_type.value == 'individual' %}{% if request.endpoint == 'individual_reports_hub' %}active{% endif %}{% else %}{% if request.endpoint == 'transaction_report_options' %}active{% endif %}{% endif %}"
+          >
+            <span aria-hidden="true"
+              >{% if current_user_obj and current_user_obj.account_type.value ==
+              'individual' %}📉{% else %}📥{% endif %}</span
+            >
+            <span class="si-label"
+              >{% if current_user_obj and current_user_obj.account_type.value ==
+              'individual' %}Charts &amp; reports{% else %}Report download{%
+              endif %}</span
+            >
+          </a>
+          {% if current_user_obj and current_user_obj.account_type.value ==
+          'individual' %}
+          <a
+            href="{{ url_for('transaction_report_options') }}"
+            class="sidebar-item {% if request.endpoint == 'transaction_report_options' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📊</span>
+            <span class="si-label">Report download</span>
+          </a>
+          {% endif %}
+          <a
+            href="/map"
+            class="sidebar-item {% if request.endpoint == 'map_view' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📍</span>
+            <span class="si-label">Transaction map</span>
+          </a>
+
+          {% if current_user_obj and current_user_obj.account_type and
+          current_user_obj.account_type.value == 'parent' %}
+          <div class="sidebar-section-label">Family</div>
+          <a
+            href="/children"
+            class="sidebar-item {% if request.endpoint in ['children', 'add_child'] %}active{% endif %}"
+          >
+            <span aria-hidden="true">👨‍👩‍👧‍👦</span>
+            <span class="si-label">Children</span>
+          </a>
+          <a
+            href="/approvals"
+            class="sidebar-item {% if request.endpoint == 'approvals' %}active{% endif %}"
+          >
+            <span aria-hidden="true">✅</span>
+            <span class="si-label">Approvals</span>
+            {% if pending_approvals_count and pending_approvals_count > 0 %}
+            <span class="badge bg-danger ms-auto"
+              >{{ pending_approvals_count }}</span
+            >
+            {% endif %}
+          </a>
+          {% elif current_user_obj and current_user_obj.account_type and
+          current_user_obj.account_type.value == 'child' %}
+          <a
+            href="/approvals"
+            class="sidebar-item {% if request.endpoint == 'approvals' %}active{% endif %}"
+          >
+            <span aria-hidden="true">📋</span>
+            <span class="si-label">My requests</span>
+          </a>
+          {% endif %}
+
+          <div class="sidebar-section-label">Settings</div>
+          <a
+            href="/profile"
+            class="sidebar-item {% if request.endpoint == 'profile' %}active{% endif %}"
+          >
+            <span aria-hidden="true">👤</span>
+            <span class="si-label">Profile</span>
+          </a>
+          {% endif %}
+        </nav>
+      </aside>
+      <div class="main-content">
+        {% endif %}
+
+        {% if not session.get('user_id') and request.endpoint in ('login', 'register', 'login_two_factor') %}
+        <div class="spft-guest-auth-wrap">
+        {% endif %}
+        <div class="container py-4 page-shell">
+          {% with messages = get_flashed_messages(with_categories=true) %} {% if
+          messages %} {% for category, message in messages %}
+          <div
+            class="alert alert-{{ category }} alert-dismissible fade show spft-flash-source"
+            role="alert"
+            data-flash="{{ category }}"
+          >
+            {{ message }}
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="alert"
+            ></button>
+          </div>
+          {% endfor %} {% endif %} {% endwith %} {% block content %}{% endblock
+          %}
+        </div>
+
+        {% include 'partials/footer.html' %}
+        {% if not session.get('user_id') and request.endpoint in ('index', 'login', 'register', 'login_two_factor') %}
+        {% include 'partials/spft_public_ai_fab.html' %}
+        {% endif %}
+        {% if not session.get('user_id') and request.endpoint in ('login', 'register', 'login_two_factor') %}
+        </div>
+        {% endif %}
+        {% if session.get('user_id') and
+        not (session.get('is_admin') and request.path.startswith('/admin')) %}
+      </div>
+    </div>
+    <div class="spft-fab-cluster" id="spft-fab-cluster">
+      <div
+        class="spft-fab-actions"
+        id="spft-fab-actions"
+        role="menu"
+        aria-hidden="true"
+      >
+        <a
+          role="menuitem"
+          class="spft-fab-action ripple-target"
+          href="{{ url_for('dashboard') }}#add-transaction-card"
+        >
+          <span class="spft-fab-action-icon" aria-hidden="true">➕</span>
+          <span>Add expense</span>
+        </a>
+        <a
+          role="menuitem"
+          class="spft-fab-action ripple-target upi-fab-lock"
+          href="{{ url_for('upi_payment_page') }}"
+        >
+          <span class="spft-fab-action-icon" aria-hidden="true">💳</span>
+          <span>Pay via UPI</span>
+          <span class="spft-secure-pill">Secure</span>
+        </a>
+        <a
+          role="menuitem"
+          class="spft-fab-action ripple-target"
+          href="{{ url_for('transaction_report_options') }}"
+        >
+          <span class="spft-fab-action-icon" aria-hidden="true">📊</span>
+          <span>Report download</span>
+        </a>
+        <button
+          type="button"
+          role="menuitem"
+          class="spft-fab-action ripple-target spft-fab-action--ai"
+          id="ai-fab"
+        >
+          <span class="spft-fab-action-icon" aria-hidden="true">✨</span>
+          <span>AI assistant</span>
+        </button>
+      </div>
+      <button
+        type="button"
+        class="spft-fab-main btn-ripple"
+        id="spft-fab-main"
+        aria-label="Open quick actions"
+        aria-expanded="false"
+        aria-controls="spft-fab-actions"
+      >
+        <span class="spft-fab-plus" aria-hidden="true"></span>
+      </button>
+    </div>
+    {% endif %} {% if session.get('user_id') and not (session.get('is_admin')
+    and request.path.startswith('/admin')) %}
+    <nav class="spft-bottom-nav d-lg-none" aria-label="Mobile shortcuts">
+      <a
+        href="{{ url_for(spft_home_endpoint|default('dashboard')) }}"
+        class="spft-bnav-item {% if request.endpoint in ['dashboard', 'individual_dashboard'] %}active{% endif %}"
+      >
+        <span class="ico" aria-hidden="true">🏠</span>
+        Home
+      </a>
+      <a
+        href="{{ url_for('upi_payment_page') }}"
+        class="spft-bnav-item {% if request.endpoint in ['upi_payment_page', 'process_payment', 'enter_upi_pin'] %}active{% endif %}"
+      >
+        <span class="ico" aria-hidden="true">💳</span>
+        Pay
+      </a>
+      <a
+        href="{{ url_for('saving_goals_page') }}"
+        class="spft-bnav-item {% if request.endpoint == 'saving_goals_page' %}active{% endif %}"
+      >
+        <span class="ico" aria-hidden="true">🎯</span>
+        Goals
+      </a>
+      <a
+        href="{{ url_for('transaction_report_options') }}"
+        class="spft-bnav-item {% if request.endpoint == 'transaction_report_options' %}active{% endif %}"
+      >
+        <span class="ico" aria-hidden="true">📊</span>
+        Reports
+      </a>
+      <a
+        href="{{ url_for('profile') }}"
+        class="spft-bnav-item {% if request.endpoint == 'profile' %}active{% endif %}"
+      >
+        <span class="ico" aria-hidden="true">👤</span>
+        Profile
+      </a>
+    </nav>
+    {% endif %}
+
+    <script>
+      (function () {
+        document.addEventListener(
+          'contextmenu',
+          function (e) {
+            if (e.target && e.target.closest && e.target.closest('.spft-avatar-protected'))
+              e.preventDefault();
+          },
+          true
+        );
+        document.addEventListener(
+          'dragstart',
+          function (e) {
+            if (
+              e.target &&
+              e.target.tagName === 'IMG' &&
+              e.target.closest &&
+              e.target.closest('.spft-avatar-protected')
+            )
+              e.preventDefault();
+          },
+          true
+        );
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="/static/app.js"></script>
+    <script src="/static/js/footer-spft.js" defer></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

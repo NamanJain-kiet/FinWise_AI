@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}Two-factor verification - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center register-hero" data-rise>
+  <div class="col-12 col-md-10 col-lg-6">
+    <div class="card shine form-card">
+      <div class="card-body">
+        <p class="eyebrow mb-1">Second step</p>
+        <h3 class="mb-2">Verify it’s you</h3>
+        <p class="text-muted small mb-3">
+          Signed in as <strong>{{ user_email }}</strong>. Use your authenticator app or request a one-time email code.
+        </p>
+
+        {% if has_totp %}
+        <ul class="nav nav-pills gap-2 mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-totp" data-bs-toggle="pill" data-bs-target="#pane-totp" type="button" role="tab">Authenticator</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-email" data-bs-toggle="pill" data-bs-target="#pane-email" type="button" role="tab">Email OTP</button>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="pane-totp" role="tabpanel">
+            <form method="post" action="{{ url_for('login_two_factor') }}" class="row g-2">
+              <input type="hidden" name="auth_method" value="totp" />
+              <div class="col-12">
+                <label class="form-label small">6-digit code (Google Authenticator)</label>
+                <input type="text" name="code" class="form-control form-control-lg text-center" maxlength="8" inputmode="numeric" autocomplete="one-time-code" required placeholder="••••••" style="letter-spacing: 0.35em" />
+              </div>
+              <div class="col-12 form-check">
+                <input class="form-check-input" type="checkbox" name="trust_device" id="trust-totp" />
+                <label class="form-check-label small" for="trust-totp">Trust this&nbsp;device for 30 days</label>
+              </div>
+              <div class="col-12 d-grid mt-2">
+                <button type="submit" class="btn btn-gradient">Continue</button>
+              </div>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="pane-email" role="tabpanel">
+        {% else %}
+        <div class="alert alert-info small mb-3">No authenticator enrolled yet — request a code by email below.</div>
+        {% endif %}
+
+            <div class="mb-2 d-flex flex-wrap align-items-center gap-2">
+              <button type="button" class="btn btn-outline-light btn-sm" id="btn-send-email-otp">Send email code</button>
+              <span id="otp-timer" class="small text-muted{% if not otp_expires_iso %} d-none{% endif %}"></span>
+            </div>
+            <div id="send-otp-status" class="small mb-2" role="status"></div>
+            <form method="post" action="{{ url_for('login_two_factor') }}" class="row g-2" id="form-email-2fa">
+              <input type="hidden" name="auth_method" value="email" />
+              <div class="col-12">
+                <label class="form-label small">Code from email</label>
+                <input type="text" name="code" class="form-control form-control-lg text-center" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" style="letter-spacing: 0.35em" />
+              </div>
+              <div class="col-12 form-check">
+                <input class="form-check-input" type="checkbox" name="trust_device" id="trust-email" />
+                <label class="form-check-label small" for="trust-email">Trust this device for 30 days</label>
+              </div>
+              <div class="col-12 d-grid mt-2">
+                <button type="submit" class="btn btn-gradient">Verify email code</button>
+              </div>
+            </form>
+
+        {% if has_totp %}
+          </div>
+        </div>
+        {% endif %}
+
+        <p class="small text-muted mt-3 mb-0">
+          <a href="{{ url_for('login') }}" class="spft-auth-inline-link">← Start over</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var statusEl = document.getElementById('send-otp-status');
+  var timerEl = document.getElementById('otp-timer');
+  var btn = document.getElementById('btn-send-email-otp');
+  var expiresIso = {{ otp_expires_iso | tojson }};
+
+  function setStatus(html, cls) {
+    if (!statusEl) return;
+    statusEl.className = 'small mb-2 ' + (cls || '');
+    statusEl.innerHTML = html;
+  }
+
+  function tick() {
+    if (!timerEl || !expiresIso) return;
+    var end = Date.parse(expiresIso);
+    if (isNaN(end)) return;
+    function run() {
+      var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      if (s <= 0) {
+        timerEl.textContent = 'Code expired — request a new one.';
+        return;
+      }
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      timerEl.textContent = 'Code expires in ' + m + ':' + (r < 10 ? '0' : '') + r;
+      setTimeout(run, 1000);
+    }
+    timerEl.classList.remove('d-none');
+    run();
+  }
+  tick();
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      setStatus('Sending…', 'text-info');
+      fetch('{{ url_for("send_otp") }}', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: '{}',
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.j && res.j.ok) {
+            setStatus(res.j.message || 'OTP sent successfully', 'text-success');
+            if (res.j.expires_at) {
+              expiresIso = res.j.expires_at;
+              tick();
+            }
+          } else {
+            setStatus((res.j && res.j.error) ? res.j.error : 'Could not send.', 'text-danger');
+          }
+        })
+        .catch(function () { setStatus('Network error.', 'text-danger'); })
+        .finally(function () {
+          setTimeout(function () { btn.disabled = false; }, 1500);
+        });
+    });
+  }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,1350 @@
+/**
+ * SPFT — Premium marketing landing (route / only). Scoped under .spft-lp.
+ * Uses existing CSS variables from style.css; does not alter other pages.
+ */
+
+body:has(.spft-lp) {
+  scroll-behavior: smooth;
+}
+
+@supports not selector(:has(*)) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Override global justified paragraphs on this page only */
+body.theme-body .spft-lp p {
+  text-align: start;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* Section subtitles must stay centered (beat rule above) */
+body.theme-body .spft-lp p.spft-lp-section__sub {
+  text-align: center;
+  text-wrap: balance;
+  max-width: min(42rem, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.spft-lp {
+  --lp-max: 72rem;
+  --lp-glass: color-mix(in srgb, var(--bg-panel) 78%, transparent);
+  --lp-glass-border: color-mix(in srgb, var(--border-strong) 55%, transparent);
+  /* Allow [data-tilt-card] 3D transforms to paint past the box edge (overflow-x hidden clipped them). */
+  overflow-x: visible;
+}
+
+/* ---------- Hero ---------- */
+.spft-lp-hero--3d {
+  transform-style: preserve-3d;
+}
+
+.spft-lp-hero {
+  position: relative;
+  border-radius: 20px;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(99, 102, 241, 0.38), transparent 50%),
+    radial-gradient(ellipse 70% 50% at 90% 80%, rgba(14, 165, 233, 0.24), transparent 45%),
+    linear-gradient(145deg, #1e1b4b 0%, #312e81 38%, #4f46e5 62%, #5b21b6 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 28px 56px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(15, 23, 42, 0.35);
+  overflow: hidden;
+}
+
+.spft-lp-hero__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.spft-lp-hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  pointer-events: none;
+  opacity: 0.45;
+  animation: spftLpOrb 14s ease-in-out infinite;
+}
+
+.spft-lp-hero__orb--1 {
+  width: min(55vw, 320px);
+  aspect-ratio: 1;
+  top: -15%;
+  left: -8%;
+  background: #a5b4fc;
+}
+
+.spft-lp-hero__orb--2 {
+  width: min(45vw, 260px);
+  aspect-ratio: 1;
+  bottom: -20%;
+  right: -5%;
+  background: #22d3ee;
+  animation-delay: -5s;
+  animation-duration: 18s;
+}
+
+@keyframes spftLpOrb {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(16px, -12px) scale(1.05);
+  }
+}
+
+.spft-lp-hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 70%);
+  pointer-events: none;
+}
+
+.spft-lp-hero__title {
+  font-size: clamp(1.85rem, 4.5vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: #fff;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 32px rgba(0, 0, 0, 0.45),
+    0 12px 48px rgba(79, 70, 229, 0.25);
+}
+
+.spft-lp-hero__lead {
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 32rem;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.28);
+}
+
+.spft-lp-hero__badge {
+  display: inline-block;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.98);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 20px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-bottom: 1.05rem;
+}
+
+.spft-lp-hero__cta .btn,
+.spft-lp-cta__actions .btn {
+  min-height: 48px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  font-weight: 700;
+}
+
+.spft-lp-hero__cta .btn-outline-light {
+  border-width: 2px;
+}
+
+/*
+ * Hero + CTA buttons — identical in light & dark theme (always on dark gradient).
+ * Shared: periwinkle ring + same layered indigo/lavender outer glow on both (fill differs only).
+ */
+.spft-lp-hero__cta .btn-light,
+.spft-lp-cta__actions .btn-light {
+  color: #0f172a !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border: 2px solid #a5b4fc !important;
+  /* Same lavender outer glow stack as Login (outline); stronger halos read on white fill */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 0 22px rgba(165, 180, 252, 0.55),
+    0 0 40px rgba(99, 102, 241, 0.35),
+    0 0 56px rgba(99, 102, 241, 0.22),
+    0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  transition:
+    transform 0.22s var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    color 0.22s ease;
+}
+
+.spft-lp-hero__cta .btn-outline-light,
+.spft-lp-cta__actions .btn-outline-light {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #0b1120 0%, #1e293b 100%) !important;
+  border: 2px solid #a5b4fc !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(15, 23, 42, 0.9),
+    0 0 22px rgba(165, 180, 252, 0.55),
+    0 0 40px rgba(99, 102, 241, 0.35),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.22s var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    color 0.22s ease;
+}
+
+/* Keep landing CTA hover visuals visible across environments. */
+.spft-lp-hero__cta .btn-light:hover,
+.spft-lp-cta__actions .btn-light:hover {
+  color: #020617 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  border-color: #c7d2fe !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05),
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 0 28px rgba(199, 210, 254, 0.65),
+    0 0 48px rgba(129, 140, 248, 0.45),
+    0 0 64px rgba(129, 140, 248, 0.28),
+    0 12px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+.spft-lp-hero__cta .btn-outline-light:hover,
+.spft-lp-cta__actions .btn-outline-light:hover {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%) !important;
+  border-color: #c7d2fe !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(15, 23, 42, 0.85),
+    0 0 28px rgba(199, 210, 254, 0.65),
+    0 0 48px rgba(129, 140, 248, 0.45),
+    0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark mode guard: keep "Get Started" label readable during interactive states.
+   This prevents global dark-theme anchor hover rules from turning text light on a light button. */
+.dark-theme .spft-lp-hero__cta .btn-light:hover,
+.dark-theme .spft-lp-hero__cta .btn-light:focus-visible,
+.dark-theme .spft-lp-hero__cta .btn-light:active,
+.dark-theme .spft-lp-cta__actions .btn-light:hover,
+.dark-theme .spft-lp-cta__actions .btn-light:focus-visible,
+.dark-theme .spft-lp-cta__actions .btn-light:active {
+  color: #020617 !important;
+}
+
+/* Hero footer links (light + dark base) */
+.spft-lp-hero__links {
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 0.15rem;
+}
+
+.spft-lp-hero__link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  margin: 0 -0.15rem;
+  border-radius: 999px;
+  transition:
+    color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.spft-lp-hero__link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.spft-lp-hero__link:active {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Dark mode: hero links (buttons are theme-agnostic above) ---------- */
+.dark-theme .spft-lp-hero__links {
+  color: rgba(224, 231, 255, 0.88);
+}
+
+.dark-theme .spft-lp-hero__link {
+  color: #e0e7ff !important;
+  text-decoration: none;
+}
+
+.dark-theme .spft-lp-hero__link:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark-theme .spft-lp-hero__link:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spft-lp-hero__cta .btn-light:hover,
+  .spft-lp-hero__cta .btn-outline-light:hover,
+  .spft-lp-cta__actions .btn-light:hover,
+  .spft-lp-cta__actions .btn-outline-light:hover {
+    transform: none;
+  }
+
+  .spft-lp-hero__link:hover,
+  .spft-lp-hero__link:active {
+    transform: none;
+  }
+}
+
+.spft-lp-hero__float-wrap {
+  position: relative;
+  /* Organic scatter; min-height + separated bands keep chips from stacking. */
+  min-height: clamp(380px, 54vw, 460px);
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.spft-lp-hero__float {
+  position: absolute;
+  width: 140px;
+  padding: 0.8rem 0.9rem;
+  border-radius: 20px;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 36px rgba(0, 0, 0, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.12);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  animation: spftLpFloat 5s ease-in-out infinite;
+  transition:
+    filter 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+/* Floating scatter (positions + delays + durations vary — not a series/grid). */
+.spft-lp-hero__float--a {
+  top: 14%;
+  right: 0;
+  width: 138px;
+  animation-delay: -1.1s;
+  animation-duration: 5.15s;
+}
+
+.spft-lp-hero__float--b {
+  bottom: 8%;
+  left: 8%;
+  width: 136px;
+  animation-delay: -3.2s;
+  animation-duration: 5.35s;
+}
+
+.spft-lp-hero__float--c {
+  top: 36%;
+  right: 6%;
+  width: 120px;
+  animation-delay: -2.65s;
+  animation-duration: 5.65s;
+}
+
+.spft-lp-hero__float--d {
+  top: 5%;
+  left: 5%;
+  width: 128px;
+  animation-delay: -0.45s;
+  animation-duration: 5.45s;
+}
+
+.spft-lp-hero__float--e {
+  top: 30%;
+  left: 0;
+  width: 132px;
+  animation-delay: -0.85s;
+  animation-duration: 4.95s;
+}
+
+.spft-lp-hero__float--f {
+  bottom: 7%;
+  right: 8%;
+  width: 128px;
+  animation-delay: -2.05s;
+  animation-duration: 5.55s;
+}
+
+.spft-lp-hero__float--with-rule small {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@keyframes spftLpFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotateX(4deg);
+  }
+}
+
+.spft-lp-hero__float small {
+  display: block;
+  font-weight: 600;
+  opacity: 0.75;
+  font-size: 0.62rem;
+  margin-top: 0.25rem;
+}
+
+/* Keep floating hero-tile hover visuals visible across environments. */
+.spft-lp-hero__float:hover {
+  filter: brightness(1.08);
+  z-index: 2;
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 18px 44px rgba(0, 0, 0, 0.38),
+    0 0 32px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* ---------- Glass spotlight carousel (hero → features) ---------- */
+.spft-lp-spot-banner {
+  position: relative;
+  border-radius: clamp(20px, 4vw, 28px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 45%, rgba(255, 255, 255, 0.35));
+  background: linear-gradient(
+    118deg,
+    color-mix(in srgb, #c4b5fd 42%, var(--bg-panel) 58%) 0%,
+    color-mix(in srgb, #e9d5ff 35%, var(--bg-panel) 65%) 38%,
+    color-mix(in srgb, #a5f3fc 40%, var(--bg-panel) 60%) 72%,
+    color-mix(in srgb, #bbf7d0 32%, var(--bg-panel) 68%) 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 18px 48px color-mix(in srgb, var(--primary) 12%, transparent);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.dark-theme .spft-lp-spot-banner {
+  border-color: rgba(165, 180, 252, 0.22);
+  background: linear-gradient(
+    118deg,
+    color-mix(in srgb, #4c1d95 55%, var(--bg-panel) 45%) 0%,
+    color-mix(in srgb, #312e81 50%, var(--bg-panel) 50%) 45%,
+    color-mix(in srgb, #134e4a 42%, var(--bg-panel) 58%) 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 20px 56px rgba(0, 0, 0, 0.35);
+}
+
+.spft-lp-spot-banner:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 65%, transparent);
+  outline-offset: 3px;
+}
+
+.spft-lp-spot-banner .carousel-inner {
+  min-height: clamp(17rem, 42vw, 20rem);
+}
+
+.spft-lp-spot-banner__slide {
+  padding: clamp(1.25rem, 3.5vw, 2rem) clamp(1rem, 3vw, 2rem) 0.5rem;
+}
+
+.spft-lp-spot-banner__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spft-lp-spot-banner__svg {
+  width: min(9.5rem, 42vw);
+  height: auto;
+  max-height: 9rem;
+  filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--primary) 18%, transparent));
+  transition: transform 0.45s var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spft-lp-spot-banner:hover .carousel-item.active .spft-lp-spot-banner__svg {
+    transform: translateY(-4px) scale(1.02);
+  }
+}
+
+.spft-lp-spot-banner__kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5b21b6;
+  margin-bottom: 0.45rem;
+}
+
+.dark-theme .spft-lp-spot-banner__kicker {
+  color: #c4b5fd;
+}
+
+.spft-lp-spot-banner__h {
+  font-size: clamp(1.05rem, 2.1vw + 0.55rem, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-heading);
+  margin: 0 0 0.65rem;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .spft-lp-spot-banner__h {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .spft-lp-spot-banner__h {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+}
+
+.spft-lp-spot-banner__p {
+  font-size: clamp(0.82rem, 1.1vw + 0.55rem, 0.92rem);
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 52rem;
+}
+
+.spft-lp-spot-banner__p strong {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.spft-lp-spot-banner__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.dark-theme .spft-lp-spot-banner__footer {
+  border-top-color: rgba(165, 180, 252, 0.2);
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.spft-lp-spot-banner__indicators {
+  position: static;
+  flex: 1 1 auto;
+  justify-content: center;
+  margin: 0;
+  padding: 0 0.25rem;
+  gap: 0.35rem;
+}
+
+.spft-lp-spot-banner__indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  opacity: 1;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.spft-lp-spot-banner__indicators [data-bs-target].active {
+  background: #5b21b6;
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px rgba(91, 33, 182, 0.25);
+}
+
+.dark-theme .spft-lp-spot-banner__indicators [data-bs-target].active {
+  background: #c4b5fd;
+  box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.35);
+}
+
+.dark-theme .spft-lp-spot-banner__indicators [data-bs-target]:not(.active) {
+  background: rgba(226, 232, 240, 0.38);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.35);
+}
+
+.spft-lp-spot-banner__indicators [data-bs-target]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.spft-lp-spot-banner__ctrl {
+  position: static;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 50%, transparent);
+  background: color-mix(in srgb, var(--bg-panel) 70%, transparent);
+  opacity: 1;
+  flex-shrink: 0;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.spft-lp-spot-banner__ctrl:hover {
+  background: color-mix(in srgb, var(--primary) 12%, var(--bg-panel));
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.spft-lp-spot-banner__ctrl:active {
+  transform: scale(0.96);
+}
+
+/* BS5 chevrons are light SVGs; tune filter so arrows stay visible on light + dark surfaces */
+.spft-lp-spot-banner__ctrl .carousel-control-prev-icon,
+.spft-lp-spot-banner__ctrl .carousel-control-next-icon {
+  width: 1rem;
+  height: 1rem;
+  filter: invert(0.35) saturate(2);
+  opacity: 1;
+}
+
+.dark-theme .spft-lp-spot-banner__ctrl {
+  border-color: rgba(196, 181, 253, 0.55);
+  background: rgba(30, 41, 59, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.dark-theme .spft-lp-spot-banner__ctrl:hover {
+  background: rgba(79, 70, 229, 0.45);
+  border-color: rgba(196, 181, 253, 0.85);
+}
+
+.dark-theme .spft-lp-spot-banner__ctrl .carousel-control-prev-icon,
+.dark-theme .spft-lp-spot-banner__ctrl .carousel-control-next-icon {
+  /* invert(0.85) turned white glyphs nearly black — use crisp light chevrons on dark pills */
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spft-lp-spot-banner__svg {
+    transition: none;
+  }
+
+  .spft-lp-spot-banner__indicators [data-bs-target].active {
+    transform: none;
+  }
+}
+
+/* ---------- Section shell ---------- */
+.spft-lp-section {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.spft-lp-section__title {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.spft-lp-section__sub {
+  text-align: center;
+  text-wrap: balance;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: min(42rem, 100%);
+  margin: 0 auto 2rem;
+  padding-inline: 0.25rem;
+}
+
+/* ---------- Feature cards ---------- */
+.spft-lp-feat {
+  height: 100%;
+  padding: 1.5rem 1.35rem;
+  border-radius: 18px;
+  border: 1px solid var(--lp-glass-border);
+  background: color-mix(in srgb, var(--bg-panel) 94%, var(--primary) 6%);
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--primary) 8%, transparent);
+  transition:
+    transform 0.35s var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.spft-lp-feat[data-tilt-card] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.spft-lp-feat:hover {
+  box-shadow: 0 16px 48px color-mix(in srgb, var(--primary) 16%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border-strong));
+}
+
+/* Pointer-driven tilt (app.js) sets transform; keep lift off to avoid fighting the effect */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spft-lp-feat:not([data-tilt-card]):hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spft-lp-feat[data-tilt-card] .spft-lp-feat__ico {
+    transition: transform 0.35s var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+
+  .spft-lp-feat[data-tilt-card]:hover .spft-lp-feat__ico {
+    transform: scale(1.08) translateZ(0);
+  }
+}
+
+.spft-lp-feat__ico {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 0.85rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, #7c3aed 18%, transparent));
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.spft-lp-feat__h {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  margin-bottom: 0.4rem;
+}
+
+.spft-lp-feat__p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ---------- Why compare ---------- */
+.spft-lp-compare-wrap {
+  max-width: min(100%, 50rem);
+}
+
+.spft-lp-compare[data-tilt-card] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.spft-lp-compare {
+  border-radius: 22px;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-card, 0 4px 24px rgba(0, 0, 0, 0.06));
+}
+
+.spft-lp-compare__head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.spft-lp-compare__head span {
+  padding: 1.05rem 1.2rem;
+  text-align: center;
+}
+
+.spft-lp-compare__head span:first-child {
+  background: color-mix(in srgb, var(--bg-secondary) 90%, transparent);
+  color: var(--text-muted);
+}
+
+.spft-lp-compare__head span:last-child {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: #fff;
+}
+
+.spft-lp-compare__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.spft-lp-compare__row span {
+  padding: 0.95rem 1.2rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.spft-lp-compare__row span:last-child {
+  background: color-mix(in srgb, var(--primary) 6%, var(--bg-panel));
+  color: var(--text-heading);
+  font-weight: 600;
+}
+
+/* Keep comparison table hover visuals visible across environments. */
+.spft-lp-compare:hover {
+  box-shadow: 0 16px 44px color-mix(in srgb, var(--primary) 14%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border-strong));
+}
+
+.spft-lp-compare__row:hover {
+  background: color-mix(in srgb, var(--primary) 5%, var(--bg-panel));
+}
+
+@media (max-width: 575.98px) {
+  .spft-lp-compare__head,
+  .spft-lp-compare__row {
+    grid-template-columns: 1fr;
+  }
+
+  .spft-lp-compare__head span:last-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .spft-lp-compare__row span:last-child {
+    border-top: 1px dashed var(--border);
+  }
+}
+
+/* ---------- Live preview mock ---------- */
+.spft-lp-preview-wrap {
+  max-width: min(100%, 50rem);
+}
+
+.spft-lp-preview[data-tilt-card] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.spft-lp-preview {
+  border-radius: 22px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel);
+  padding: 1.45rem 1.35rem;
+  box-shadow: var(--shadow-card-hover, 0 12px 40px rgba(79, 70, 229, 0.12));
+}
+
+.spft-lp-preview__chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.spft-lp-preview__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.spft-lp-preview__dot:nth-child(1) {
+  background: #f87171;
+}
+.spft-lp-preview__dot:nth-child(2) {
+  background: #fbbf24;
+}
+.spft-lp-preview__dot:nth-child(3) {
+  background: #34d399;
+}
+
+.spft-lp-preview__title {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.spft-lp-preview__abstract-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0 0 0.9rem;
+  text-align: center;
+  line-height: 1.52;
+}
+
+.spft-lp-preview__bullets {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.58;
+  padding-left: 0;
+  text-align: start;
+}
+
+.spft-lp-preview__bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.spft-lp-preview__bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 55%, var(--text-muted));
+}
+
+.spft-lp-preview__chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.45rem;
+  height: 162px;
+  padding: 0.65rem 0.35rem 0;
+  margin-bottom: 1.15rem;
+}
+
+.spft-lp-preview__bar {
+  flex: 1;
+  min-width: 0;
+  height: var(--lp-h, 55%);
+  max-height: 100%;
+  border-radius: 9px 9px 3px 3px;
+  background: linear-gradient(180deg, #6366f1, #4f46e5);
+  opacity: 0.85;
+  transform-origin: bottom;
+  transform: scaleY(0.12);
+  transition: transform 1s var(--ease-soft-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.spft-lp-preview.is-visible .spft-lp-preview__bar {
+  transform: scaleY(1);
+}
+
+.spft-lp-preview__bar:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.spft-lp-preview__bar:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.spft-lp-preview__bar:nth-child(3) {
+  transition-delay: 0.19s;
+}
+.spft-lp-preview__bar:nth-child(4) {
+  transition-delay: 0.26s;
+}
+.spft-lp-preview__bar:nth-child(5) {
+  transition-delay: 0.33s;
+}
+.spft-lp-preview__bar:nth-child(6) {
+  transition-delay: 0.4s;
+}
+.spft-lp-preview__bar:nth-child(7) {
+  transition-delay: 0.47s;
+}
+
+.spft-lp-preview__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.spft-lp-preview__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.spft-lp-preview__row strong {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.spft-lp-preview__pill {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+  color: var(--success);
+}
+
+/* ---------- Steps ---------- */
+.spft-lp-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  counter-reset: lpstep;
+}
+
+.spft-lp-step {
+  flex: 1 1 140px;
+  max-width: 200px;
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg-panel) 96%, var(--primary) 4%);
+  position: relative;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.spft-lp-step::before {
+  counter-increment: lpstep;
+  content: counter(lpstep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  margin-bottom: 0.5rem;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 35%, transparent);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+  transform: translateZ(0);
+}
+
+/* Keep "clear path" step-card hover visible across environments. */
+.spft-lp-step:hover {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border-strong));
+  background: color-mix(in srgb, var(--bg-panel) 88%, var(--primary) 12%);
+  box-shadow:
+    0 18px 40px color-mix(in srgb, var(--primary) 18%, transparent),
+    0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.dark-theme .spft-lp-step:hover {
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.35),
+    0 8px 24px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spft-lp-step:hover {
+    transform: translateY(-10px) scale(1.02);
+  }
+
+  .spft-lp-step:hover::before {
+    transform: scale(1.08) translateZ(0);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+
+}
+
+.spft-lp-step__t {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  margin-bottom: 0.25rem;
+}
+
+.spft-lp-step__d {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ---------- Stats ---------- */
+.spft-lp-stats[data-tilt-card] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.spft-lp-stats {
+  border-radius: 16px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 50%, #6d28d9 100%);
+  border: none;
+  box-shadow: none;
+}
+
+.spft-lp-stat {
+  text-align: center;
+  padding: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.spft-lp-stat__num {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  transition: text-shadow 0.3s ease;
+}
+
+.spft-lp-stat:hover {
+  transform: scale(1.04);
+}
+
+.spft-lp-stat:hover .spft-lp-stat__num {
+  text-shadow: 0 4px 24px rgba(255, 255, 255, 0.25);
+}
+
+.spft-lp-stat__lbl {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0.35rem;
+}
+
+/* ---------- CTA band ---------- */
+.spft-lp-cta[data-tilt-card] {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.spft-lp-cta {
+  border-radius: 16px;
+  padding: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 120%, rgba(14, 165, 233, 0.35), transparent 55%),
+    linear-gradient(145deg, #1e1b4b, #4338ca 45%, #7c3aed);
+  border: none;
+  box-shadow: none;
+}
+
+.spft-lp-cta__h {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+
+.spft-lp-cta__p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(0.82rem, 0.55rem + 1.1vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  max-width: min(100%, 52rem);
+  margin: 0.65rem auto 1.55rem;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- Interactive polish (CSS-only; no layout / breakpoint changes) ---------- */
+.spft-lp-hero__cta .btn,
+.spft-lp-cta__actions .btn {
+  transition:
+    transform 0.22s var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spft-lp-hero__cta .btn-light:hover,
+  .spft-lp-cta__actions .btn-light:hover {
+    transform: translateY(-2px);
+  }
+
+  .spft-lp-hero__cta .btn-light:active,
+  .spft-lp-cta__actions .btn-light:active {
+    transform: translateY(0);
+    border-color: #a5b4fc !important;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+      0 0 0 1px rgba(15, 23, 42, 0.08),
+      0 0 16px rgba(165, 180, 252, 0.45),
+      0 0 28px rgba(99, 102, 241, 0.3),
+      0 0 40px rgba(99, 102, 241, 0.2),
+      0 6px 18px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  .spft-lp-hero__cta .btn-outline-light:hover,
+  .spft-lp-cta__actions .btn-outline-light:hover {
+    transform: translateY(-2px);
+  }
+
+  .spft-lp-hero__cta .btn-outline-light:active,
+  .spft-lp-cta__actions .btn-outline-light:active {
+    transform: translateY(0);
+    border-color: #a5b4fc !important;
+    background: linear-gradient(180deg, #0b1120 0%, #1e293b 100%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 0 0 1px rgba(15, 23, 42, 0.9),
+      0 0 16px rgba(165, 180, 252, 0.4),
+      0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .spft-lp-compare {
+    transition:
+      box-shadow 0.35s ease,
+      border-color 0.3s ease;
+  }
+
+  .spft-lp-compare:hover {
+  }
+
+  .spft-lp-compare__row {
+    transition: background-color 0.22s ease;
+  }
+
+  .spft-lp-compare__row:hover {
+  }
+
+  .spft-lp-preview {
+    transition:
+      box-shadow 0.35s ease,
+      border-color 0.3s ease;
+  }
+
+  .spft-lp-preview:hover {
+    box-shadow: 0 18px 48px color-mix(in srgb, var(--primary) 16%, transparent);
+    border-color: color-mix(in srgb, var(--primary) 28%, var(--border-strong));
+  }
+
+}
+
+.spft-lp-hero__link:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.dark-theme .spft-lp-hero__link:focus-visible {
+  outline-color: #c7d2fe;
+}
+
+.spft-lp .btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.spft-lp .spft-lp-hero__cta .btn:focus-visible,
+.spft-lp .spft-lp-cta__actions .btn:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: 3px;
+}
+
+/* ---------- Reveal (JS toggles .is-visible) ---------- */
+.spft-lp [data-spft-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.65s var(--ease-soft-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform 0.65s var(--ease-soft-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.spft-lp [data-spft-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Landing uses one outer .container.page-shell — align hero side padding on small screens */
+@media (max-width: 575.98px) {
+  .spft-lp-hero {
+    padding-left: clamp(0.65rem, 3.2vw, 2.5rem);
+    padding-right: clamp(0.65rem, 3.2vw, 2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spft-lp-hero__float-wrap {
+    will-change: auto;
+  }
+
+  .spft-lp-hero__orb,
+  .spft-lp-hero__float {
+    animation: none !important;
+  }
+
+  .spft-lp [data-spft-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .spft-lp-preview__bar {
+    transform: scaleY(1) !important;
+    transition: none !important;
+  }
+
+  .spft-lp-step,
+  .spft-lp-step::before {
+    transition: none !important;
+  }
+}

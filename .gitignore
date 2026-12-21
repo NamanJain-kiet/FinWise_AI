@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+
+# Local Python environments and generated files
+.venv*/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.py[cod]
+
+# Local databases and backups
+*.db
+*.db.*
+*.sqlite
+*.sqlite3
+
+# Runtime feedback, uploads, and other instance data
+instance/
+
+*.db-journal

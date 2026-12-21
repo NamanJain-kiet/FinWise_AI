@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel - FinWise_AI{% endblock %}
+{% block content %}
+<div class="row" data-rise>
+  <div class="col-12">
+    <div class="card hero-panel">
+      <div class="card-body">
+        <div class="mb-4">
+          <p class="eyebrow mb-1">Administration</p>
+          <h2 class="hero-heading">System Administration</h2>
+        </div>
+
+        <!-- Statistics -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-3">
+            <div class="stat-card">
+              <span>Total Users</span>
+              <h3>{{ total_users }}</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <span>Total Transactions</span>
+              <h3>{{ total_transactions }}</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <span>Approval Requests</span>
+              <h3>{{ total_approvals }}</h3>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <span>Recent Logs</span>
+              <h3>{{ recent_logs|length }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="mb-4">
+          <h5 class="mb-3">All Users</h5>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle modern-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Account Type</th>
+                  <th>Age</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for u in all_users %}
+                <tr>
+                  <td>{{ u.id }}</td>
+                  <td>{{ u.full_name or 'N/A' }}</td>
+                  <td>{{ u.email }}</td>
+                  <td>
+                    <span class="badge badge-pill {% if u.account_type.value == 'parent' %}bg-info{% elif u.account_type.value == 'individual' %}bg-secondary{% else %}bg-success-soft{% endif %}">
+                      {{ u.account_type.value|title }}
+                    </span>
+                  </td>
+                  <td>{{ u.age or 'N/A' }}</td>
+                  <td>{{ u.created_at.strftime('%Y-%m-%d') if u.created_at else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Audit Logs -->
+        <div>
+          <h5 class="mb-3">Recent Audit Logs</h5>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle modern-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>User</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                  <th>IP Address</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for log in recent_logs %}
+                <tr>
+                  <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                  <td>{{ log.user.email }}</td>
+                  <td>{{ log.action }}</td>
+                  <td>{{ log.details or 'N/A' }}</td>
+                  <td>{{ log.ip_address or 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+

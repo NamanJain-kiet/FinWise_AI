@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}UPI transactions - FinWise_AI{% endblock %}
+{% block content %}
+<div class="card chart-card">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <p class="eyebrow mb-0">History</p>
+        <h4 class="mb-0">UPI transactions</h4>
+      </div>
+      <a href="{{ url_for('upi_payment_page') }}" class="btn btn-gradient btn-sm">New UPI payment</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover align-middle modern-table">
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>Amount</th>
+            <th>Payee (masked)</th>
+            <th>Receiver</th>
+            <th>Workflow</th>
+            <th>UPI status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in transactions %}
+          <tr>
+            <td class="small text-nowrap text-muted">{{ t.transaction_time | spft_txn_ist }}</td>
+            <td>₹{{ '%.2f'|format(t.amount) }}</td>
+            <td>{{ t.upi_id or '—' }}</td>
+            <td>{{ t.receiver_name or t.merchant_name or '—' }}</td>
+            <td><span class="badge bg-secondary-soft">{{ t.status.value }}</span></td>
+            <td>{{ t.upi_payment_status or '—' }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">No UPI transactions yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
