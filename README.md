@@ -229,3 +229,4 @@ MIT License.
 
 **Project name:** FinWise_AI  
 **Repository role:** Academic / portfolio / internal prototype friendly; configure secrets and policies before any public deployment.
+# FinWise_AI
