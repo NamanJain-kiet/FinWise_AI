@@ -14,8 +14,16 @@ from db_migrations import run_schema_migrations
 from models import Base
 
 
+def _normalize_database_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
 def _build_engine():
-    url = Config.DATABASE_URL
+    url = _normalize_database_url(Config.DATABASE_URL)
     is_sqlite = str(url).startswith("sqlite")
     kw = {
         "echo": getattr(Config, "SQLALCHEMY_ECHO", False),
@@ -25,6 +33,8 @@ def _build_engine():
         # Default QueuePool (size 5 + overflow) exhausts under threaded Flask + scoped_session.
         # NullPool opens a fresh connection per checkout and closes on return — no QueuePool timeout.
         kw["connect_args"] = {"check_same_thread": False, "timeout": 30}
+        kw["poolclass"] = NullPool
+    elif Config.IS_VERCEL:
         kw["poolclass"] = NullPool
     else:
         kw["poolclass"] = QueuePool

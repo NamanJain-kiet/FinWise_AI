@@ -158,9 +158,34 @@ SPFT_ADMIN_PASSWORD=change-me
 
 If omitted, development defaults apply where coded.
 
+## 10. Deploy to Vercel
+
+Vercel's function filesystem is not a persistent database. Create a managed PostgreSQL database (for example through the Vercel Marketplace) and set these project environment variables for Production, and Preview if needed:
+
+- `DATABASE_URL` — PostgreSQL connection string from the database provider. `postgres://` and `postgresql://` URLs are supported.
+- `SECRET_KEY` — unique Flask session-signing secret.
+- `ENCRYPTION_KEY` — stable Fernet key; keep the same value so encrypted bank and UPI data remains readable.
+- `UPI_WEBHOOK_SECRET` — unique secret for the UPI webhook.
+- `SPFT_ADMIN_PASSWORD` — unique password for the default admin account.
+
+Generate secrets locally with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
+
+Use the first command for `SECRET_KEY` and `UPI_WEBHOOK_SECRET`; use the second for `ENCRYPTION_KEY`. Save the generated values directly in Vercel Environment Variables, not in the repository. The app now rejects missing production secrets or a SQLite `DATABASE_URL` at startup rather than silently using insecure or non-persistent defaults.
+
+Do not expect the local `database.db` to persist on Vercel. Migrate any existing SQLite records into PostgreSQL before switching the deployment; the app does not copy those records automatically. Startup creates missing tables, but the bundled additive migrations only run for SQLite, so apply schema changes to an existing PostgreSQL database before deploying. Profile-picture files use Vercel's writable `/tmp` area and are temporary; use durable object storage if they must survive function restarts.
+
+For email OTP delivery, also set `SMTP_USER` and `SMTP_PASSWORD` (and optionally `SMTP_SERVER` / `SMTP_PORT`). Set the Twilio or MSG91 variables when using a live SMS provider. Vercel does not create `.env` files; configure values in the Vercel project instead.
+
+To redeploy: push the updated branch, add the variables under **Project Settings → Environment Variables**, attach/provision the PostgreSQL database, and redeploy the latest commit from **Deployments**. Check the function logs for the startup configuration errors if a required variable is missing.
+
 ---
 
-## 10. Route index (functional map)
+## 11. Route index (functional map)
 
 Paths below reflect common **URL patterns**; some aliases may exist for backwards compatibility (e.g. `/add_bank` vs `/bank-accounts/add`).
 

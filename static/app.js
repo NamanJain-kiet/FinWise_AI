@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function() {
   initSpftUiVariantBinding();
   initSpftNavbarNotifications();
   initSpftProfileVariantPanel();
-  initSpftOnboardingTour();
   initSpftCardTilt();
   initSpftChildLocationGuard();
   initSpftSavingGoalReminders();
@@ -553,29 +552,6 @@ function initSpftDashboardBankBalanceMask() {
         sessionStorage.setItem(storageKey, next ? '1' : '0');
       } catch (e) {}
     });
-  });
-}
-
-function initSpftOnboardingTour() {
-  try {
-    if (localStorage.getItem('spftOnboardingDone') === '1') return;
-  } catch (e) {
-    return;
-  }
-  if (!document.body.classList.contains('theme-body') || !document.getElementById('app-sidebar')) return;
-
-  var tip = document.createElement('div');
-  tip.className = 'alert alert-info shadow position-fixed spft-onboard-tip';
-  tip.style.cssText = 'bottom:96px;left:16px;right:16px;z-index:1070;max-width:420px;margin:auto;border-radius:16px;';
-  tip.setAttribute('role', 'status');
-  tip.innerHTML =
-    '<div class="d-flex flex-column gap-2"><strong>Welcome to FinWise_AI</strong><span class="small">Use the <strong>+</strong> button for quick pay, the monthly HTML report, and the AI assistant. Set color presets in Profile → Interface style.</span><button type="button" class="btn btn-sm btn-primary align-self-end" id="spft-onboard-dismiss">Got it</button></div>';
-  document.body.appendChild(tip);
-  document.getElementById('spft-onboard-dismiss').addEventListener('click', function () {
-    tip.remove();
-    try {
-      localStorage.setItem('spftOnboardingDone', '1');
-    } catch (e) {}
   });
 }
 

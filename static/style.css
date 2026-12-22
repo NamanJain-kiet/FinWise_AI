@@ -10,8 +10,8 @@
   --sal: env(safe-area-inset-left, 0px);
   /* Mobile (<lg): vertical space taken by fixed `.spft-bottom-nav` (icons + padding + border); keeps drawer + page padding aligned */
   --spft-mobile-bnav-slot: calc(4rem + var(--sab));
-  /* Single-row top bar (md+); narrow phones override below for stacked links + actions */
-  --nav-bar: 64px;
+  /* Compact top bar; navigation moves into a mobile drawer below lg */
+  --nav-bar: 76px;
   --nav-height: calc(var(--nav-bar) + var(--sat));
   --sidebar-width: 272px;
   --sidebar-width-collapsed: 76px;
@@ -64,12 +64,11 @@
  */
 @media (max-width: 767.98px) {
   :root {
-    --nav-bar: 64px;
+    --nav-bar: 76px;
   }
 
   body.spft-session {
-    /* Two rows + glassy-nav vertical padding; explicit --nav-height avoids content underlap */
-    --nav-bar: 124px;
+    --nav-bar: 76px;
     --nav-height: calc(var(--nav-bar) + var(--sat));
   }
 }
@@ -840,8 +839,8 @@ body:not(.spft-session) .spft-pro-footer .container {
 }
 
 @media (max-width: 991.98px) {
-  .page-shell {
-    padding-bottom: var(--spft-mobile-bnav-slot) !important;
+  body.spft-session:not(.spft-admin-panel) .page-shell {
+    padding-bottom: calc(var(--spft-mobile-bnav-slot) + 5.5rem) !important;
   }
 }
 
@@ -3119,10 +3118,10 @@ code {
   }
 
   .spft-fab-cluster {
-    /* Keep FAB on upper-right, fully above the fixed bottom navbar */
+    /* Reserve the bottom-nav slot and a small gap so the FAB stays clear of it. */
     left: auto !important;
     right: max(1rem, var(--sar)) !important;
-    bottom: calc(7.4rem + var(--sab)) !important;
+    bottom: calc(var(--spft-mobile-bnav-slot) + 0.9rem) !important;
     align-items: flex-end !important;
   }
 
@@ -3392,10 +3391,12 @@ code {
   right: 0;
   bottom: 0;
   z-index: 1050;
+  min-height: var(--spft-mobile-bnav-slot);
+  box-sizing: border-box;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 0.45rem max(0.5rem, var(--sal)) calc(0.45rem + var(--sab)) max(0.5rem, var(--sar));
+  padding: 0.35rem max(0.5rem, var(--sar)) calc(0.35rem + var(--sab)) max(0.5rem, var(--sal));
   background: color-mix(in srgb, var(--bg-panel) 92%, transparent);
   border-top: 1px solid var(--border);
   backdrop-filter: blur(14px);
@@ -5372,5 +5373,64 @@ body.dark-theme .spft-child-upi-policy {
 
   .main-content {
     width: 100% !important;
+  }
+}
+
+/* Shared small-screen safeguards for dashboard, forms, charts, tables and modals. */
+html,
+body.theme-body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.sidebar-wrapper,
+.main-content,
+.page-shell,
+.row > *,
+.card,
+.modal-content {
+  min-width: 0;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+.table-responsive {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 575.98px) {
+  .table-responsive {
+    width: 100%;
+  }
+
+  .modal-dialog {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+    margin: 0.5rem auto;
+  }
+
+  .form-control,
+  .form-select,
+  textarea {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .page-shell .btn,
+  .page-shell .form-control,
+  .page-shell .form-select {
+    min-height: var(--touch-target);
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
   }
 }

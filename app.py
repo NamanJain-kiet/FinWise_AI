@@ -36,8 +36,14 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
 
+VERCEL_RUNTIME = os.environ.get("VERCEL") == "1" or bool(os.environ.get("VERCEL_ENV"))
+
+
 def _bootstrap_env_if_missing():
     """First run: copy .env.example → .env so live OTP vars can be filled in once."""
+    if VERCEL_RUNTIME:
+        return
+
     import pathlib
     import shutil
 
@@ -117,13 +123,13 @@ class SPFTFlask(Flask):
 
 
 # Initialize Flask app
-app = SPFTFlask(__name__)
+app = SPFTFlask(
+    __name__,
+    instance_path="/tmp/finwise-ai" if VERCEL_RUNTIME else None,
+)
 app.config.from_object(Config)
 PROFILE_UPLOAD_DIR = os.path.join(app.instance_path, 'uploads', 'profile_pics')
-try:
-    os.makedirs(PROFILE_UPLOAD_DIR, exist_ok=True)
-except OSError:
-    pass
+os.makedirs(PROFILE_UPLOAD_DIR, exist_ok=True)
 CORS(app)
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading')
 

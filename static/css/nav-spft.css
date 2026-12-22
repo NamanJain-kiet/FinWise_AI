@@ -7,11 +7,12 @@
   gap: 0.1rem 0.25rem;
   display: flex !important;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   /* Don’t let flex shrink hide link text in a cramped top bar */
   flex: 0 1 auto;
   min-width: min-content;
+  white-space: nowrap;
 }
 
 .glassy-nav #navbarNav {
@@ -340,85 +341,128 @@ body.light-theme.spft-nav-over-footer .glassy-nav .spft-account-switch-label {
   }
 }
 
-/* Stacked bar only on narrow phones; from md up links + utilities share one row (see base.html flex-md-row) */
-@media (max-width: 767.98px) {
-  .spft-navbar-site {
-    width: 100%;
-    justify-content: center;
-    padding-top: 0.35rem;
-    border-top: none;
-    margin-top: 0.35rem;
+@media (max-width: 991.98px) {
+  .glassy-nav {
+    padding-right: max(0.4rem, var(--sar));
+    padding-left: max(0.4rem, var(--sal));
   }
 
-  body:not(.spft-session) .spft-navbar-site {
-    border-top: none;
-    margin-top: 0;
-    padding-top: 0.25rem;
+  .glassy-nav > .container-fluid {
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 0.25rem !important;
+    padding-right: 0.25rem !important;
+    padding-left: 0.25rem !important;
   }
 
-  body.spft-session .glassy-nav .navbar-collapse.collapse {
-    flex-wrap: wrap;
-    justify-content: center !important;
+  .glassy-nav .navbar-brand {
+    flex-shrink: 0;
+  }
+
+  body:not(.spft-session) .glassy-nav .navbar-brand {
+    order: 1;
+    margin-right: auto !important;
+  }
+
+  body:not(.spft-session) .glassy-nav .navbar-toggler {
+    order: 2;
+    margin-left: auto;
   }
 
   .spft-navbar-site .nav-item {
     flex: 0 0 auto;
   }
 
-  /*
-   * Guest / public (no spft-session): one bar — logo | site links (center) | theme (end).
-   * Matches single-row sketch; does not alter logged-in layout or JS.
-   */
-  body:not(.spft-session) .glassy-nav .container-fluid {
-    flex-wrap: nowrap;
-    align-items: center;
-  }
-
-  body:not(.spft-session) .glassy-nav .navbar-brand {
-    flex-shrink: 0;
-  }
-
-  body:not(.spft-session) .glassy-nav #navbarNav.collapse {
+  body.spft-session .glassy-nav #navbarNav.collapse {
     display: flex !important;
+    flex: 1 1 auto !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
-    flex: 1 1 auto !important;
+    justify-content: flex-end !important;
     min-width: 0 !important;
     width: auto !important;
-    flex-basis: auto !important;
-    gap: 0.35rem;
+    padding: 0 !important;
+  }
+
+  body.spft-session .glassy-nav .spft-navbar-site,
+  body.spft-session .glassy-nav .spft-nav-logout,
+  body.spft-session .glassy-nav #spft-goal-nav-btn,
+  body.spft-session .glassy-nav .spft-account-switch-btn {
+    display: none !important;
+  }
+
+  body.spft-session .glassy-nav #navbarNav > .ms-md-auto {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    gap: 0.25rem !important;
+    margin-left: auto !important;
+  }
+
+  body:not(.spft-session) .glassy-nav #navbarNav.collapse {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 0.35rem);
+    right: max(0.5rem, var(--sar));
+    left: max(0.5rem, var(--sal));
+    display: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0.85rem !important;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--bg-panel) 96%, transparent);
+    box-shadow: var(--shadow-card-hover);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  body:not(.spft-session) .glassy-nav #navbarNav.collapse.show,
+  body:not(.spft-session) .glassy-nav #navbarNav.collapsing {
+    display: flex !important;
   }
 
   body:not(.spft-session) .glassy-nav .spft-navbar-site {
-    width: auto !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    max-width: none;
-    justify-content: center !important;
-    align-items: center;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding-top: 0 !important;
-    flex-wrap: nowrap !important;
-    gap: 0.02rem 0.12rem;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  body:not(.spft-session) .glassy-nav #spft-navbar-site-links.mb-2 {
-    margin-bottom: 0 !important;
+  body:not(.spft-session) .glassy-nav .spft-nav-site-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding: 0.65rem 0.75rem !important;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.045em;
+    white-space: normal;
   }
 
   body:not(.spft-session) .glassy-nav #navbarNav > .ms-md-auto {
-    margin-left: 0 !important;
-    flex: 0 0 auto !important;
-    justify-content: flex-end !important;
-    flex-wrap: nowrap !important;
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 0.5rem !important;
+    width: 100%;
+    margin: 0 !important;
   }
 
-  body:not(.spft-session) .glassy-nav .spft-navbar-site .spft-nav-site-link {
-    padding: 0.38rem 0.32rem !important;
-    font-size: clamp(0.55rem, 1.9vw, 0.68rem);
-    letter-spacing: 0.045em;
+  body:not(.spft-session) .glassy-nav .spft-nav-auth-register,
+  body:not(.spft-session) .glassy-nav .spft-nav-auth-login {
+    flex: 1 1 8rem;
+    justify-content: center;
+    min-height: var(--touch-target);
   }
 }
 
